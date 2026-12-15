@@ -1,0 +1,91 @@
+---
+import TutorialSection from '@/components/docs/TutorialSection.astro';
+import ChatMessage from '@/components/docs/ChatMessage.astro';
+import CodeWindow from '@/components/ui/CodeWindow.astro';
+import { TYPING_BASE, TYPING_INDEX } from '@/data/docs/typing';
+
+const reasignar = `var edad tipo numero es 5
+edad es 6          // correcto: 6 es un numero
+edad es "seis"     // error: edad es numero y "seis" es texto`;
+
+const contraste = `var a es 5
+a es "cinco"             // permitido: a pasa a ser texto
+
+var b tipo numero es 5
+b es "cinco"             // error: b solo puede ser numero`;
+
+const comprobacion = `var total tipo numero es 0
+total es total + 10              // correcto
+total es nombre.mayusculas()     // error: mayusculas devuelve texto`;
+---
+
+<TutorialSection
+    id="reasignaciones-de-variables-tipadas"
+    index={TYPING_INDEX}
+    base={TYPING_BASE}
+    tutorial="Tipado"
+>
+    <ChatMessage author="ether">
+        <p>
+            Una variable sin tipo cambia de tipo con cada valor que recibe. Una variable con tipo no: lo mantiene
+            mientras exista, y el compilador comprueba cada reasignación.
+        </p>
+        <div class="not-prose">
+            <CodeWindow title="index.chord" lang="chord" code={reasignar} />
+        </div>
+        <p>El error aparece al compilar. El bot no llega a ejecutarse.</p>
+    </ChatMessage>
+
+    <h2>El contraste con una variable sin tipo</h2>
+
+    <ChatMessage author="ether">
+        <div class="not-prose">
+            <CodeWindow title="index.chord" lang="chord" code={contraste} />
+        </div>
+        <p>
+            La única diferencia es la anotación <code>tipo numero</code>. Con ella, la variable se queda con ese
+            tipo.
+        </p>
+    </ChatMessage>
+
+    <ChatMessage author="chordi">
+        <p>qué mala persona, el compilador. ni un «cinco» te deja colar. boop</p>
+    </ChatMessage>
+
+    <h2>Qué se comprueba</h2>
+
+    <ChatMessage author="ether">
+        <p>
+            Se compara el tipo del valor nuevo con el que declaraste. Vale cualquier valor que tenga ese tipo, no
+            solo literales:
+        </p>
+        <div class="not-prose">
+            <CodeWindow title="index.chord" lang="chord" code={comprobacion} />
+        </div>
+    </ChatMessage>
+
+    <h2>Cuándo usarlas</h2>
+
+    <ChatMessage author="ether">
+        <ul>
+            <li>
+                <strong>Contadores y acumuladores.</strong> <code>var puntos tipo numero es 0</code> evita que un
+                fallo guarde un texto en un contador.
+            </li>
+            <li>
+                <strong>Variables que viven mucho tiempo.</strong> Cuanto más lejos esté la reasignación de la
+                declaración, más útil es la vigilancia del compilador.
+            </li>
+            <li>
+                <strong>Código que vas a mantener.</strong> Quien lo lea sabe que esa variable no cambia de tipo.
+            </li>
+        </ul>
+    </ChatMessage>
+
+    <ChatMessage author="claude">
+        <p>
+            En el último ejemplo, <code>nombre</code> no se declara en el trozo que ves: se da por hecho que es una
+            variable de texto que ya existe. Lo importante es que <code>mayusculas()</code> devuelve un <code>texto</code>, y un <code>texto</code> no cabe en una variable de tipo <code>numero</code>.
+        </p>
+    </ChatMessage>
+</TutorialSection>

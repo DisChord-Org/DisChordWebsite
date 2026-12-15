@@ -1,0 +1,21 @@
+---
+// Behaviour of <Ghost />. It is a separate component because a <script> rendered inside an
+// <svg> is not executed by the browser, so it has to sit outside the scene.
+---
+
+<script>
+    // A click "hits" the ghost: it stays angry for a moment, then goes back to normal.
+    const ANGRY_MS = 2600;
+    const ghost = document.querySelector<SVGGElement>('[data-ghost]');
+    let timer: ReturnType<typeof setTimeout> | undefined;
+
+    ghost?.addEventListener('click', () => {
+        // Restart the animations when it is clicked again while still angry.
+        ghost.classList.remove('is-angry');
+        void ghost.getBoundingClientRect();
+        ghost.classList.add('is-angry');
+
+        clearTimeout(timer);
+        timer = setTimeout(() => ghost.classList.remove('is-angry'), ANGRY_MS);
+    });
+</script>

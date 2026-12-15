@@ -1,0 +1,96 @@
+---
+import type { IndexEntry } from '@/lib/docs/doc-index';
+import DifficultyIcon from './DifficultyIcon.astro';
+
+interface Props {
+    entries: IndexEntry[];
+    /** A title inside the box; leave it out when the page already has an "Índice" heading. */
+    title?: string;
+}
+
+const { entries, title } = Astro.props;
+---
+
+<!-- The index of a tutorial: numbered, with the subsections one step in, and the page of each. -->
+<nav class="not-prose doc-index" aria-label={title ?? 'Índice'}>
+    {title && <p class="doc-index-title">{title}</p>}
+    <ol>
+        {
+            entries.map((entry) => (
+                <li class:list={[entry.level === 2 && 'is-sub']}>
+                    <a href={entry.href}>
+                        <span class="doc-index-number">{entry.number}</span>
+                        <span>
+                            {entry.title}
+                            {entry.soon && <span class="doc-index-soon">(próximamente)</span>}
+                        </span>
+                        {entry.difficulty && (
+                            <span class="doc-index-level">
+                                <DifficultyIcon level={entry.difficulty} size={18} />
+                            </span>
+                        )}
+                    </a>
+                </li>
+            ))
+        }
+    </ol>
+</nav>
+
+<style is:global>
+    .doc-index {
+        background: var(--color-bg-soft);
+        border: 2px solid var(--color-line-strong);
+    }
+    .doc-index-title {
+        padding: 0.6rem 1rem;
+        font-family: var(--font-pixel);
+        font-size: 0.8rem;
+        color: var(--color-fg);
+        border-bottom: 2px solid var(--color-line-strong);
+    }
+    .doc-index ol {
+        padding: 0.6rem 0.5rem;
+        list-style: none;
+    }
+    .doc-index li a {
+        display: flex;
+        gap: 0.75rem;
+        padding: 0.3rem 0.6rem;
+        font-size: 0.95rem;
+        color: var(--color-fg);
+        border-left: 4px solid transparent;
+    }
+    .doc-index li a:hover {
+        background: var(--color-panel);
+        border-left-color: var(--color-accent);
+    }
+    .doc-index-number {
+        flex: none;
+        min-width: 2.25rem;
+        font-family: var(--font-pixel);
+        font-size: 0.8rem;
+        line-height: 1.6rem;
+        color: var(--color-accent-light);
+    }
+    .doc-index-soon {
+        margin-left: 0.4rem;
+        font-size: 0.75rem;
+        color: var(--color-muted);
+        opacity: 0.8;
+    }
+    /* The sign of difficulty of a section that has one of its own: at the end of the line. */
+    .doc-index-level {
+        display: inline-flex;
+        align-items: center;
+        margin-left: auto;
+    }
+    /* A subsection: one step in, and a bit softer. */
+    .doc-index li.is-sub a {
+        padding-left: 2.1rem;
+        font-size: 0.9rem;
+        color: var(--color-muted);
+    }
+    .doc-index li.is-sub a:hover {
+        color: var(--color-fg);
+    }
+</style>

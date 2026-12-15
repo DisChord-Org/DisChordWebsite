@@ -1,0 +1,81 @@
+---
+import TutorialSection from '@/components/docs/TutorialSection.astro';
+import ChatMessage from '@/components/docs/ChatMessage.astro';
+import CodeWindow from '@/components/ui/CodeWindow.astro';
+import DocImage from '@/components/docs/DocImage.astro';
+import { TYPING_BASE, TYPING_INDEX } from '@/data/docs/typing';
+
+const error = `var edad tipo numero es "cinco" // error: "cinco" es un texto, no un numero`;
+
+const tipos = `var edad tipo numero es 5
+var nombre tipo texto es "Ana"
+var activo tipo booleano es verdadero
+var pendiente tipo indefinido es indefinido`;
+---
+
+<TutorialSection id="tipos-en-variables" index={TYPING_INDEX} base={TYPING_BASE} tutorial="Tipado">
+    <ChatMessage author="ether">
+        <p>
+            Un tipo dice qué clase de valor guarda una variable. Para ponerle uno, escribe <code>tipo</code> y el
+            nombre del tipo justo después del nombre de la variable:
+        </p>
+        <div class="not-prose">
+            <CodeWindow title="index.chord" lang="chord" code={tipos} />
+        </div>
+        <p>La forma general es:</p>
+        <div class="not-prose">
+            <CodeWindow title="forma" lang="chord" code={'var <nombre> tipo <tipo> es <valor>'} />
+        </div>
+    </ChatMessage>
+
+    <ChatMessage author="chordi">
+        <p>yo soy de tipo bot, y no me hace falta ponerlo en ningún sitio. beep</p>
+    </ChatMessage>
+
+    <ChatMessage author="claude">
+        <p>
+            Los símbolos <code>&lt;</code> y <code>&gt;</code> de la forma solo marcan qué va en cada hueco: no se
+            escriben. Fíjate en el orden, que siempre es el mismo: el nombre de la variable, luego <code>tipo</code> con su tipo y, al final, <code>es</code> con el valor.
+        </p>
+    </ChatMessage>
+
+    <ChatMessage author="ether">
+        <DocImage
+            src="/images/docs/typing/variables-tipos.png"
+            alt="DisChord Code Studio con las cuatro variables tipadas y, debajo, las líneas que imprime en la consola: numero, texto, booleano e indefinido"
+            caption="El programa en el editor y, debajo, lo que imprime en la consola"
+            width={1920}
+            height={1032}
+        />
+    </ChatMessage>
+    <h2>Qué cambia al ponerlo</h2>
+
+    <ChatMessage author="ether">
+        <p>
+            El compilador comprueba que el valor inicial encaje con el tipo que has declarado. Si no encaja, no
+            compila y te avisa del error:
+        </p>
+        <div class="not-prose">
+            <CodeWindow title="index.chord" lang="chord" code={error} />
+        </div>
+        <p>
+            Así el fallo lo ves al escribir el bot, y no cuando un usuario ejecuta el comando en Discord.
+        </p>
+    </ChatMessage>
+
+    <h2>Qué tienes que recordar</h2>
+
+    <ChatMessage author="ether">
+        <ul>
+            <li>
+                El tipo es opcional. Si lo omites (<code>var edad es 5</code>), el compilador lo deduce del valor. Eso
+                se explica en el <a href="/docs/typing/variables/inferencia-de-tipos">1.2</a>.
+            </li>
+            <li>El tipo va antes del <code>es</code>, no después.</li>
+            <li>
+                Una vez declarada, la variable conserva su tipo. Cambiarle el valor por otro de distinto tipo es lo
+                que trata el <a href="/docs/typing/variables/reasignaciones-de-variables-tipadas">1.3</a>.
+            </li>
+        </ul>
+    </ChatMessage>
+</TutorialSection>

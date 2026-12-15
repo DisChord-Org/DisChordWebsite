@@ -1,0 +1,24 @@
+---
+import Base from './Base.astro';
+import '@/styles/prose.css';
+
+interface Props {
+    title: string;
+    description: string;
+    /** The date of the last change, as it is shown. */
+    updated: string;
+}
+
+const { title, description, updated } = Astro.props;
+---
+
+<!-- The legal pages: one column of text, with the same style as the documentation. -->
+<Base title={`${title} · DisChord`} description={description}>
+    <main class="mx-auto max-w-3xl px-6 pb-24 pt-28">
+        <article class="prose-docs">
+            <h1>{title}</h1>
+            <p class="not-prose text-sm text-muted">Última actualización: {updated}</p>
+            <slot />
+        </article>
+    </main>
+</Base>

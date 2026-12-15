@@ -1,0 +1,14 @@
+---
+import type { PixelRect } from '@/lib/pixel/pixel';
+
+interface Props {
+    rects: PixelRect[];
+    class?: string;
+}
+
+const { rects, class: className } = Astro.props;
+---
+
+<g class={className}>
+    {rects.map((r) => <rect x={r.x} y={r.y} width={r.w} height={r.h} fill={r.fill} />)}
+</g>

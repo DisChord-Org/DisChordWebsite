@@ -1,0 +1,158 @@
+---
+import Section from '@/components/layout/Section.astro';
+import SectionHeading from '@/components/layout/SectionHeading.astro';
+import ImageZoom from '@/components/ui/ImageZoom.astro';
+import CodeChip from '@/components/ui/CodeChip.astro';
+
+/*
+ * The editor, in real screenshots: the big one with Ping.chord open and, next to the notes, the
+ * assistant asking for approval. Each note has a number that is also drawn on the big capture,
+ * on the thing it talks about (positions in % of the image, so they follow it when it shrinks).
+ */
+const main = {
+    src: '/images/home/editor-ping-chord.png',
+    width: 1920,
+    height: 1032,
+    alt: 'DisChord Code Studio con el proyecto TuToBot y Ping.chord abierto. Sobre el código, el cuadro del bloque «mensaje» con los campos Canal, Usuario y Contenido; abajo, la terminal; a la derecha, el asistente explicando qué hace el archivo.',
+};
+
+const diff = {
+    src: '/images/home/editor-ai-avatar-diff.png',
+    width: 639,
+    height: 985,
+    alt: 'Panel del asistente del editor: ha corregido un punto y coma en Avatar.chord y muestra la línea antes y después, con los botones Rechazar y Aprobar.',
+};
+
+const marks = [
+    { n: 1, x: 29, y: 17 },
+    { n: 2, x: 13, y: 81 },
+    { n: 3, x: 80.3, y: 33 },
+];
+---
+
+<Section width="wide">
+    <SectionHeading
+        title="El editor"
+        description="DisChord Code Studio es donde escribes el bot y lo enciendes. Aquí está TuToBot abierto, con el mismo comando Ping de arriba."
+    />
+
+    <figure class="editor-shot px-box mt-10">
+        <a href={main.src} target="_blank" rel="noopener" class="block" data-zoom aria-label="Ampliar la captura del editor">
+            <img src={main.src} alt={main.alt} width={main.width} height={main.height} loading="lazy" decoding="async" />
+        </a>
+        {
+            marks.map((mark) => (
+                <span class="mark" style={`left: ${mark.x}%; top: ${mark.y}%`} aria-hidden="true">
+                    {mark.n}
+                </span>
+            ))
+        }
+    </figure>
+
+    <div class="mt-10 grid items-start gap-10 lg:grid-cols-[minmax(0,1fr)_20rem]">
+        <ol class="flex flex-col gap-8">
+            <li class="note">
+                <span class="num" aria-hidden="true">1</span>
+                <div>
+                    <h3 class="font-pixel text-sm text-fg">Bloques que se rellenan</h3>
+                    <p class="mt-2">
+                        Escribes <CodeChip text="enviar mensaje" kind="keyword" /> y se abre un cuadro con lo que admite:
+                        canal, usuario, contenido. Rellenas los campos que te hagan falta y el editor escribe el código
+                        por ti.
+                    </p>
+                </div>
+            </li>
+            <li class="note">
+                <span class="num" aria-hidden="true">2</span>
+                <div>
+                    <h3 class="font-pixel text-sm text-fg">La terminal, dentro</h3>
+                    <p class="mt-2">
+                        Abajo tienes una terminal ya colocada en la carpeta del proyecto. No hay que abrir otra ventana
+                        ni buscar dónde guardaste el bot.
+                    </p>
+                </div>
+            </li>
+            <li class="note">
+                <span class="num" aria-hidden="true">3</span>
+                <div>
+                    <h3 class="font-pixel text-sm text-fg">Un asistente que pide permiso</h3>
+                    <p class="mt-2">
+                        A la derecha, la IA lee tus archivos y te explica qué hacen. Si le pides un cambio, te enseña la
+                        línea antes y después, y no toca nada hasta que pulsas «Aprobar».
+                    </p>
+                </div>
+            </li>
+        </ol>
+
+        <figure class="mx-auto w-full max-w-xs lg:max-w-none">
+            <div class="diff-shot px-box">
+                <a href={diff.src} target="_blank" rel="noopener" class="block" data-zoom aria-label="Ampliar la captura del asistente">
+                    <img src={diff.src} alt={diff.alt} width={diff.width} height={diff.height} loading="lazy" decoding="async" />
+                </a>
+            </div>
+            <figcaption class="mt-2 font-pixel text-xs text-muted">
+                El asistente arregla un <code>;</code> que sobraba y espera tu visto bueno.
+            </figcaption>
+        </figure>
+    </div>
+</Section>
+<ImageZoom />
+
+<style>
+    .editor-shot {
+        position: relative;
+        padding: 4px;
+        background: var(--color-bg);
+    }
+    .editor-shot img,
+    .diff-shot img {
+        display: block;
+        width: 100%;
+        height: auto;
+    }
+    .diff-shot {
+        padding: 4px;
+        background: var(--color-bg);
+    }
+
+    /* The numbers on the capture: a little amber square, centered on the point. */
+    .mark {
+        position: absolute;
+        display: grid;
+        place-items: center;
+        width: 1.5rem;
+        height: 1.5rem;
+        transform: translate(-50%, -50%);
+        font-family: var(--font-pixel, inherit);
+        font-size: 0.75rem;
+        line-height: 1;
+        color: #000;
+        background: var(--color-amber);
+        box-shadow: 2px 2px 0 0 #000;
+        pointer-events: none;
+    }
+    @media (min-width: 64rem) {
+        .mark {
+            width: 2rem;
+            height: 2rem;
+            font-size: 0.9rem;
+        }
+    }
+
+    .note {
+        display: grid;
+        grid-template-columns: 2rem minmax(0, 1fr);
+        gap: 1rem;
+        max-width: 40rem;
+    }
+    .num {
+        display: grid;
+        place-items: center;
+        width: 2rem;
+        height: 2rem;
+        font-family: var(--font-pixel, inherit);
+        font-size: 0.9rem;
+        color: #000;
+        background: var(--color-amber);
+    }
+</style>

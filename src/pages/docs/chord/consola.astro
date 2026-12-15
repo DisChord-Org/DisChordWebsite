@@ -1,0 +1,50 @@
+---
+import TutorialSection from '@/components/docs/TutorialSection.astro';
+import ChatMessage from '@/components/docs/ChatMessage.astro';
+import DocImage from '@/components/docs/DocImage.astro';
+import CodeWindow from '@/components/ui/CodeWindow.astro';
+import { CHORD_BASE, CHORD_INDEX } from '@/data/docs/chord';
+---
+
+<TutorialSection id="consola" index={CHORD_INDEX} base={CHORD_BASE} tutorial="Chord">
+    <ChatMessage author="ether">
+        <p>
+            Cuando pulsas el botón de <strong>Ejecutar</strong> en DisChord Code Studio se abre una terminal
+            integrada, justo en la parte de abajo del editor. Eso se conoce como <strong>consola</strong>.
+        </p>
+        <p>Para imprimir algo en la consola, es tan simple como escribir:</p>
+        <div class="not-prose">
+            <CodeWindow title="index.chord" lang="chord" code={'consola.imprimir(1)'} />
+        </div>
+        <p>
+            Si copias el código, lo pegas y lo ejecutas, podrás ver cómo se imprime un número en la consola.
+        </p>
+    </ChatMessage>
+
+    <ChatMessage author="ether" continued>
+        <p>
+            ¿Por qué se imprime un «1»? Pues se debe a que dentro de los paréntesis hemos escrito el número <code>1</code>. Si cambiamos el número, cambiará el resultado:
+        </p>
+        <div class="not-prose">
+            <CodeWindow title="index.chord" lang="chord" code={'consola.imprimir(1000)'} />
+        </div>
+        <DocImage
+            src="/images/docs/chord/consola-resultado.png"
+            alt="DisChord Code Studio con el archivo index.chord y el código consola.imprimir(1000); en la terminal de abajo se ve el resultado, 1000"
+            caption="El código en el editor y, debajo, la consola con el resultado: 1000"
+            width={1603}
+            height={987}
+        />
+    </ChatMessage>
+
+    <ChatMessage author="ether" continued>
+        <p>
+            Un atajo: escribir <code>imprimir(1000)</code> hace exactamente lo mismo que <code>consola.imprimir(1000)</code>. Como es más corto, en los siguientes tutoriales usaremos sobre
+            todo <code>imprimir</code>, y de vez en cuando <code>consola.imprimir</code> para que no se te olvide
+            que existe.
+        </p>
+        <div class="not-prose">
+            <CodeWindow title="index.chord" lang="chord" code={'imprimir(1000)'} />
+        </div>
+    </ChatMessage>
+</TutorialSection>

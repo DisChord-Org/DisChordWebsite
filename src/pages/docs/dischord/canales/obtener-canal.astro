@@ -1,0 +1,52 @@
+---
+import TutorialSection from '@/components/docs/TutorialSection.astro';
+import ChatMessage from '@/components/docs/ChatMessage.astro';
+import CodeWindow from '@/components/ui/CodeWindow.astro';
+import { DISCHORD_BASE, DISCHORD_INDEX } from '@/data/docs/dischord';
+
+const ejemplo = `var info es obtener canal {
+    id "123456789"
+}
+
+imprimir(info.nombre)
+
+// o por nombre
+var general es obtener canal {
+    nombre "general"
+    tipo "texto"
+}`;
+---
+
+<TutorialSection id="obtener-canal" index={DISCHORD_INDEX} base={DISCHORD_BASE} tutorial="DisChord">
+    <ChatMessage author="ether">
+        <p>
+            El bloque <code>obtener canal</code> devuelve <strong>un</strong> canal. Hay que darle exactamente
+            una de estas dos propiedades: <code>id</code> o <code>nombre</code>:
+        </p>
+        <div class="not-prose">
+            <CodeWindow title="index.chord" lang="chord" code={ejemplo} />
+        </div>
+        <p>
+            Una vez guardado en una variable, puedes leer sus propiedades con un punto (<code>nombre</code>, <code>tema</code>, <code>tipo</code>, <code>mencion</code>, <code>enlace</code>…). Tienes la lista
+            completa en <a href="/docs/dischord/canales">Canales</a>.
+        </p>
+    </ChatMessage>
+
+    <ChatMessage author="ether" continued>
+        <p><strong>Cosas a tener en cuenta</strong></p>
+        <ul>
+            <li>Con <code>id</code> o con <code>nombre</code>, pero no con las dos a la vez ni con ninguna: son errores de compilación.</li>
+            <li>
+                Con <code>nombre</code> puedes precisar con <code>tipo</code> y <code>categoria</code>, que solo
+                se pueden usar junto a <code>nombre</code>.
+            </li>
+            <li>
+                La comparación del nombre es exacta y no distingue mayúsculas. Si hay cero canales con ese nombre,
+                o más de uno, falla al ejecutarse: precisa con <code>tipo</code> o <code>categoria</code>.
+            </li>
+            <li>Falla si el canal es de otro servidor o si quien ejecuta el comando no puede verlo.</li>
+            <li>Fuera de un comando o evento con servidor, hay que dar la propiedad <code>servidor</code>.</li>
+            <li>La propiedad <code>tipo</code> del canal es el número de Discord, no el texto «voz».</li>
+        </ul>
+    </ChatMessage>
+</TutorialSection>

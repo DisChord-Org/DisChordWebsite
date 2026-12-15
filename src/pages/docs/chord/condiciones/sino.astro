@@ -1,0 +1,34 @@
+---
+import TutorialSection from '@/components/docs/TutorialSection.astro';
+import ChatMessage from '@/components/docs/ChatMessage.astro';
+import DocImage from '@/components/docs/DocImage.astro';
+import CodeWindow from '@/components/ui/CodeWindow.astro';
+import { CHORD_BASE, CHORD_INDEX } from '@/data/docs/chord';
+
+const code = `var edad es 15
+
+si (edad mayor_igual 18) {
+    imprimir("Puedes pasar")
+} sino {
+    imprimir("Eres menor, no puedes pasar")
+}`;
+---
+
+<TutorialSection id="sino" index={CHORD_INDEX} base={CHORD_BASE} tutorial="Chord">
+    <ChatMessage author="ether">
+        <p>
+            El <code>sino</code> es el plan B. Solo se ejecuta si la condición del <code>si</code> anterior fue
+            falsa. Es como decir: «si no pudiste entrar por la primera puerta, ven por aquí».
+        </p>
+        <div class="not-prose">
+            <CodeWindow title="index.chord" lang="chord" code={code} />
+        </div>
+        <DocImage
+            src="/images/docs/chord/condiciones-sino.png"
+            alt="DisChord Code Studio con un si y un sino sobre la edad 15; la consola muestra: Eres menor, no puedes pasar"
+            caption="Como edad es 15, la condición del si es falsa y se ejecuta el sino"
+            width={596}
+            height={882}
+        />
+    </ChatMessage>
+</TutorialSection>

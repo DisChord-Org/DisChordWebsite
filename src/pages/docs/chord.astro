@@ -1,0 +1,46 @@
+---
+import DocsLayout from '@/layouts/DocsLayout.astro';
+import ChatMessage from '@/components/docs/ChatMessage.astro';
+import DifficultyIcon from '@/components/docs/DifficultyIcon.astro';
+import DocIndex from '@/components/docs/DocIndex.astro';
+import { numbered } from '@/lib/docs/doc-index';
+import { CHORD_BASE, CHORD_INDEX } from '@/data/docs/chord';
+
+// The sections of the index are pages of their own, hanging from this one in the sidebar.
+const entries = numbered(CHORD_INDEX, CHORD_BASE);
+---
+
+<DocsLayout
+    title="Chord"
+    description="Los conceptos básicos de Chord, la capa baja de DisChord, de una forma «flash»: consola, variables, condiciones, bucles y funciones."
+>
+    <h1>Chord</h1>
+
+    <p class="not-prose flex items-center gap-2 text-sm text-muted">
+        <DifficultyIcon level="easy" size={20} />
+        <span>Nivel <strong class="font-pixel text-xs text-fg">sencillo</strong></span>
+    </p>
+
+    <h2>Introducción</h2>
+
+    <ChatMessage author="ether">
+        <p>
+            En este tutorial vamos a aprender los conceptos básicos de Chord de una forma «flash». Si deseas
+            ampliar tu conocimiento o extenderte en algún ámbito, tendrás apartados más detallados de cada tema.
+        </p>
+        <p>
+            Para seguir este tutorial, te suplico que abras <strong>DisChord Code Studio</strong>, crees un
+            proyecto llamado <code>ChordTests</code> y pruebes todos los códigos que vas a ver.
+        </p>
+    </ChatMessage>
+
+    <h2>Índice</h2>
+
+    <p>Cada apartado tiene su propia página, que también encontrarás en el menú de la izquierda.</p>
+
+    <DocIndex entries={entries} />
+
+    <ChatMessage author="chordi">
+        <p>Beep, boop... ¡Ese índice es largo de narices! Pero no te asustes, será leve</p>
+    </ChatMessage>
+</DocsLayout>

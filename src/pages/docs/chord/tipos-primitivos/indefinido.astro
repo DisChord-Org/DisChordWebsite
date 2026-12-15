@@ -1,0 +1,68 @@
+---
+import TutorialSection from '@/components/docs/TutorialSection.astro';
+import ChatMessage from '@/components/docs/ChatMessage.astro';
+import DocImage from '@/components/docs/DocImage.astro';
+import CodeWindow from '@/components/ui/CodeWindow.astro';
+import { CHORD_BASE, CHORD_INDEX } from '@/data/docs/chord';
+
+const all = `consola.imprimir(tipo 10)
+imprimir(tipo "mi texto")
+imprimir(tipo verdadero)
+imprimir(tipo falso)
+consola.imprimir(tipo indefinido)`;
+---
+
+<TutorialSection id="indefinido" index={CHORD_INDEX} base={CHORD_BASE} tutorial="Chord">
+    <ChatMessage author="ether">
+        <p>
+            Los tipos indefinidos significan eso: que no están definidos. No son nada. Trato de explicarlo de la
+            forma más simple; próximamente se podrá apreciar a detalle cómo funcionan.
+        </p>
+        <div class="not-prose">
+            <CodeWindow title="index.chord" lang="chord" code={'imprimir(indefinido)'} />
+        </div>
+    </ChatMessage>
+
+    <h2>¿Cómo probar que es cierto todo lo que digo?</h2>
+
+    <ChatMessage author="ether">
+        <p>
+            Para comprobar que los números son números, los textos son textos, los booleanos son booleanos y los
+            indefinidos son indefinidos, vamos a usar una palabra nueva: <code>tipo</code>.
+        </p>
+        <div class="not-prose">
+            <CodeWindow
+                title="index.chord"
+                lang="chord"
+                code={'imprimir(tipo 10) // esto le pregunta al lenguaje: ¿Qué es 10?'}
+            />
+        </div>
+    </ChatMessage>
+
+    <ChatMessage author="ether" continued>
+        <p>Vamos a probarlo con todos los tipos:</p>
+        <div class="not-prose">
+            <CodeWindow title="index.chord" lang="chord" code={all} />
+        </div>
+        <DocImage
+            src="/images/docs/chord/tipos-resultado.png"
+            alt="DisChord Code Studio con las cinco líneas imprimir(tipo ...); en la terminal se ve el resultado: numero, texto, booleano, booleano e indefinido"
+            caption="El resultado en la consola: numero, texto, booleano, booleano e indefinido"
+            width={1597}
+            height={993}
+        />
+    </ChatMessage>
+
+    <ChatMessage author="chordi">
+        <p>
+            Beep, beep ¿Se podría decir los conocimientos en Chord de nuestros espectadores son <code>indefinido</code>? ¡Jajaja!
+        </p>
+    </ChatMessage>
+
+    <ChatMessage author="ether">
+        <p>
+            ¡Casi! Serían <code>indefinido</code> si no supieran nada, ¡pero ya saben cómo usar la consola y los
+            tipos primitivos!
+        </p>
+    </ChatMessage>
+</TutorialSection>

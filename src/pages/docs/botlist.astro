@@ -1,0 +1,253 @@
+---
+import DocsLayout from '@/layouts/DocsLayout.astro';
+import ChatMessage from '@/components/docs/ChatMessage.astro';
+import DifficultyIcon from '@/components/docs/DifficultyIcon.astro';
+import Button from '@/components/ui/Button.astro';
+import { SITE } from '@/data/site';
+
+// The forum channel of the community, in the Discord server of DisChord.
+const COMMUNITY = SITE.communityUrl;
+
+const faq = [
+    {
+        q: '¿Cuánto tarda la revisión?',
+        a: 'Depende del volumen, pero normalmente entre 1–7 días. Si tu ficha necesita cambios, verás un mensaje con lo que hay que corregir.',
+    },
+    {
+        q: '¿Puedo editar mi ficha después de publicada?',
+        a: 'Sí. Actualiza la descripción, imágenes y enlaces cuando lo necesites. Los cambios pueden requerir una revisión rápida.',
+    },
+    {
+        q: '¿Cómo consigo que mi bot sea verificado o destacado?',
+        a: 'Mantén el bot activo, ofrece soporte, consigue votos y comunidad; para ser destacado hay opciones de promoción dentro de la plataforma.',
+    },
+    {
+        q: '¿Qué pasa si mi bot es rechazado?',
+        a: 'Revisa el motivo en la notificación, corrige lo requerido y vuelve a enviar.',
+    },
+];
+---
+
+<DocsLayout title="Botlist" description="Lista tu bot público en DisVerse: qué tener listo, los pasos para subirlo, consejos para la ficha, normas de la plataforma y preguntas frecuentes.">
+    <h1>Botlist</h1>
+
+    <p class="not-prose flex items-center gap-2 text-sm text-muted">
+        <DifficultyIcon level="easy" size={20} />
+        <span>Nivel <strong class="font-pixel text-xs text-fg">sencillo</strong></span>
+    </p>
+
+    <h2>Introducción</h2>
+
+    <ChatMessage author="virtualox">
+        <p>¡Bienvenido/a a <strong>DisVerse</strong>!</p>
+        <p><strong>¿Qué es DisVerse?</strong></p>
+        <p>
+            DisVerse es una plataforma comunitaria donde los creadores de bots para Discord pueden presentar,
+            compartir y promover sus proyectos, y los usuarios pueden descubrir bots increíbles para mejorar sus
+            servidores. Aquí encontrarás fichas limpias y amigables con toda la información que necesitas para
+            invitar, evaluar y conectar con los desarrolladores.
+        </p>
+    </ChatMessage>
+
+    <h2>¿Por qué listar tu bot en DisVerse?</h2>
+
+    <ChatMessage author="virtualox">
+        <ul>
+            <li>Llegar a miles de servidores y usuarios interesados en bots.</li>
+            <li>Obtener votos, feedback y visibilidad.</li>
+            <li>Conseguir invites reales y aumentar la adopción de tu bot.</li>
+            <li>Acceso a opciones destacadas (premium/featured) para más exposición.</li>
+        </ul>
+    </ChatMessage>
+
+    <h2>Antes de empezar: lo que necesitas tener listo</h2>
+
+    <ChatMessage author="virtualox">
+        <ul>
+            <li>Un bot con nombre claro y fácil de recordar.</li>
+            <li>
+                Una descripción corta (1 línea) y una descripción larga (qué hace, por qué usarlo).
+            </li>
+            <li>Enlace de invitación (invite) y servidor de soporte (si tienes).</li>
+            <li>
+                Tags o categorías que describan el propósito del bot (moderación, música, economía, juegos,
+                utility, etc.).
+            </li>
+            <li>Capturas o imágenes que muestren funciones o pantalla de uso.</li>
+            <li>Un contacto o servidor de soporte para resolver dudas.</li>
+        </ul>
+    </ChatMessage>
+
+    <ChatMessage author="claude">
+        <p>Dos cosas que conviene tener a mano antes de rellenar la ficha:</p>
+        <ul>
+            <li>
+                <strong>Tu bot debe ser público.</strong> Si en los ajustes del Bot tienes <strong>Public Bot</strong> desactivado, nadie más podrá añadirlo, aunque la ficha esté
+                publicada. Lo explicamos en <a href="/docs/create-bot/bot/bot-publico-o-privado">Bot público o privado</a>.
+            </li>
+            <li>
+                <strong>El enlace de invitación debe funcionar.</strong> Usa el que te da Discord en <a href="/docs/create-bot/instalacion/ajustes-de-instalacion">Ajustes de instalación</a> (con los
+                ámbitos <code>bot</code> y <code>applications.commands</code>) y pruébalo tú antes de enviarlo a
+                revisión.
+            </li>
+        </ul>
+        <p>
+            Una nota más: DisVerse es una plataforma aparte, no es de Discord ni de DisChord. Los plazos de
+            revisión y los planes de promoción que se cuentan aquí son los que explica VirtualOx y pueden cambiar,
+            así que, ante la duda, mira siempre lo que diga la propia web.
+        </p>
+    </ChatMessage>
+
+    <h2>Paso a paso para subir tu bot</h2>
+
+    <ChatMessage author="virtualox">
+        <ol>
+            <li>Iniciar sesión con Discord en DisVerse.</li>
+            <li>
+                Ingresar a «<a href="https://www.disverse.es/bots/new" target="_blank" rel="noopener">Añadir Bot</a>»
+                desde el menú principal.
+            </li>
+            <li>
+                Completar el formulario con: nombre, avatar, descripción corta, descripción larga, tags, invite,
+                servidor de soporte, imagen/banner.
+            </li>
+            <li>
+                Revisar la ficha: asegúrate que la descripción sea clara y que las imágenes se vean bien en tamaños
+                pequeños.
+            </li>
+            <li>Enviar para revisión: el equipo moderador comprobará que la ficha cumple las normas.</li>
+            <li>
+                Esperar aprobación: normalmente se revisa en poco tiempo. (puede variar). Si se requiere ajuste,
+                recibirás una notificación.
+            </li>
+            <li>
+                Publicado: una vez aprobado, tu bot aparecerá en la lista y podrá recibir votos e invites.
+            </li>
+            <li>Compartir: usa el enlace de la ficha para promocionar en redes o en tu servidor.</li>
+        </ol>
+    </ChatMessage>
+
+    <h2>Consejos para una ficha que destaque</h2>
+
+    <ChatMessage author="virtualox">
+        <ul>
+            <li>Descripción corta que llamen la atención.</li>
+            <li>
+                Explica beneficios concretos: «Ahorra tiempo moderando», «Juega con tus amigos en 3 comandos».
+            </li>
+            <li>Usa capturas claras y con texto legible.</li>
+            <li>Elige tags relevantes (no abuses de tags irrelevantes).</li>
+            <li>Mantén el servidor de soporte activo: responde dudas y crea confianza.</li>
+            <li>Actualiza la ficha cuando agregues funciones nuevas.</li>
+        </ul>
+    </ChatMessage>
+
+    <h2>Funciones importantes de la plataforma</h2>
+
+    <ChatMessage author="virtualox">
+        <p><strong>Para usuarios y desarrolladores:</strong></p>
+        <ul>
+            <li>Buscar y filtrar bots por categoría, tags y popularidad.</li>
+            <li>Ver bots verificados y destacados.</li>
+            <li>Votar por tu bot favorito para aumentar su visibilidad.</li>
+            <li>Añadir bots a favoritos (lista personal).</li>
+            <li>Invitar el bot directamente desde la ficha.</li>
+            <li>Ver estadísticas públicas: número de votos, invites, fecha de publicación.</li>
+            <li>Reportar problemas o contenido inapropiado.</li>
+            <li>Solicitar reclamación de propiedad si alguien más subió tu bot.</li>
+            <li>Planes de promoción: featured/premium (opciones para destacar tu bot).</li>
+        </ul>
+    </ChatMessage>
+
+    <h2>Normas y seguridad</h2>
+
+    <ChatMessage author="virtualox">
+        <ul>
+            <li>No se permiten bots que promuevan odio, violencia o actividades ilegales.</li>
+            <li>No se permiten fichas con información falsa o engañosa.</li>
+            <li>Evita spam de invites o autopromoción abusiva en la plataforma.</li>
+            <li>
+                Si encuentras abuso o un bot malicioso, utiliza la función de «Reportar» en la ficha.
+            </li>
+            <li>
+                Para reclamaciones de propiedad, prepara evidencia (invitación del bot, servidor oficial, mensajes
+                del equipo).
+            </li>
+        </ul>
+    </ChatMessage>
+
+    <h2>Preguntas frecuentes (FAQ)</h2>
+
+    <ChatMessage author="virtualox">
+        {
+            faq.map((item) => (
+                <>
+                    <p>
+                        <strong>Q:</strong> {item.q}
+                    </p>
+                    <p>
+                        <strong>A:</strong> {item.a}
+                    </p>
+                </>
+            ))
+        }
+    </ChatMessage>
+
+    <h2>Plantillas útiles</h2>
+
+    <ChatMessage author="virtualox">
+        <p>Para copiar y pegar:</p>
+        <p><strong>Plantilla: descripción corta</strong> (&lt;= 200 caracteres)</p>
+        <blockquote>
+            <p>
+                [NombreBot] — El bot que lleva la diversión y la utilidad a tu servidor: moderación, juegos y
+                comandos personalizables en un solo lugar.
+            </p>
+        </blockquote>
+        <p><strong>Plantilla: descripción larga</strong> (para la ficha)</p>
+        <blockquote>
+            <p>
+                [NombreBot] es un bot pensado para servidores que quieren [beneficio principal]. Incluye: comandos
+                de moderación, minijuegos, sistema de niveles y herramientas de administración fáciles de usar.
+                Ideal para comunidades activas que buscan interacción y control eficiente. Soporte en: [enlace del
+                servidor de soporte].
+            </p>
+        </blockquote>
+        <p><strong>Plantilla: mensaje para soporte / contacto cuando publiques la ficha</strong></p>
+        <blockquote>
+            <p>
+                Hola equipo, acabo de publicar la ficha de [NombreBot]. ¿Podrían revisar si todo cumple las
+                normas? Gracias! — [TuNombre]
+            </p>
+        </blockquote>
+    </ChatMessage>
+
+    <h2>Sugerencias de promoción</h2>
+
+    <ChatMessage author="virtualox">
+        <p><strong>Dentro y fuera de DisVerse:</strong></p>
+        <ul>
+            <li>Pide a tu comunidad que vote por tu bot.</li>
+            <li>
+                Escribe una publicación breve y visual para redes (Twitter/X, Reddit, Discord) con el enlace de la
+                ficha.
+            </li>
+            <li>Organiza eventos o giveaways en tu servidor para atraer uso real.</li>
+            <li>Colabora con otros creadores para cross-promotions.</li>
+        </ul>
+    </ChatMessage>
+
+    <ChatMessage author="ether">
+        <p>
+            ¡Hemos acabado! Si deseas avanzar más allá de estos tutoriales, puedes pasearte por la <a href={COMMUNITY} target="_blank" rel="noopener">comunidad</a> de DisChord, un canal de foro en nuestro
+            servidor de Discord. ¡Incluso puedes crear tus propios tutoriales!
+        </p>
+        <p>
+            Y si te atascas, pásate por el <a href={SITE.supportUrl} target="_blank" rel="noopener">servidor de soporte</a>.
+        </p>
+        <p>Avanza por tu cuenta:</p>
+        <div class="not-prose">
+            <Button href={COMMUNITY} icon="bi-discord" variant="primary" external>Comunidad</Button>
+        </div>
+    </ChatMessage>
+</DocsLayout>

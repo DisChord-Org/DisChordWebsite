@@ -1,0 +1,49 @@
+---
+import TutorialSection from '@/components/docs/TutorialSection.astro';
+import ChatMessage from '@/components/docs/ChatMessage.astro';
+import CodeWindow from '@/components/ui/CodeWindow.astro';
+import { TYPING_BASE, TYPING_INDEX } from '@/data/docs/typing';
+
+const pausa = `@asincrono funcion pausa() -> nada {
+    esperar(1000)   // espera 1 segundo
+}`;
+
+const llamar = `pausa()
+imprimir("ya pasó un segundo")`;
+---
+
+<TutorialSection id="que-es-la-asincronia" index={TYPING_INDEX} base={TYPING_BASE} tutorial="Tipado">
+    <ChatMessage author="ether">
+        <p>
+            Algunas operaciones tardan: pedir datos a Discord, esperar unos segundos, leer un archivo. Una operación
+            asíncrona empieza ahora y termina más tarde, y mientras tanto el bot puede seguir atendiendo otras
+            cosas.
+        </p>
+        <p>Una función asíncrona se marca con <code>@asincrono</code>:</p>
+        <div class="not-prose">
+            <CodeWindow title="index.chord" lang="chord" code={pausa} />
+        </div>
+    </ChatMessage>
+
+    <ChatMessage author="chordi">
+        <p>esperar un segundo... ¡eso es una eternidad para un bot! beep</p>
+    </ChatMessage>
+
+    <ChatMessage author="ether">
+        <p>
+            Cuando llamas a una función asíncrona, DisChord espera a que termine antes de seguir con la línea
+            siguiente. No tienes que hacer nada especial.
+        </p>
+        <div class="not-prose">
+            <CodeWindow title="index.chord" lang="chord" code={llamar} />
+        </div>
+    </ChatMessage>
+
+    <ChatMessage author="claude">
+        <p>
+            Es decir: aunque la operación sea asíncrona, tú la escribes como cualquier otra. La diferencia se nota
+            en que, mientras el bot espera ese segundo, puede seguir atendiendo otras cosas, como un comando de otro
+            usuario.
+        </p>
+    </ChatMessage>
+</TutorialSection>

@@ -1,0 +1,122 @@
+---
+import PixelRects from '@/components/pixel/PixelRects.astro';
+import PixelSprite from '@/components/pixel/PixelSprite.astro';
+import { PALETTE } from '@/lib/pixel/palette';
+import { WIDTH, HEIGHT, GROUND, COLORS, GHOST_X, cell, ground, crane, load, foundation, boulder, crackA, crackB, rubble, chips } from '@/lib/scenes/construction';
+import {
+    BAR_CELLS,
+    BAR_Y,
+    GHOST_Y,
+    WORD_X,
+    WORD_Y,
+    barFrame,
+    cryFace,
+    drop,
+    ghostBody,
+    ghostPalette,
+    hemA,
+    hemB,
+    pickDown,
+    pickMid,
+    pickRest,
+    pickUp,
+    puddle,
+    tiredFace,
+} from '@/lib/scenes/construction-ghost';
+import '@/styles/scenes/construction.css';
+---
+
+<svg
+    class="pixelated mx-auto block h-auto w-full max-w-xl"
+    viewBox={`0 0 ${WIDTH} ${HEIGHT}`}
+    data-site
+    data-word-x={WORD_X}
+    data-word-y={WORD_Y}
+    role="img"
+    aria-label="Un fantasma con casco rompe una roca a picotazos mientras una grúa mueve una carga. Al hacer clic en el fantasma, golpea la roca."
+>
+    <PixelRects rects={ground} />
+    <PixelRects rects={foundation} />
+    <PixelRects rects={crane} />
+
+    <!-- A beacon on top of the crane. -->
+    <g class="site-beacon"><PixelRects rects={[cell(43, 2, 2, 2, COLORS.beacon), cell(43, 2, 1, 1, PALETTE.sunLight)]} /></g>
+
+    <!-- The load sways on its cable. -->
+    <g class="site-sway"><PixelRects rects={load} /></g>
+
+    <!-- The boulder: whole, then cracked, then in pieces. -->
+    <g class="site-boulder">
+        <PixelRects rects={boulder} />
+        <g class="site-crack-a"><PixelRects rects={crackA} /></g>
+        <g class="site-crack-b"><PixelRects rects={crackB} /></g>
+    </g>
+    <g class="site-rubble"><PixelRects rects={rubble} /></g>
+
+    <!-- The ghost leans into every blow. A click on it makes it strike. -->
+    <g class="site-lean">
+        <rect
+            class="site-hit"
+            x={GHOST_X}
+            y={GHOST_Y - 1}
+            width="11"
+            height={ghostBody.length + hemA.length + 1}
+            fill="transparent"></rect>
+        <PixelSprite grid={ghostBody} palette={ghostPalette} x={GHOST_X} y={GHOST_Y} />
+        <g class="site-hem-a">
+            <PixelSprite grid={hemA} palette={ghostPalette} x={GHOST_X} y={GHOST_Y + ghostBody.length} />
+        </g>
+        <g class="site-hem-b">
+            <PixelSprite grid={hemB} palette={ghostPalette} x={GHOST_X} y={GHOST_Y + ghostBody.length} />
+        </g>
+        <g class="site-tired-face">
+            <PixelSprite grid={tiredFace} palette={ghostPalette} x={GHOST_X} y={GHOST_Y + 4} />
+        </g>
+        <g class="site-cry-face">
+            <PixelSprite grid={cryFace} palette={ghostPalette} x={GHOST_X} y={GHOST_Y + 4} />
+        </g>
+        <g class="site-sweat">
+            <PixelSprite grid={drop} palette={ghostPalette} x={GHOST_X + 10} y={GHOST_Y + 1} />
+        </g>
+        <g class="site-tears">
+            <PixelSprite grid={drop} palette={ghostPalette} x={GHOST_X + 4} y={GHOST_Y + 6} />
+            <PixelSprite grid={drop} palette={ghostPalette} x={GHOST_X + 8} y={GHOST_Y + 6} />
+        </g>
+        <g class="site-pick-up">
+            <PixelSprite grid={pickUp} palette={ghostPalette} x={GHOST_X + 8} y={GHOST_Y - 1} />
+        </g>
+        <g class="site-pick-mid">
+            <PixelSprite grid={pickMid} palette={ghostPalette} x={GHOST_X + 10} y={GHOST_Y + 4} />
+        </g>
+        <g class="site-pick-down">
+            <PixelSprite grid={pickDown} palette={ghostPalette} x={GHOST_X + 10} y={GHOST_Y + 5} />
+        </g>
+    </g>
+    <g class="site-chips"><PixelRects rects={chips} /></g>
+
+    <!-- Worn out: the pickaxe on the ground and, if the visitor insists, a puddle of tears. -->
+    <g class="site-pick-rest">
+        <PixelSprite grid={pickRest} palette={ghostPalette} x={GHOST_X + 11} y={GROUND - 2} />
+    </g>
+    <g class="site-puddle"><PixelRects rects={puddle} /></g>
+
+    <!-- The stamina bar. The script sets the width of the fill. -->
+    <g class="site-stamina">
+        <PixelRects rects={barFrame} />
+        <rect
+            class="site-stamina-fill"
+            x={GHOST_X}
+            y={BAR_Y + 1}
+            width={BAR_CELLS}
+            height="2"
+            fill={PALETTE.accentLight}
+            data-cells={BAR_CELLS}></rect>
+    </g>
+
+    <!-- The words are added here, one per blow. -->
+    <g class="site-words"></g>
+</svg>
+
+<script>
+    import '@/scripts/construction-scene';
+</script>

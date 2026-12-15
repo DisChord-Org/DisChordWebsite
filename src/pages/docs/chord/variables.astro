@@ -1,0 +1,111 @@
+---
+import TutorialSection from '@/components/docs/TutorialSection.astro';
+import ChatMessage from '@/components/docs/ChatMessage.astro';
+import DocImage from '@/components/docs/DocImage.astro';
+import CodeWindow from '@/components/ui/CodeWindow.astro';
+import { CHORD_BASE, CHORD_INDEX } from '@/data/docs/chord';
+
+const declarar = `var nombre es "ether"`;
+
+const imprimir = `var nombre es "ether"
+consola.imprimir(nombre)`;
+
+const saludar = `var nombre es "ether"
+imprimir("hola " mas nombre) // "hola ether"`;
+
+const cambiar = `var nombre es "ether" // nombre = "ether"
+nombre es "JustEvil" // nombre = "JustEvil"
+imprimir(nombre) // JustEvil
+
+var edad es 11 // edad = 11
+var mayorDeEdad es falso // mayorDeEdad = falso
+var xd // No tiene un contenido definido, por lo que es Indefinido
+imprimir(xd) // indefinido
+consola.imprimir("Tiene " mas edad mas " años") // "Tiene 11 años"
+imprimir("Mayor de edad: " mas mayorDeEdad) // "Mayor de edad: falso"
+imprimir(nombre, edad, mayorDeEdad) // JustEvil 11 falso`;
+---
+
+<TutorialSection id="variables" index={CHORD_INDEX} base={CHORD_BASE} tutorial="Chord">
+    <ChatMessage author="ether">
+        <p>
+            Las variables son <strong>«cajas»</strong> a las que puedes asignarles valores: puedes llenar la caja
+            con «algo». Las variables (cajas) tienen un nombre para poder identificarlas fácilmente.
+        </p>
+        <p>Así se declara una variable:</p>
+        <div class="not-prose">
+            <CodeWindow title="forma" lang="chord" code={'var <nombreDeTuVariable> es <contenido>'} />
+        </div>
+    </ChatMessage>
+
+    <ChatMessage author="ether" continued>
+        <p>
+            Entonces, si quiero crear una variable con el contenido de un texto, debería escribir lo siguiente:
+        </p>
+        <div class="not-prose">
+            <CodeWindow title="index.chord" lang="chord" code={declarar} />
+        </div>
+    </ChatMessage>
+
+    <ChatMessage author="ether" continued>
+        <p>Luego, puedo imprimir la variable en la consola:</p>
+        <div class="not-prose">
+            <CodeWindow title="index.chord" lang="chord" code={imprimir} />
+        </div>
+        <DocImage
+            src="/images/docs/chord/variables-resultado.png"
+            alt="DisChord Code Studio con el código var nombre es «ether» y imprimir(nombre); en la terminal de abajo se ve el resultado, ether"
+            caption="La consola muestra el contenido de la variable: ether"
+            width={1679}
+            height={985}
+        />
+    </ChatMessage>
+
+    <ChatMessage author="ether" continued>
+        <p>
+            Esto funciona porque, al escribir <code>consola.imprimir(nombre)</code>, DisChord buscará «nombre» en
+            una tabla. Si existe, abre la caja y coloca su contenido en el paréntesis del <code>imprimir()</code>.
+            Entonces, internamente estaría ejecutando <code>imprimir("ether")</code>.
+        </p>
+    </ChatMessage>
+
+    <ChatMessage author="ether" continued>
+        <p>Sabiendo esto, ahora podríamos concatenar un «hola» a mi nombre:</p>
+        <div class="not-prose">
+            <CodeWindow title="index.chord" lang="chord" code={saludar} />
+        </div>
+    </ChatMessage>
+
+    <ChatMessage author="ether" continued>
+        <p>
+            Puedes crear variables con cualquier contenido, no solo textos. Y puedes cambiar su contenido durante
+            el flujo del código:
+        </p>
+        <div class="not-prose">
+            <CodeWindow title="index.chord" lang="chord" code={cambiar} />
+        </div>
+        <DocImage
+            src="/images/docs/chord/variables-ejemplo.png"
+            alt="DisChord Code Studio con un programa que declara las variables nombre, edad, mayorDeEdad y xd y las imprime; en la terminal se ven los resultados"
+            caption="El programa en el editor y, debajo, lo que imprime en la consola"
+            width={1679}
+            height={983}
+        />
+    </ChatMessage>
+
+    <ChatMessage author="ether" continued>
+        <p><strong>Dos avisos que te ahorrarán errores</strong></p>
+        <ul>
+            <li>
+                <strong>No se usa <code>;</code>.</strong> Las sentencias y las propiedades se separan con saltos
+                de línea. Si escribes <code>var x es 1;</code>, el compilador da el error «No se usa ';'». Dentro
+                de textos y comentarios sí puedes escribirlo.
+            </li>
+            <li>
+                <strong>Usar un nombre que no existe es un error.</strong> Si escribes <code>imprimir(nadie)</code> sin haber declarado <code>nadie</code>, el compilador te lo dice
+                antes de ejecutar, e incluso te sugiere un nombre parecido si lo hay («¿Querías decir…?»). Lo
+                mismo pasa con <code>"hola {'{'}nadie{'}'}"</code>.
+            </li>
+        </ul>
+    </ChatMessage>
+</TutorialSection>

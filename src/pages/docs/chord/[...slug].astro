@@ -1,0 +1,28 @@
+---
+import TutorialSection from '@/components/docs/TutorialSection.astro';
+import { unwritten } from '@/lib/docs/doc-index';
+import { CHORD_BASE, CHORD_INDEX } from '@/data/docs/chord';
+
+// A page file of its own takes the place of the page of its section, so the sections that are
+// written are left out of this one.
+export function getStaticPaths() {
+    const written = Object.keys(import.meta.glob(['./*.astro', './*/*.astro']));
+
+    return unwritten(CHORD_INDEX, CHORD_BASE, written).map(({ entry, slug }) => ({
+        params: { slug },
+        props: { id: entry.id, soon: Boolean(entry.soon) },
+    }));
+}
+
+interface Props {
+    id: string;
+    /** Planned, not written yet. */
+    soon: boolean;
+}
+
+const { id, soon } = Astro.props;
+---
+
+<TutorialSection id={id} index={CHORD_INDEX} base={CHORD_BASE} tutorial="Chord" noindex>
+    <p class="text-muted">{soon ? 'Próximamente.' : 'Esta sección está en preparación.'}</p>
+</TutorialSection>

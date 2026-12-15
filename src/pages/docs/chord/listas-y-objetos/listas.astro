@@ -1,0 +1,32 @@
+---
+import TutorialSection from '@/components/docs/TutorialSection.astro';
+import ChatMessage from '@/components/docs/ChatMessage.astro';
+import CodeWindow from '@/components/ui/CodeWindow.astro';
+import { CHORD_BASE, CHORD_INDEX } from '@/data/docs/chord';
+
+const lista = `// Una lista de la compra para que Chordi no se líe
+var compra es [ "pan", "huevos", "leche" ]
+
+// Lista anidada
+var datos es [ 10, [ "diez barras" ], verdadero ]
+
+consola.imprimir(compra) // [ "pan", "huevos", "leche" ]
+imprimir(compra[0]) // "pan"
+imprimir(datos[2]) // verdadero`;
+---
+
+<TutorialSection id="listas" index={CHORD_INDEX} base={CHORD_BASE} tutorial="Chord">
+    <ChatMessage author="ether">
+        <p>
+            Las listas se usan para agrupar elementos <strong>por orden</strong>. Puedes meter lo que quieras
+            dentro, incluso otras listas.
+        </p>
+        <ul>
+            <li><strong>Sintaxis</strong>: se usan corchetes <code>[ ]</code>.</li>
+            <li><strong>Acceso</strong>: se suele empezar a contar desde el índice <code>0</code>.</li>
+        </ul>
+        <div class="not-prose">
+            <CodeWindow title="index.chord" lang="chord" code={lista} />
+        </div>
+    </ChatMessage>
+</TutorialSection>

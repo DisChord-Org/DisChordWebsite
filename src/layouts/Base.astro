@@ -1,0 +1,143 @@
+---
+import '@/styles/global.css';
+import Nav from '@/components/layout/Nav.astro';
+import Footer from '@/components/layout/Footer.astro';
+import ScrollProgress from '@/components/layout/ScrollProgress.astro';
+import { SITE } from '@/data/site';
+import { getLive } from '@/data/live';
+
+interface Props {
+    title?: string;
+    description?: string;
+    /** The banner that is shown when the page is shared: the one of the home or the one of the docs. */
+    banner?: 'home' | 'docs';
+    /** What the page is, for the search engines and the networks. */
+    type?: 'website' | 'article';
+    /** Keeps the page out of the search engines (the pages written to try things). */
+    noindex?: boolean;
+}
+
+const {
+    title = 'DisChord · El lenguaje para crear bots de Discord',
+    description = 'DisChord es un lenguaje y compilador en español para crear bots de Discord con casi nada de código repetitivo. Compila a JavaScript.',
+    banner = 'home',
+    type = 'website',
+    noindex = false,
+} = Astro.props;
+
+// The address of this page, on the real domain: it is the one that is told to everybody.
+const origin = (Astro.site ?? new URL(Astro.url.origin)).origin;
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+const canonical = `${origin}${path === '/' ? '/' : path}`;
+const image = `${origin}/og/${banner}.png`;
+const imageAlt =
+    banner === 'docs'
+        ? 'Documentación de DisChord: una conversación con un ejemplo de código en Chord.'
+        : 'DisChord: crea bots de Discord escribiendo casi como hablas.';
+
+// The structured data: the site itself, and the page when it is a document.
+const graph: Record<string, unknown>[] = [
+    {
+        '@type': 'WebSite',
+        '@id': `${origin}/#website`,
+        url: `${origin}/`,
+        name: SITE.name,
+        description: 'Lenguaje y compilador en español para crear bots de Discord.',
+        inLanguage: 'es',
+        publisher: { '@id': `${origin}/#organization` },
+    },
+    {
+        '@type': 'Organization',
+        '@id': `${origin}/#organization`,
+        name: SITE.name,
+        url: `${origin}/`,
+        logo: `${origin}/apple-touch-icon.png`,
+        sameAs: [SITE.orgUrl, SITE.supportUrl],
+    },
+];
+if (type === 'article') {
+    graph.push({
+        '@type': 'TechArticle',
+        '@id': `${canonical}#article`,
+        url: canonical,
+        headline: title.replace(/ · .*$/, ''),
+        description,
+        inLanguage: 'es',
+        image,
+        isPartOf: { '@id': `${origin}/#website` },
+        author: { '@type': 'Person', name: 'ether' },
+        publisher: { '@type': 'Organization', name: SITE.name },
+    });
+} else if (path === '/') {
+    // The home is rendered by the server, so it can say the version that is out now.
+    const { studioVersion } = await getLive();
+    graph.push({
+        '@type': 'SoftwareApplication',
+        name: 'DisChord Code Studio',
+        applicationCategory: 'DeveloperApplication',
+        operatingSystem: 'Windows, Linux, macOS',
+        description,
+        url: `${origin}/`,
+        softwareVersion: studioVersion,
+        downloadUrl: `${origin}/installation`,
+        isAccessibleForFree: true,
+        offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' },
+    });
+}
+const jsonLd = JSON.stringify({ '@context': 'https://schema.org', '@graph': graph });
+---
+
+<!doctype html>
+<html lang="es">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>{title}</title>
+        <meta name="description" content={description} />
+        <link rel="canonical" href={canonical} />
+        <meta name="robots" content={noindex ? 'noindex, nofollow' : 'index, follow, max-image-preview:large'} />
+        <meta name="theme-color" content="#0b0e14" />
+        <meta name="author" content="ether" />
+
+        <!-- Open Graph: what Discord, Telegram, WhatsApp and the like show when the link is shared. -->
+        <meta property="og:site_name" content={SITE.name} />
+        <meta property="og:type" content={type} />
+        <meta property="og:locale" content="es_ES" />
+        <meta property="og:title" content={title} />
+        <meta property="og:description" content={description} />
+        <meta property="og:url" content={canonical} />
+        <meta property="og:image" content={image} />
+        <meta property="og:image:type" content="image/png" />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta property="og:image:alt" content={imageAlt} />
+
+        <!-- The same for X (Twitter). -->
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content={title} />
+        <meta name="twitter:description" content={description} />
+        <meta name="twitter:image" content={image} />
+        <meta name="twitter:image:alt" content={imageAlt} />
+
+        <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+        <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+        <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
+        <link rel="alternate" type="text/plain" title="DisChord para la IA (llms.txt)" href="/llms.txt" />
+        <script type="application/ld+json" set:html={jsonLd} />
+
+        <!-- The text font is hosted here (see global.css); the regular weight is fetched first. -->
+        <link
+            rel="preload"
+            href="/fonts/atkinson/atkinson-hyperlegible-next-latin-400-normal.woff2"
+            as="font"
+            type="font/woff2"
+            crossorigin
+        />
+    </head>
+    <body>
+        <ScrollProgress />
+        <Nav />
+        <slot />
+        <Footer />
+    </body>
+</html>

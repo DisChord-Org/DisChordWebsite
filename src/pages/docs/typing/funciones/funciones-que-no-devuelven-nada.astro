@@ -1,0 +1,46 @@
+---
+import TutorialSection from '@/components/docs/TutorialSection.astro';
+import ChatMessage from '@/components/docs/ChatMessage.astro';
+import CodeWindow from '@/components/ui/CodeWindow.astro';
+import { TYPING_BASE, TYPING_INDEX } from '@/data/docs/typing';
+
+const avisar = `funcion avisar(mensaje tipo texto) -> nada {
+    imprimir(mensaje)
+}`;
+
+const devolver = `funcion f() -> nada {
+    devolver 5
+}
+// La función 'f' declara retorno 'nada' pero devuelve un valor de tipo 'numero'`;
+
+const guardar = `var x es avisar("hola")   // error: avisar no devuelve ningún valor`;
+---
+
+<TutorialSection id="funciones-que-no-devuelven-nada" index={TYPING_INDEX} base={TYPING_BASE} tutorial="Tipado">
+    <ChatMessage author="ether">
+        <p>Si una función no devuelve ningún valor, su tipo de retorno es <code>nada</code>:</p>
+        <div class="not-prose">
+            <CodeWindow title="index.chord" lang="chord" code={avisar} />
+        </div>
+        <p>
+            El compilador lo comprueba. Devolver un valor desde una función <code>nada</code> es un error:
+        </p>
+        <div class="not-prose">
+            <CodeWindow title="index.chord" lang="chord" code={devolver} />
+        </div>
+        <p>
+            Tampoco puedes guardar el resultado de una función <code>nada</code> en una variable, porque no hay
+            valor que guardar:
+        </p>
+        <div class="not-prose">
+            <CodeWindow title="index.chord" lang="chord" code={guardar} />
+        </div>
+    </ChatMessage>
+
+    <ChatMessage author="claude">
+        <p>
+            Esto es lo que se anunciaba en la <a href="/docs/typing/variables/inferencia-de-tipos">inferencia</a>: si el valor no tiene tipo, no hay
+            nada que deducir y el compilador rechaza la declaración. Por eso <code>var x es avisar("hola")</code> falla.
+        </p>
+    </ChatMessage>
+</TutorialSection>

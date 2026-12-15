@@ -1,0 +1,32 @@
+---
+import DocsSetSwitcher from './DocsSetSwitcher.astro';
+import DocsNavList from './DocsNavList.astro';
+import DocsAccount from './DocsAccount.astro';
+import { pathsOfSet, setFor } from '@/data/docs/sets';
+
+interface Props {
+    /** The path of the current page, to mark it. */
+    pathname: string;
+}
+
+const { pathname } = Astro.props;
+const current = pathname.replace(/\/$/, '') || '/';
+const set = setFor(current);
+---
+
+<div class="flex flex-col gap-7 lg:min-h-[calc(100dvh-7rem)]">
+    <DocsSetSwitcher current={set} />
+
+    <nav aria-label={`Documentación: ${set.label}`} class="flex flex-col gap-7">
+        {
+            set.nav.map((section) => (
+                <div>
+                    <p class="mb-2 font-pixel text-[11px] uppercase tracking-widest text-muted">{section.title}</p>
+                    <DocsNavList items={section.items} current={current} />
+                </div>
+            ))
+        }
+    </nav>
+
+    <DocsAccount pages={pathsOfSet(current)} />
+</div>

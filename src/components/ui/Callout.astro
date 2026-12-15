@@ -1,0 +1,23 @@
+---
+import Icon from './Icon.astro';
+import type { NoteSpec } from '@/data/install';
+
+type Props = NoteSpec;
+
+const { kind, title, text } = Astro.props;
+
+const KINDS = {
+    warning: { icon: 'bi-exclamation-triangle-fill', accent: 'border-accent-light', tint: 'text-accent-light' },
+    info: { icon: 'bi-question-circle-fill', accent: 'border-line-strong', tint: 'text-muted' },
+} as const;
+const { icon, accent, tint } = KINDS[kind];
+---
+
+<!-- A note: a stripe of color on the left, an icon, a title and a short text. -->
+<aside class:list={['mt-4 flex gap-3 border-2 border-l-8 bg-bg-soft p-4', accent]}>
+    <Icon name={icon} class={`mt-0.5 shrink-0 text-lg ${tint}`} />
+    <div>
+        <p class="font-pixel text-sm">{title}</p>
+        <p class="mt-1 text-sm text-body">{text}</p>
+    </div>
+</aside>

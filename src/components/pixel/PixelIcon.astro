@@ -1,0 +1,15 @@
+---
+import PixelSprite from './PixelSprite.astro';
+import { ICON_PALETTE, PIXEL_ICONS, type PixelIconName } from '@/lib/pixel/pixel-icons';
+
+interface Props {
+    name: PixelIconName;
+    class?: string;
+}
+
+const { name, class: className } = Astro.props;
+---
+
+<svg class:list={['pixelated inline-block shrink-0', className]} viewBox="0 0 10 10" aria-hidden="true">
+    <PixelSprite grid={PIXEL_ICONS[name]} palette={ICON_PALETTE} />
+</svg>

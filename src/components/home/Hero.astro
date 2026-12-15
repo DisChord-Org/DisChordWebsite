@@ -1,0 +1,63 @@
+---
+import HeroScene from '@/components/scenes/HeroScene.astro';
+import Wordmark from '@/components/layout/Wordmark.astro';
+import Button from '@/components/ui/Button.astro';
+import CodeWindow from '@/components/ui/CodeWindow.astro';
+import type { ButtonSpec, CodeSpec } from '@/data/home';
+
+interface Props {
+    tagline: string;
+    actions: ButtonSpec[];
+    snippet: CodeSpec;
+}
+
+const { tagline, actions, snippet } = Astro.props;
+---
+
+<!--
+    The scene is pinned to the bottom and the content leaves room for it with padding, so there is
+    no empty band between the buttons and the ground. Only the top of the sky sits behind the text.
+-->
+<section class="hero relative overflow-hidden px-6 pt-28 sm:pt-32">
+    <HeroScene />
+
+    <div
+        class="relative z-10 mx-auto grid w-full max-w-6xl items-center gap-10 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:gap-14"
+    >
+        <div class="flex flex-col items-center text-center lg:items-start lg:text-left">
+            <h1 class="leading-none tracking-tight">
+                <Wordmark float class="text-5xl sm:text-7xl xl:text-8xl" />
+            </h1>
+            <p class="mt-6 max-w-xl text-balance text-lg text-body sm:text-xl">
+                {tagline}
+            </p>
+            <div class="mt-9 flex flex-wrap items-center justify-center gap-4 lg:justify-start">
+                {actions.map(({ label, ...props }) => <Button {...props}>{label}</Button>)}
+            </div>
+        </div>
+        <CodeWindow {...snippet} class="mx-auto w-full max-w-md lg:max-w-none" />
+    </div>
+</section>
+
+<style>
+    /* Same width rule as the scene in HeroScene.astro; its height is 56/160 of that width. */
+    .hero {
+        --scene-w: max(100vw, 480px);
+        padding-bottom: calc(var(--scene-w) * 0.35);
+    }
+    @media (min-width: 768px) {
+        .hero {
+            --scene-w: max(100vw, 960px);
+        }
+    }
+    @media (min-width: 1024px) {
+        .hero {
+            /* On wide screens the content may overlap the upper sky; the sun stays between the columns. */
+            padding-bottom: calc(var(--scene-w) * 0.35 * 0.78);
+            min-height: 100dvh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+    }
+</style>

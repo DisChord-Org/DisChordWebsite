@@ -1,0 +1,47 @@
+---
+import TutorialSection from '@/components/docs/TutorialSection.astro';
+import ChatMessage from '@/components/docs/ChatMessage.astro';
+import CodeWindow from '@/components/ui/CodeWindow.astro';
+import { TYPING_BASE, TYPING_INDEX } from '@/data/docs/typing';
+
+const dato = `var dato tipo cualquiera es 5
+dato es "hola"      // compila
+dato es verdadero   // compila`;
+---
+
+<TutorialSection id="que-es-y-que-desactiva" index={TYPING_INDEX} base={TYPING_BASE} tutorial="Tipado">
+    <ChatMessage author="ether">
+        <p>
+            <code>cualquiera</code> acepta valores de cualquier tipo y el compilador no los comprueba.
+        </p>
+        <div class="not-prose">
+            <CodeWindow title="index.chord" lang="chord" code={dato} />
+        </div>
+        <p>
+            Una variable <code>cualquiera</code> puede cambiar de tipo cuantas veces quieras, sin error. Es lo mismo
+            que le pasa a una variable sin anotar cuando le cambias el tipo
+            (<a href="/docs/typing/variables/inferencia-de-tipos">1.2</a>).
+        </p>
+    </ChatMessage>
+
+    <h2>Funciones de la librería que devuelven cualquiera</h2>
+
+    <ChatMessage author="ether">
+        <p>Algunas funciones de la librería devuelven <code>cualquiera</code>:</p>
+        <ul>
+            <li><code>JSON.leer(texto)</code></li>
+            <li><code>Mapa.obtener(clave)</code></li>
+            <li><code>lista.encontrar</code> y <code>lista.reducir</code></li>
+            <li>
+                <code>lista.filtrar</code> y <code>lista.mapear</code>, que devuelven <code>cualquiera[]</code>
+            </li>
+        </ul>
+    </ChatMessage>
+
+    <ChatMessage author="claude">
+        <p>
+            Aunque tú no escribas <code>cualquiera</code>, puede colarse en tu código por ahí: si guardas el
+            resultado de <code>JSON.leer(texto)</code> en una variable, esa variable tomará el tipo <code>cualquiera</code> (como vimos en la <a href="/docs/typing/variables/inferencia-de-tipos">inferencia</a>) y perderá la comprobación.
+        </p>
+    </ChatMessage>
+</TutorialSection>

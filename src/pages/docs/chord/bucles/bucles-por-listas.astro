@@ -1,0 +1,56 @@
+---
+import TutorialSection from '@/components/docs/TutorialSection.astro';
+import ChatMessage from '@/components/docs/ChatMessage.astro';
+import CodeWindow from '@/components/ui/CodeWindow.astro';
+import { CHORD_BASE, CHORD_INDEX } from '@/data/docs/chord';
+
+const lista = `var b es [ 10, 20, 30 ]
+
+para (x en b) {
+    imprimir(x)
+}
+// Imprime: 10, luego 20, luego 30`;
+
+const otros = `para (c en "abc") {
+    imprimir(c)
+}
+// Imprime: a, luego b, luego c
+
+var m es nuevo Mapa()
+para (k en m) {
+    imprimir(k)
+}`;
+---
+
+<TutorialSection id="bucles-por-listas" index={CHORD_INDEX} base={CHORD_BASE} tutorial="Chord">
+    <ChatMessage author="ether">
+        <p>
+            Si tienes una lista de cosas, puedes decirle a DisChord que recorra la lista y haga algo con cada
+            elemento. La variable <code>x</code> irá tomando el valor de cada «caja» de la lista, una por una.
+        </p>
+        <div class="not-prose">
+            <CodeWindow title="index.chord" lang="chord" code={lista} />
+        </div>
+    </ChatMessage>
+
+    <ChatMessage author="ether" continued>
+        <p>
+            No solo se recorren listas. Con <code>para</code> también puedes recorrer:
+        </p>
+        <ul>
+            <li>un <strong>texto</strong>, carácter a carácter;</li>
+            <li>un <strong>mapa</strong>, por sus claves;</li>
+            <li>un <strong>conjunto</strong>, por sus elementos.</li>
+        </ul>
+        <div class="not-prose">
+            <CodeWindow title="index.chord" lang="chord" code={otros} />
+        </div>
+        <p>
+            Con emojis recorre caracteres completos, pero <code>longitud</code> y los índices cuentan unidades
+            UTF-16, así que un emoji puede contar como 2.
+        </p>
+        <p>
+            Los mapas y los conjuntos también tienen los métodos <code>claves</code>, <code>valores</code>, <code>entradas</code> y <code>paraCada</code>.
+        </p>
+    </ChatMessage>
+</TutorialSection>

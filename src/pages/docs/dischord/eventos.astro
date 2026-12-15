@@ -1,0 +1,228 @@
+---
+import TutorialSection from '@/components/docs/TutorialSection.astro';
+import ChatMessage from '@/components/docs/ChatMessage.astro';
+import CodeWindow from '@/components/ui/CodeWindow.astro';
+import DocImage from '@/components/docs/DocImage.astro';
+import Callout from '@/components/ui/Callout.astro';
+import { DISCHORD_BASE, DISCHORD_INDEX } from '@/data/docs/dischord';
+
+const encendido = `nuevo evento encendido {
+    imprimir("[{usuario.nombre}] Bot Encendido")
+}`;
+
+const entrada = `nuevo evento entradaMiembro {
+    enviar mensaje {
+        canal "<id_de_canal>"
+        contenido "¡<@" mas miembro.id mas "> se ha dejado caer en el servidor! ╰(*°▽°*)╯"
+    }
+}`;
+
+const ida = `nuevo evento idaMiembro {
+    enviar mensaje {
+        canal "<id_del_canal>"
+        contenido "<@{usuario.id}> (" mas usuario.id mas ") ha abandonado la comunidad."
+    }
+}`;
+
+const editado = `nuevo evento mensajeEditado {
+    imprimir(mensaje.contenido)
+    imprimir(mensajeAnterior)
+}`;
+
+const mensajeProps = `nuevo evento mensajeCreado {
+    var t tipo texto es mensaje.contenido
+    var a tipo texto es mensaje.autor.nombre
+    var l tipo texto[] es mensaje.adjuntos
+    var m tipo Usuario[] es mensaje.menciones
+    var f tipo booleano es mensaje.fijado
+}`;
+
+const grupos = [
+    { titulo: 'Sistema y Conexión', eventos: ['encendido', 'limitado'] },
+    { titulo: 'Mensajes', eventos: ['mensajeCreado', 'mensajeBorrado', 'mensajeEditado'] },
+    { titulo: 'Miembros y Sanciones', eventos: ['entradaMiembro', 'idaMiembro', 'usuarioBaneado', 'usuarioDesbaneado'] },
+    { titulo: 'Canales', eventos: ['canalCreado', 'canalBorrado', 'canalEditado'] },
+    { titulo: 'Roles', eventos: ['rolCreado', 'rolBorrado', 'rolEditado'] },
+    { titulo: 'Servidor e Interacciones', eventos: ['invitado', 'expulsado', 'interaccion'] },
+];
+---
+
+<TutorialSection id="eventos" index={DISCHORD_INDEX} base={DISCHORD_BASE} tutorial="DisChord">
+    <ChatMessage author="ether">
+        <p>
+            Un <strong>evento</strong> en Discord es la notificación en tiempo real que la plataforma envía a tu
+            bot cuando ocurre una acción específica dentro de un servidor o chat, como que un usuario envíe un
+            mensaje, se una un nuevo miembro, reaccione a una publicación o cambie de canal de voz.
+        </p>
+        <p>
+            Funciona bajo un modelo de arquitectura orientada a eventos: el servidor de Discord actúa como emisor
+            emitiendo la señal y tu código en DisChord actúa como receptor, ejecutando automáticamente una función
+            o bloque de instrucciones específico cada vez que detecta que ese evento concreto ha tenido lugar.
+        </p>
+    </ChatMessage>
+
+    <ChatMessage author="ether" continued>
+        <p>
+            <strong>Un evento por fichero.</strong> Cada archivo <code>.chord</code> solo puede declarar un
+            evento. Lo recomendable es guardarlos en la carpeta <code>/src/eventos</code>, que es la estructura
+            que genera el IDE. Además, <code>enviar mensaje</code> solo se puede usar dentro de un comando o de
+            un evento: en cualquier otro sitio el compilador da error.
+        </p>
+    </ChatMessage>
+
+    <ChatMessage author="ether" continued>
+        <p>A continuación, os presento tres ejemplos de eventos en DisChord.</p>
+    </ChatMessage>
+
+    <ChatMessage author="ether" continued>
+        <p><strong>Ejemplo 1</strong> · Detectar cuando el bot está listo (<code>encendido</code>)</p>
+        <div class="not-prose">
+            <CodeWindow title="encendido.chord" lang="chord" code={encendido} />
+        </div>
+        <p><strong>¿Qué hace?</strong></p>
+        <p>
+            Escucha el evento <code>encendido</code>. Se ejecuta automáticamente una sola vez cuando el bot
+            consigue autenticarse con el Token y establece conexión con los servidores de Discord.
+        </p>
+        <p><strong>Parámetros inyectados</strong></p>
+        <p>Accede al objeto <code>usuario</code> (que representa al perfil del propio bot).</p>
+        <p><strong>Resultado</strong></p>
+        <p>
+            Imprime en la consola de comandos del sistema un mensaje de confirmación indicando el nombre del bot
+            (por ejemplo: <code>[Chordi] Bot Encendido</code>). Es el evento ideal para verificar que las
+            credenciales son correctas y que el proceso ha arrancado sin errores.
+        </p>
+    </ChatMessage>
+
+    <ChatMessage author="ether" continued>
+        <p><strong>Ejemplo 2</strong> · Dar la bienvenida a nuevos usuarios (<code>entradaMiembro</code>)</p>
+        <div class="not-prose">
+            <CodeWindow title="entradaMiembro.chord" lang="chord" code={entrada} />
+        </div>
+        <p><strong>¿Qué hace?</strong></p>
+        <p>
+            Escucha el evento <code>entradaMiembro</code>, el cual se dispara cada vez que un nuevo usuario se une
+            a un servidor donde el bot está presente.
+        </p>
+        <p><strong>Parámetros inyectados</strong></p>
+        <p>Recibe el objeto <code>miembro</code> con toda la información sobre el usuario recién llegado.</p>
+        <p><strong>Resultado</strong></p>
+        <p>
+            Envía un mensaje automático al canal de texto con ID especificada. Utiliza la sintaxis de mención de
+            Discord (<code>&lt;@ID_DEL_USUARIO&gt;</code>) concatenando <code>miembro.id</code> para etiquetar e
+            identificar directamente al usuario en el saludo.
+        </p>
+    </ChatMessage>
+
+    <ChatMessage author="ether" continued>
+        <p><strong>Ejemplo 3</strong> · Registrar salidas de usuarios (<code>idaMiembro</code>)</p>
+        <div class="not-prose">
+            <CodeWindow title="idaMiembro.chord" lang="chord" code={ida} />
+        </div>
+        <p><strong>¿Qué hace?</strong></p>
+        <p>
+            Escucha el evento <code>idaMiembro</code>, que se activa cuando un usuario abandona el servidor (ya
+            sea voluntariamente, o por expulsión/ban).
+        </p>
+        <p><strong>Parámetros inyectados</strong></p>
+        <p>
+            Recibe <code>usuario</code> (el usuario que acaba de salir), <code>servidorId</code> (el servidor
+            que ha abandonado) y <code>cliente</code>. Ya no recibe <code>miembro</code>.
+        </p>
+        <p><strong>Resultado</strong></p>
+        <p>
+            Notifica la salida en el canal especificado mandando un registro con la ID del usuario para dejar
+            constancia en el historial del chat.
+        </p>
+    </ChatMessage>
+
+    <ChatMessage author="ether" continued>
+        <p><strong>Parámetros de cada evento</strong></p>
+        <p>Estos eventos reciben los siguientes parámetros, listos para usarse con su nombre:</p>
+        <ul>
+            <li><code>mensajeBorrado</code>: <code>mensaje</code>, <code>cliente</code></li>
+            <li><code>mensajeEditado</code>: <code>mensaje</code>, <code>mensajeAnterior</code>, <code>cliente</code></li>
+            <li><code>canalEditado</code>: <code>canal</code>, <code>canalAnterior</code>, <code>cliente</code></li>
+            <li><code>rolEditado</code>: <code>rol</code>, <code>rolAnterior</code>, <code>cliente</code></li>
+            <li><code>limitado</code>: <code>ratelimit</code>, <code>cliente</code></li>
+            <li><code>idaMiembro</code>: <code>usuario</code>, <code>servidorId</code>, <code>cliente</code></li>
+            <li><code>usuarioBaneado</code> y <code>usuarioDesbaneado</code>: <code>usuario</code> (el baneado), <code>servidorId</code>, <code>cliente</code></li>
+            <li><code>expulsado</code>: <code>servidor</code>, <code>cliente</code>, <code>servidorId</code> (ignora los servidores no disponibles)</li>
+        </ul>
+        <p>
+            Los parámetros terminados en «Anterior» (<code>mensajeAnterior</code>, <code>canalAnterior</code>, <code>rolAnterior</code>) solo traen valor si el objeto estaba en la caché del bot; si no, valen <code>indefinido</code>. Lo mismo pasa con <code>mensaje.contenido</code> en <code>mensajeBorrado</code>.
+        </p>
+        <div class="not-prose">
+            <CodeWindow title="mensajeEditado.chord" lang="chord" code={editado} />
+        </div>
+        <div class="not-prose">
+            <Callout
+                kind="warning"
+                title="Cambio en la 1.8"
+                text="Los eventos «ban» y «unban» ahora se llaman «usuarioBaneado» y «usuarioDesbaneado», y reciben «usuario» en lugar de «miembro». Con los nombres antiguos el compilador da error."
+            />
+        </div>
+    </ChatMessage>
+
+    <ChatMessage author="ether" continued>
+        <p><strong>Los objetos Mensaje y Miembro</strong></p>
+        <p>
+            El parámetro <code>mensaje</code> (en <code>mensajeCreado</code>, <code>mensajeBorrado</code> y <code>mensajeEditado</code>) tiene estas propiedades:
+        </p>
+        <ul>
+            <li><code>contenido</code>: <em>Texto</em></li>
+            <li><code>autor</code>: <em>Usuario</em></li>
+            <li><code>miembro</code>: <em>Miembro</em> o <code>indefinido</code></li>
+            <li><code>canalId</code>: <em>Texto</em></li>
+            <li><code>servidorId</code>: <em>Texto</em> o <code>indefinido</code></li>
+            <li><code>enlace</code>: <em>Texto</em></li>
+            <li><code>fijado</code>: <em>Booleano</em></li>
+            <li><code>adjuntos</code>: lista de textos (las URLs)</li>
+            <li><code>menciones</code>: lista de <em>Usuario</em></li>
+        </ul>
+        <div class="not-prose">
+            <CodeWindow title="mensajeCreado.chord" lang="chord" code={mensajeProps} />
+        </div>
+        <p>
+            El parámetro <code>miembro</code> (por ejemplo en <code>entradaMiembro</code>) es un <em>Miembro</em>, con las mismas propiedades en español que <em>Usuario</em>. Y <code>usuario.nombre</code> y <code>miembro.nombre</code> funcionan siempre. De momento no hay fecha
+            del mensaje, ni embeds, ni métodos: responder o borrar siguen siendo acciones del lenguaje.
+        </p>
+    </ChatMessage>
+
+    <ChatMessage author="ether" continued>
+        <p>Aquí una lista de todos los eventos existentes:</p>
+        {
+            grupos.map((grupo) => (
+                <>
+                    <p>
+                        <strong>{grupo.titulo}</strong>
+                    </p>
+                    <ul>
+                        {grupo.eventos.map((evento) => (
+                            <li>
+                                <code>{evento}</code>
+                            </li>
+                        ))}
+                    </ul>
+                </>
+            ))
+        }
+    </ChatMessage>
+
+    <ChatMessage author="ether">
+        <div class="not-prose">
+            <Callout
+                kind="warning"
+                title="Importante"
+                text="Considera en todo momento organizar tu proyecto de la siguiente forma para que funcione y quede ordenado."
+            />
+        </div>
+        <DocImage
+            src="/images/docs/dischord/estructura-proyecto.png"
+            alt="El árbol del proyecto TuToBot: dentro de src, las carpetas comandos (con Ping.chord), componentes y eventos (con encendido.chord, entradaMiembro.chord e idaMiembro.chord), y el archivo index.chord"
+            caption="La estructura recomendada del proyecto"
+            width={237}
+            height={255}
+        />
+    </ChatMessage>
+</TutorialSection>

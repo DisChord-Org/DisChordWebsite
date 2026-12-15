@@ -1,0 +1,117 @@
+---
+import Icon from '@/components/ui/Icon.astro';
+import { DOC_SETS, type DocSet } from '@/data/docs/sets';
+
+interface Props {
+    current: DocSet;
+}
+
+const { current } = Astro.props;
+
+// The sets, in order, cut into groups: DisChord alone, then Técnico, then Test.
+const groups: { title?: string; sets: DocSet[] }[] = [];
+for (const set of DOC_SETS) {
+    const last = groups.at(-1);
+    if (last && last.title === set.group) last.sets.push(set);
+    else groups.push({ title: set.group, sets: [set] });
+}
+---
+
+<!-- The dropdown that switches which documentation the sidebar shows. -->
+<details class="docs-switcher" data-docs-switcher>
+    <summary>
+        <Icon name={current.icon} class="text-lg text-accent-light" />
+        <span class="min-w-0 flex-1">
+            <span class="block font-pixel text-[10px] uppercase tracking-widest text-muted">
+                {current.group ?? 'Documentación'}
+            </span>
+            <span class="block truncate font-pixel text-sm">{current.label}</span>
+        </span>
+        <Icon name="bi-chevron-expand" class="docs-switcher-caret text-muted" />
+    </summary>
+
+    <div class="docs-switcher-menu">
+        {
+            groups.map((group) => (
+                <div>
+                    {group.title && (
+                        <p class="px-3 pb-1 pt-3 font-pixel text-[10px] uppercase tracking-widest text-muted">
+                            {group.title}
+                        </p>
+                    )}
+                    <ul>
+                        {group.sets.map((set) => (
+                            <li>
+                                <a
+                                    href={set.home}
+                                    aria-current={set.id === current.id ? 'true' : undefined}
+                                    class:list={[
+                                        'flex items-center gap-3 border-l-4 px-3 py-2 text-sm',
+                                        set.id === current.id
+                                            ? 'border-accent bg-panel text-fg'
+                                            : 'border-transparent text-muted hover:border-accent-light hover:text-fg',
+                                    ]}
+                                >
+                                    <Icon name={set.icon} class="text-base" />
+                                    <span class="flex-1">{set.label}</span>
+                                    {set.id === current.id && <Icon name="bi-check-lg" class="text-accent-light" />}
+                                </a>
+                            </li>
+                        ))}
+                    </ul>
+                </div>
+            ))
+        }
+    </div>
+</details>
+
+<script>
+    // The menu closes when you click outside of it or press Escape.
+    const switchers = [...document.querySelectorAll<HTMLDetailsElement>('[data-docs-switcher]')];
+
+    document.addEventListener('click', (event) => {
+        for (const switcher of switchers) {
+            if (switcher.open && !switcher.contains(event.target as Node)) switcher.open = false;
+        }
+    });
+    document.addEventListener('keydown', (event) => {
+        if (event.key !== 'Escape') return;
+        for (const switcher of switchers) {
+            if (!switcher.open) continue;
+            switcher.open = false;
+            switcher.querySelector('summary')?.focus();
+        }
+    });
+</script>
+
+<style is:global>
+    .docs-switcher {
+        background: var(--color-bg-soft);
+        border: 2px solid var(--color-line-strong);
+    }
+    .docs-switcher[open] {
+        border-color: var(--color-accent);
+    }
+    .docs-switcher summary {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        padding: 0.65rem 0.75rem;
+        cursor: pointer;
+        list-style: none;
+    }
+    .docs-switcher summary::-webkit-details-marker {
+        display: none;
+    }
+    .docs-switcher summary:hover {
+        background: var(--color-panel);
+    }
+    .docs-switcher summary:focus-visible {
+        outline: 2px solid var(--color-accent-light);
+        outline-offset: 2px;
+    }
+    .docs-switcher-menu {
+        padding-bottom: 0.4rem;
+        border-top: 2px solid var(--color-line-strong);
+    }
+</style>

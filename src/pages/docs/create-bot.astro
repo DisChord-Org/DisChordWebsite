@@ -1,0 +1,51 @@
+---
+import DocsLayout from '@/layouts/DocsLayout.astro';
+import ChatMessage from '@/components/docs/ChatMessage.astro';
+import DifficultyIcon from '@/components/docs/DifficultyIcon.astro';
+import DocIndex from '@/components/docs/DocIndex.astro';
+import { numbered } from '@/lib/docs/doc-index';
+import { CREATE_BOT_BASE, CREATE_BOT_INDEX } from '@/data/docs/create-bot';
+
+const entries = numbered(CREATE_BOT_INDEX, CREATE_BOT_BASE);
+---
+
+<DocsLayout title="Crear bot" description="Registra tu bot en Discord y consigue su Token, antes de empezar a programarlo con DisChord.">
+    <h1>Crear bot</h1>
+
+    <p class="not-prose flex items-center gap-2 text-sm text-muted">
+        <DifficultyIcon level="easy" size={20} />
+        <span>Nivel <strong class="font-pixel text-xs text-fg">sencillo</strong></span>
+    </p>
+
+    <h2>Introducción</h2>
+
+    <ChatMessage author="ether">
+        <p>
+            Antes de empezar a programar con DisChord, es fundamental entender cómo <strong>«cobra vida»</strong> un bot.
+        </p>
+        <p>
+            Discord nos ofrece un portal online donde, con solo unos clics, podemos registrar un bot. Sin embargo,
+            en ese momento el bot es solo un cascarón vacío: Discord no sabe qué queremos que haga ni cómo debe
+            reaccionar. Para darle instrucciones, necesitamos «enviarle» nuestro código.
+        </p>
+        <p>
+            Para que Discord sepa que el código que estamos escribiendo nos pertenece y que debe ejecutarse en
+            nuestro bot (y no en el de otra persona), nos entregará una «llave» única llamada <strong>Token</strong>.
+        </p>
+    </ChatMessage>
+
+    <ChatMessage author="ether" continued>
+        <p>Piensa en el Token como una <strong>credencial secreta</strong>:</p>
+        <ul>
+            <li>Discord crea la identidad del bot en sus servidores.</li>
+            <li>Tú escribes el cerebro del bot en DisChord.</li>
+            <li>El Token une ambas partes, permitiendo que Discord identifique tu código y le deje controlar al bot.</li>
+        </ul>
+    </ChatMessage>
+
+    <h2>Índice</h2>
+
+    <p>Cada apartado tiene su propia página, que también encontrarás en el menú de la izquierda.</p>
+
+    <DocIndex entries={entries} />
+</DocsLayout>

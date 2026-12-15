@@ -1,0 +1,71 @@
+---
+import TutorialSection from '@/components/docs/TutorialSection.astro';
+import ChatMessage from '@/components/docs/ChatMessage.astro';
+import DocImage from '@/components/docs/DocImage.astro';
+import CodeWindow from '@/components/ui/CodeWindow.astro';
+import { CHORD_BASE, CHORD_INDEX } from '@/data/docs/chord';
+
+const code = `var dinero es 10
+
+si (dinero mayor 50) {
+    consola.imprimir("Puedes comprar el juego Premium")
+} ademas si (dinero mayor_igual 10) {
+    imprimir("Puedes comprar el juego Estándar")
+} sino {
+    imprimir("No tienes dinero suficiente")
+}`;
+---
+
+<TutorialSection id="ademas-si" index={CHORD_INDEX} base={CHORD_BASE} tutorial="Chord">
+    <ChatMessage author="ether">
+        <p>
+            A veces no solo tienes dos opciones (blanco o negro), sino que tienes varias preguntas intermedias. El <code>ademas si</code> sirve para hacer una nueva pregunta si la anterior falló.
+        </p>
+        <p>
+            Puedes poner tantos <code>ademas si</code> como quieras entre un <code>si</code> y un <code>sino</code>.
+        </p>
+        <div class="not-prose">
+            <CodeWindow title="index.chord" lang="chord" code={code} />
+        </div>
+        <DocImage
+            src="/images/docs/chord/condiciones-ademas-si.png"
+            alt="DisChord Code Studio con un si, un ademas si y un sino sobre dinero igual a 10; la consola muestra: Puedes comprar el juego Estándar"
+            caption="Con dinero igual a 10 se cumple el ademas si, y es lo único que se ejecuta"
+            width={790}
+            height={846}
+        />
+    </ChatMessage>
+
+    <h2>¿Cómo lo entiende DisChord?</h2>
+
+    <ChatMessage author="ether">
+        <ol>
+            <li>
+                Mira el <code>si</code>: «¿<code>dinero</code> es mayor a 50?» → <strong>falso</strong> (10 no es
+                mayor a 50).
+            </li>
+            <li>
+                Salta al <code>ademas si</code>: «¿<code>dinero</code> es mayor o igual a 10?» →
+                <strong>verdadero</strong>.
+            </li>
+            <li>
+                Ejecuta ese bloque y se olvida de todo lo demás: ya no mira el <code>sino</code>.
+            </li>
+        </ol>
+    </ChatMessage>
+
+    <ChatMessage author="chordi">
+        <p>
+            Mi madre me dijo: «Ve a la tienda, compra una barra de pan y si hay huevos, trae diez»
+        </p>
+        <p>¡He vuelto con diez barras de pan! 🥖🥖🥖🥖🥖🥖🥖🥖🥖🥖</p>
+    </ChatMessage>
+
+    <ChatMessage author="ether">
+        <p>esta vez te has pasado</p>
+    </ChatMessage>
+
+    <ChatMessage author="chordi">
+        <p>Ya te dije que contar chistes no es lo mío</p>
+    </ChatMessage>
+</TutorialSection>

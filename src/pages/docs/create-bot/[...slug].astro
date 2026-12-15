@@ -1,0 +1,28 @@
+---
+import TutorialSection from '@/components/docs/TutorialSection.astro';
+import { unwritten } from '@/lib/docs/doc-index';
+import { CREATE_BOT_BASE, CREATE_BOT_INDEX } from '@/data/docs/create-bot';
+
+// A page file of its own takes the place of the page of its section, so the sections that are
+// written are left out of this one.
+export function getStaticPaths() {
+    const written = Object.keys(import.meta.glob(['./*.astro', './*/*.astro']));
+
+    return unwritten(CREATE_BOT_INDEX, CREATE_BOT_BASE, written).map(({ entry, slug }) => ({
+        params: { slug },
+        props: { id: entry.id, soon: Boolean(entry.soon) },
+    }));
+}
+
+interface Props {
+    id: string;
+    /** Planned, not written yet. */
+    soon: boolean;
+}
+
+const { id, soon } = Astro.props;
+---
+
+<TutorialSection id={id} index={CREATE_BOT_INDEX} base={CREATE_BOT_BASE} tutorial="Crear bot" noindex>
+    <p class="text-muted">{soon ? 'Próximamente.' : 'Esta sección está en preparación.'}</p>
+</TutorialSection>

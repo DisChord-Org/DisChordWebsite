@@ -1,0 +1,20 @@
+---
+// Rendered by the server: the downloads point to the latest release (data/live.ts).
+export const prerender = false;
+
+// The page depends on a number that is refreshed every hour: browsers and caches may keep it for
+// five minutes, and a shared cache for an hour.
+Astro.response.headers.set('Cache-Control', 'public, max-age=300, s-maxage=3600');
+
+import Base from '@/layouts/Base.astro';
+import InstallGuide from '@/components/install/InstallGuide.astro';
+---
+
+<Base
+    title="Instalación · DisChord"
+    description="Cómo instalar DisChord Code Studio, el editor de DisChord, paso a paso en Windows, Linux y macOS."
+>
+    <main>
+        <InstallGuide />
+    </main>
+</Base>

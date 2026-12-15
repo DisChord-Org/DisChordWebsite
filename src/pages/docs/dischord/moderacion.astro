@@ -1,0 +1,147 @@
+---
+import TutorialSection from '@/components/docs/TutorialSection.astro';
+import ChatMessage from '@/components/docs/ChatMessage.astro';
+import CodeWindow from '@/components/ui/CodeWindow.astro';
+import Callout from '@/components/ui/Callout.astro';
+import { DISCHORD_BASE, DISCHORD_INDEX } from '@/data/docs/dischord';
+
+const banear = `nuevo comando Castiga {
+    descripcion "castiga"
+
+    opciones {
+        objetivo {
+            tipo "usuario"
+            descripcion "a quien"
+            requerido verdadero
+        }
+    }
+
+    banear miembro {
+        usuario objetivo
+        razon "spam"
+        borrarMensajes 3600
+    }
+}`;
+
+const desbanear = `nuevo comando Perdona {
+    descripcion "perdona a alguien"
+
+    desbanear usuario {
+        usuario "123456789"
+        razon "apelacion aceptada"
+    }
+}`;
+
+const expulsar = `nuevo evento mensajeCreado {
+    expulsar miembro {
+        usuario mensaje.autor
+        razon "spam"
+    }
+}`;
+
+const propiedades = [
+    {
+        nombre: 'usuario',
+        requerido: true,
+        texto: 'A quién se aplica la acción: un usuario, un texto con su ID, o una promesa de uno.',
+    },
+    {
+        nombre: 'razon',
+        requerido: true,
+        texto: 'El motivo. Es obligatorio, porque queda en el registro de auditoría del servidor.',
+    },
+    { nombre: 'servidor', requerido: false, texto: 'El servidor donde se aplica. Por defecto, el del comando o evento.' },
+    {
+        nombre: 'borrarMensajes',
+        requerido: false,
+        texto: 'Solo en banear. Los segundos de mensajes del usuario que se borran: un número entero de 0 a 604800.',
+    },
+];
+
+const errores = [
+    'Sin «razon», el compilador avisa de que se esperaba «razon».',
+    '«borrarMensajes» fuera del rango de 0 a 604800 es un error.',
+    '«usuario» debe ser un usuario, un texto con su ID o una promesa de uno; un número, por ejemplo, no vale.',
+    'Estas acciones no pueden ir dentro de un bucle: moderar en serie es el patrón de un baneo o una expulsión masivos.',
+    'Solo pueden usarse dentro de un comando o de un evento, porque necesitan el cliente y el servidor de su contexto.',
+    'No se puede desbanear dentro de «usuarioBaneado» ni banear dentro de «usuarioDesbaneado»: se dispararían a sí mismos una y otra vez. Con expulsar dentro de «entradaMiembro» pasa lo mismo, expulsaría a quien acaba de entrar.',
+];
+---
+
+<TutorialSection id="moderacion" index={DISCHORD_INDEX} base={DISCHORD_BASE} tutorial="DisChord">
+    <ChatMessage author="ether">
+        <p>
+            Tu bot también puede <strong>moderar</strong>. Hay tres bloques, que se escriben igual que el resto:
+            una propiedad por línea.
+        </p>
+        <ul>
+            <li><code>banear miembro</code>: banea a alguien del servidor.</li>
+            <li><code>desbanear usuario</code>: le quita el ban.</li>
+            <li><code>expulsar miembro</code>: lo expulsa (puede volver a entrar).</li>
+        </ul>
+        <div class="not-prose">
+            <CodeWindow title="Castiga.chord" lang="chord" code={banear} />
+        </div>
+    </ChatMessage>
+
+    <ChatMessage author="ether" continued>
+        <p><strong>Propiedades</strong></p>
+        <ul>
+            {
+                propiedades.map((p) => (
+                    <li>
+                        <code>{p.nombre}</code> :: <strong>{p.requerido ? 'Requerido' : 'Opcional'}</strong>
+                        <p>{p.texto}</p>
+                    </li>
+                ))
+            }
+        </ul>
+    </ChatMessage>
+
+    <ChatMessage author="ether" continued>
+        <p><strong>Más ejemplos</strong></p>
+        <div class="not-prose">
+            <CodeWindow title="Perdona.chord" lang="chord" code={desbanear} />
+        </div>
+        <div class="not-prose">
+            <CodeWindow title="mensajeCreado.chord" lang="chord" code={expulsar} />
+        </div>
+    </ChatMessage>
+
+    <ChatMessage author="ether" continued>
+        <p><strong>Errores de compilación</strong></p>
+        <ul>
+            {errores.map((error) => <li>{error}</li>)}
+        </ul>
+    </ChatMessage>
+
+    <ChatMessage author="ether" continued>
+        <p><strong>Barreras de seguridad</strong></p>
+        <p>
+            Para que un fallo no se convierta en un desastre, DisChord pone límites al ejecutar estas acciones:
+        </p>
+        <ul>
+            <li>
+                En un comando, quien lo ejecuta necesita el permiso de Discord correspondiente (Banear miembros
+                para banear y desbanear, Expulsar miembros para expulsar). En un evento actúa el bot solo.
+            </li>
+            <li>
+                Hay una cuota por servidor y acción cada 10 minutos: 3 baneos, 5 desbaneos y 5 expulsiones. Se
+                duplica por cada orden de magnitud de servidores del bot, con un tope de ×8.
+            </li>
+            <li>Nunca se aplican contra el propio bot, el dueño del servidor ni quien ejecuta el comando.</li>
+            <li>Dentro de un comando, el objetivo debe tener un rol más bajo que quien lo ordena.</li>
+            <li>
+                La razón de auditoría lleva delante el comando y quien lo ordenó, para saber siempre de dónde
+                vino.
+            </li>
+        </ul>
+        <div class="not-prose">
+            <Callout
+                kind="info"
+                title="Sin probar contra Discord"
+                text="Estas barreras se han comprobado con pruebas internas, no con un bot real en un servidor. Si encuentras un comportamiento distinto, cuéntanoslo en el servidor de soporte."
+            />
+        </div>
+    </ChatMessage>
+</TutorialSection>

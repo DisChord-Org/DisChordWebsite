@@ -1,0 +1,86 @@
+---
+import TutorialSection from '@/components/docs/TutorialSection.astro';
+import ChatMessage from '@/components/docs/ChatMessage.astro';
+import CodeWindow from '@/components/ui/CodeWindow.astro';
+import { TYPING_BASE, TYPING_INDEX } from '@/data/docs/typing';
+
+const inferidas = `var edad es 5            // numero
+var nombre es "Ana"      // texto
+var activo es verdadero  // booleano`;
+---
+
+<TutorialSection id="inferencia-de-tipos" index={TYPING_INDEX} base={TYPING_BASE} tutorial="Tipado">
+    <ChatMessage author="ether">
+        <p>
+            No siempre hace falta escribir el tipo. Si declaras una variable sin él, el compilador lo deduce del
+            valor inicial:
+        </p>
+        <div class="not-prose">
+            <CodeWindow title="index.chord" lang="chord" code={inferidas} />
+        </div>
+        <p>
+            Estas tres variables tienen tipo igual que si lo hubieras escrito tú. Es lo mismo que:
+        </p>
+        <div class="not-prose">
+            <CodeWindow title="index.chord" lang="chord" code={'var edad tipo numero es 5'} />
+        </div>
+    </ChatMessage>
+
+    <ChatMessage author="chordi">
+        <p>o sea que el compilador adivina el tipo solito. qué cosa más lista, beep</p>
+    </ChatMessage>
+
+    <h2>De dónde sale el tipo</h2>
+
+    <ChatMessage author="ether">
+        <p>El compilador lo deduce de:</p>
+        <ul>
+            <li>
+                <strong>Un valor literal.</strong> <code>5</code> es <code>numero</code>, <code>"Ana"</code> es <code>texto</code>, <code>verdadero</code> es <code>booleano</code>.
+            </li>
+            <li>
+                <strong>Una lista o un objeto.</strong> Una lista de textos se infiere como lista de <code>texto</code>, y un objeto sencillo como <code>bdo</code>.
+            </li>
+            <li>
+                <strong>Lo que devuelve una función o un miembro de la librería.</strong> Si guardas el resultado de
+                una llamada, la variable toma el tipo de retorno de esa función.
+            </li>
+            <li>
+                <strong>Una función sin anotar.</strong> Su tipo de retorno se deduce de sus <code>devolver</code>: si devuelve <code>1</code>, devuelve <code>numero</code>.
+            </li>
+            <li>
+                <strong>Una función que puede acabar sin <code>devolver</code>.</strong> Su tipo incluye <code>indefinido</code>, porque en ese camino no entrega nada.
+            </li>
+            <li>
+                <strong>El resultado de <code>enviar mensaje</code>.</strong> <code>var m es enviar mensaje {'{'} … {'}'}</code> da a <code>m</code> el tipo <code>Mensaje</code>.
+            </li>
+            <li>
+                <strong>La variable de un <code>para</code>.</strong> Es el tipo del elemento de la lista, <code>numero</code> en un <code>rango()</code> y <code>texto</code> al recorrer un texto.
+            </li>
+            <li>
+                <strong>Los métodos de lista que devuelven lista</strong> (<code>filtrar</code>, <code>ordenar</code>, <code>invertir</code>…) conservan el tipo: una <code>numero[]</code> filtrada sigue siendo <code>numero[]</code>.
+            </li>
+        </ul>
+        <p>
+            Los parámetros implícitos de comandos y eventos (<code>usuario</code>, <code>miembro</code>, <code>mensaje</code>, <code>servidorId</code>, <code>opciones</code>…) también tienen tipo. Y la
+            variable de un <code>para</code> no se puede volver a declarar dentro del bucle: da el error
+            «Identificador duplicado».
+        </p>
+    </ChatMessage>
+
+    <h2>Cuándo no se puede deducir</h2>
+
+    <ChatMessage author="ether">
+        <p>
+            Si el valor no tiene tipo, el compilador no inventa uno y rechaza la declaración. Es el caso de una
+            función que no devuelve nada (más adelante se verá, en <a href="/docs/typing/funciones/funciones-que-no-devuelven-nada">Funciones que no devuelven nada</a>).
+        </p>
+    </ChatMessage>
+
+    <ChatMessage author="claude">
+        <p>
+            Si dudas de qué tipo ha deducido el compilador, puedes escribirlo tú mismo: es exactamente lo mismo, solo
+            que a la vista. Lo veíamos en el <a href="/docs/typing/variables/tipos-en-variables">1.1</a>.
+        </p>
+    </ChatMessage>
+</TutorialSection>

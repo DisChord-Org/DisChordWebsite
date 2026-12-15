@@ -1,0 +1,134 @@
+---
+import Section from '@/components/layout/Section.astro';
+import Panel from '@/components/ui/Panel.astro';
+import Button from '@/components/ui/Button.astro';
+import PixelRects from '@/components/pixel/PixelRects.astro';
+import PixelSprite from '@/components/pixel/PixelSprite.astro';
+import { HOME } from '@/data/home';
+import { seeded, type PixelRect } from '@/lib/pixel/pixel';
+import { PALETTE } from '@/lib/pixel/palette';
+import {
+    GHOST_ARM,
+    GHOST_BODY,
+    GHOST_HAPPY,
+    GHOST_HEIGHT,
+    GHOST_HEM_A,
+    GHOST_HEM_B,
+    GHOST_WIDTH,
+    MASCOT_PALETTE,
+} from '@/lib/pixel/mascots';
+
+/*
+ * The end of the home: a terminal that types the call to action, on top of a little world
+ * (a rising sun, the ground and the ghost) that reacts when the mouse is over the button.
+ */
+// The copy of the end of the home: it asks, it does not order. The ">" is the prompt, not part of the title.
+const title = '¿Lo instalamos?';
+const text = 'Son unos minutos. En Windows saldrá un aviso azul, es normal.';
+const { label: _label, ...buttonProps } = { ...HOME.cta.action, href: '/installation' };
+const label = 'Instalar el editor';
+
+// The sun is amber (the token may not exist yet, so the hex goes as a fallback); darker towards the horizon.
+const AMBER = 'var(--color-amber, #f2b84b)';
+const AMBER_MID = `color-mix(in srgb, ${AMBER} 82%, #000)`;
+const AMBER_LOW = `color-mix(in srgb, ${AMBER} 64%, #000)`;
+
+// The world: 160x24 cells, the ground starts at row 18.
+const WIDTH = 160;
+const HEIGHT = 24;
+const HORIZON = 18;
+const cell = (x: number, y: number, w: number, h: number, fill: string): PixelRect => ({ x, y, w, h, fill });
+const rand = seeded(5);
+
+const sun: PixelRect[] = [];
+const SUN_X = 132;
+const SUN_R = 13;
+for (let y = HORIZON - SUN_R; y < HORIZON; y++) {
+    const dy = HORIZON - y;
+    if (dy === 1 || dy === 2 || dy === 4) continue; // slits, like the one in the hero
+    for (let x = SUN_X - SUN_R; x <= SUN_X + SUN_R; x++) {
+        if (Math.hypot(x + 0.5 - SUN_X, y + 0.5 - HORIZON) > SUN_R) continue;
+        sun.push(cell(x, y, 1, 1, dy > 9 ? AMBER : dy > 5 ? AMBER_MID : AMBER_LOW));
+    }
+}
+
+const stars: PixelRect[] = [];
+for (let i = 0; i < 16; i++) {
+    const x = 36 + Math.floor(rand() * 90);
+    const y = 1 + Math.floor(rand() * 12);
+    stars.push(cell(x, y, 1, 1, rand() > 0.5 ? PALETTE.muted : PALETTE.lineStrong));
+}
+
+const ground: PixelRect[] = [
+    cell(0, HORIZON + 1, WIDTH, HEIGHT - HORIZON - 1, PALETTE.panel),
+    cell(0, HORIZON, WIDTH, 1, PALETTE.lineStrong),
+];
+for (let x = 1; x < WIDTH; x += 8) ground.push(cell(x, HORIZON, 3, 1, PALETTE.muted));
+for (let y = HORIZON + 1; y < HEIGHT; y++) {
+    for (let x = 0; x < WIDTH; x++) {
+        if (rand() < 0.1) ground.push(cell(x, y, 1, 1, PALETTE.line));
+    }
+}
+
+const GHOST_X = 16;
+const GHOST_Y = HORIZON - GHOST_HEIGHT;
+const shadow = [cell(GHOST_X + 2, HORIZON + 1, GHOST_WIDTH - 4, 1, PALETTE.bg)];
+const p = MASCOT_PALETTE;
+import '@/styles/scenes/cta.css';
+---
+
+<Section class="pb-24">
+    <Panel class="cta overflow-hidden">
+        <!-- The title bar of the terminal. -->
+        <div class="flex items-center gap-3 border-b-2 border-line-strong bg-bg-soft px-4 py-2.5">
+            <span class="flex gap-1.5" aria-hidden="true">
+                <span class="size-2.5 bg-accent"></span>
+            </span>
+            <span class="font-pixel text-xs text-muted">terminal</span>
+        </div>
+
+        <div class="bg-bg-soft px-6 pt-8 sm:px-10">
+            <h2 class="cta-line font-pixel text-xl leading-snug sm:text-3xl" style={`--chars: ${title.length}`}>
+                <span class="cta-prompt text-accent-light" aria-hidden="true">&gt;</span>{' '}
+                <span class="cta-typed">{title}</span>
+            </h2>
+            <!-- #7f848e on the panel (#111214) is about 5:1, and still reads as a code comment. -->
+            <p class="cta-comment mt-3 font-pixel text-sm text-[#7f848e]">// {text}</p>
+
+            <div class="mt-7">
+                <Button {...buttonProps} class="cta-button">{label}</Button>
+            </div>
+        </div>
+
+        <!-- The world: the ghost waits next to the button, and jumps when the mouse is on it. -->
+        <svg
+            class="pixelated block h-auto w-full bg-bg-soft"
+            viewBox={`0 0 ${WIDTH} ${HEIGHT}`}
+            aria-hidden="true"
+        >
+            <PixelRects rects={stars} />
+            <PixelRects rects={sun} />
+            <PixelRects rects={ground} />
+            <PixelRects rects={shadow} />
+            <g class="cta-ghost">
+                <PixelSprite grid={GHOST_BODY} palette={p} x={GHOST_X} y={GHOST_Y} />
+                <g class="cta-hem-a">
+                    <PixelSprite grid={GHOST_HEM_A} palette={p} x={GHOST_X} y={GHOST_Y + GHOST_BODY.length} />
+                </g>
+                <g class="cta-hem-b">
+                    <PixelSprite grid={GHOST_HEM_B} palette={p} x={GHOST_X} y={GHOST_Y + GHOST_BODY.length} />
+                </g>
+                <g class="cta-happy">
+                    <PixelSprite grid={GHOST_HAPPY} palette={p} x={GHOST_X} y={GHOST_Y + 4} />
+                </g>
+                <g class="cta-arm">
+                    <PixelSprite grid={GHOST_ARM} palette={p} x={GHOST_X + GHOST_WIDTH} y={GHOST_Y + 3} />
+                </g>
+            </g>
+        </svg>
+    </Panel>
+</Section>
+
+<script>
+    import '@/scripts/cta-section';
+</script>

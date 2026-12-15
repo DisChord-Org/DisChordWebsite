@@ -1,0 +1,57 @@
+---
+import TutorialSection from '@/components/docs/TutorialSection.astro';
+import ChatMessage from '@/components/docs/ChatMessage.astro';
+import { CREATE_BOT_BASE, CREATE_BOT_INDEX } from '@/data/docs/create-bot';
+---
+
+<TutorialSection id="que-es-una-aplicacion" index={CREATE_BOT_INDEX} base={CREATE_BOT_BASE} tutorial="Crear bot">
+    <ChatMessage author="ether">
+        <p>
+            Para Discord, una <strong>Aplicación</strong> es el contenedor global de tu proyecto. Imagina que es
+            una carpeta principal donde Discord guarda todo lo relacionado con lo que estás construyendo.
+        </p>
+        <p>
+            Mucha gente piensa que una Aplicación y un Bot son lo mismo, pero hay una pequeña diferencia:
+        </p>
+        <ul>
+            <li>
+                <strong>La Aplicación (el proyecto)</strong> es la base. Aquí es donde decides el nombre general,
+                el icono y ves las estadísticas. Una aplicación puede ser un Bot, pero también puede ser un juego
+                o un sistema de pagos.
+            </li>
+            <li>
+                <strong>El Bot (el usuario de Discord)</strong> es el «empleado» que vive dentro de esa
+                aplicación. Cuando activas la función de Bot, Discord crea un usuario especial que puede entrar
+                en los servidores, leer mensajes y responder.
+            </li>
+        </ul>
+    </ChatMessage>
+
+    <ChatMessage author="chordi">
+        <p>
+            ¡Exactamente! Es como cuando vas a un hotel: la Aplicación es el edificio entero y el Bot es el
+            botones que te sube las maletas ¡Yo soy un Bot tremendo!
+        </p>
+    </ChatMessage>
+
+    <ChatMessage author="ether">
+        <p>
+            Hace un rato que ya dejaste de decir «boop, beep». ¿Qué fue de tu rol de bot?
+        </p>
+    </ChatMessage>
+
+    <ChatMessage author="chordi">
+        <p>¿Eh? ¿Yo? Boop, beep ¿Cuándo dejé de decirlo?</p>
+    </ChatMessage>
+
+    <ChatMessage author="ether">
+        <img
+            src="https://cdn.discordapp.com/emojis/1033137302286901292.webp?size=96"
+            alt="Un emoji"
+            width="64"
+            height="64"
+            loading="lazy"
+            class="block size-16"
+        />
+    </ChatMessage>
+</TutorialSection>

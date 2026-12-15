@@ -1,0 +1,96 @@
+---
+import TutorialSection from '@/components/docs/TutorialSection.astro';
+import ChatMessage from '@/components/docs/ChatMessage.astro';
+import CodeWindow from '@/components/ui/CodeWindow.astro';
+import DocImage from '@/components/docs/DocImage.astro';
+import { DISCHORD_BASE, DISCHORD_INDEX } from '@/data/docs/dischord';
+
+const encender = `encender bot {
+    token "tu_token"
+    prefijo "/"
+    intenciones [ "Servidores" ]
+}`;
+---
+
+<TutorialSection id="encender-tu-bot" index={DISCHORD_INDEX} base={DISCHORD_BASE} tutorial="DisChord">
+    <ChatMessage author="ether">
+        <p>¡Vamos a encender nuestro bot de una vez!</p>
+    </ChatMessage>
+
+    <ChatMessage author="ether" continued>
+        <p>
+            Para ello vamos a usar la palabra <code>encender bot</code>, que le dice a DisChord «broer, enciendeme
+            este bot».
+        </p>
+        <p>Abre tu IDE y, en <code>src/index.chord</code>, escribe el siguiente código:</p>
+        <div class="not-prose">
+            <CodeWindow title="index.chord" lang="chord" code={encender} />
+        </div>
+        <p>
+            Recuerda reemplazar <code>"tu_token"</code> por el token de tu bot (el que copiaste en <a href="/docs/create-bot">Crear bot</a>).
+        </p>
+        <p>
+            La palabra <code>prefijo</code> es el prefix de tu bot. Si especificas <code>/</code>, tu bot tendrá
+            Slash Commands activos. Si quitas la barra diagonal, se eliminarán los comandos de barra diagonal.
+        </p>
+    </ChatMessage>
+
+    <ChatMessage author="ether" continued>
+        <p>
+            Guarda el fichero. Al pulsar en <strong>Ejecutar</strong> o hacer <code>ctrl+r</code>, aparecerá esto
+            en la terminal y tu bot se encenderá:
+        </p>
+        <DocImage
+            src="/images/docs/dischord/encender-bot-terminal.png"
+            alt="La terminal con tres líneas INFO de Seyfert: CommandHandler loaded, ComponentHandler loaded y EventHandler loaded"
+            caption="La terminal al encender el bot"
+            width={854}
+            height={180}
+        />
+    </ChatMessage>
+    <ChatMessage author="ether" continued>
+        <p><strong>Propiedades personalizadas</strong></p>
+        <p>
+            En <code>encender bot</code> también puedes agregar tus propias propiedades, y usarlas en cualquier
+            parte del bot a través de <code>cliente.&lt;nombre&gt;</code>. El compilador te avisa si:
+        </p>
+        <ul>
+            <li>la propiedad nueva ya existe en <code>cliente</code> (error);</li>
+            <li>una clave parece una errata de otra conocida: te sugiere la correcta;</li>
+            <li>faltan intenciones que tus eventos necesitan.</li>
+        </ul>
+    </ChatMessage>
+
+    <ChatMessage author="ether" continued>
+        <p>
+            Además, puedes agregar más intenciones si las funciones de tu bot lo requieren. Son bastante
+            expresivas, aquí la lista:
+        </p>
+        <ol>
+            <li><code>ConfiguracionDelAutomoderador</code></li>
+            <li><code>EjecucionDelAutomoderador</code></li>
+            <li><code>EncuestasPorPrivado</code></li>
+            <li><code>ReaccionesPorPrivado</code></li>
+            <li><code>EscribiendoPorPrivado</code></li>
+            <li><code>MensajesDirectos</code></li>
+            <li><code>ExpresionesDelServidor</code></li>
+            <li><code>IntegracionesDelServidor</code></li>
+            <li><code>InvitacionesDelServidor</code></li>
+            <li><code>MiembrosDelServidor</code></li>
+            <li><code>EncuestasDelServidor</code></li>
+            <li><code>ReaccionesEnServidor</code></li>
+            <li><code>EscribiendoEnElServidor</code></li>
+            <li><code>MensajesDelServidor</code></li>
+            <li><code>ModeracionDelServidor</code></li>
+            <li><code>EstadosDelServidor</code></li>
+            <li><code>EventosProgramadosDelServidor</code></li>
+            <li><code>EstadosDeVozDelServidor</code></li>
+            <li><code>WebhooksDelServidor</code></li>
+            <li><code>Servidores</code></li>
+            <li><code>ContenidoDelMensaje</code></li>
+        </ol>
+        <p>
+            Recuerda que algunas intenciones requerirán privilegios activos en el Developer Portal (los <a href="/docs/create-bot/bot/intents">Intents</a> de la pestaña Bot).
+        </p>
+    </ChatMessage>
+</TutorialSection>

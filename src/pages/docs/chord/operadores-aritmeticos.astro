@@ -1,0 +1,215 @@
+---
+import TutorialSection from '@/components/docs/TutorialSection.astro';
+import ChatMessage from '@/components/docs/ChatMessage.astro';
+import CodeWindow from '@/components/ui/CodeWindow.astro';
+import Callout from '@/components/ui/Callout.astro';
+import { CHORD_BASE, CHORD_INDEX } from '@/data/docs/chord';
+
+const sumar = `consola.imprimir(1 mas 1) // resultado: 2
+imprimir(1 + 1) // resultado: 2
+
+// sumar textos
+imprimir("1" mas "1") // resultado: "11"
+imprimir("1" + "1") // resultado: "11"`;
+
+const concatenar = `consola.imprimir("hola" mas "mundo") // "holamundo"
+imprimir("hola" mas "mundo" mas "xd") // "holamundoxd"
+imprimir("hola" + "mundo") // "holamundo"
+imprimir("hola" + "mundo" + "xd") // "holamundoxd"`;
+
+const llaves = `consola.imprimir("5 por 5 = {5*5}") // "5 por 5 = 25"
+
+var nombre es "ether"
+imprimir("hola {nombre}") // "hola ether"`;
+
+const restar =`imprimir(1 menos 1) // resultado: 0
+imprimir(1 - 1) // resultado: 0`;
+
+const negativos = `var x es 5
+imprimir(-1) // -1
+imprimir(menos 1) // -1
+imprimir(-x) // -5`;
+
+const multiplicar =`consola.imprimir(2 por 2) // 4
+imprimir(2 * 2) // 4`;
+
+const dividir = `imprimir(4 entre 2) // 2
+imprimir(4 / 2) // 2`;
+
+const resto = `consola.imprimir(4 resto 3) // 1
+imprimir(4 % 3) // 1`;
+
+const exponente = `imprimir(4 exp 3) // 64
+imprimir(4 ** 3) // 64`;
+
+const espacios = `/*
+    también puedo usar estos comentarios en forma de bloque,
+    todo lo que hay dentro de este bloque se ignora.
+*/
+
+consola.imprimir("hola" mas espacio mas "mundo") // "hola mundo"
+imprimir("hola" mas intro mas "mundo")
+/*
+    devuelve:
+    "hola
+    mundo"
+*/`;
+---
+
+<TutorialSection id="operadores-aritmeticos" index={CHORD_INDEX} base={CHORD_BASE} tutorial="Chord">
+    <ChatMessage author="ether">
+        <p>
+            Los <strong>operadores aritméticos</strong> son los que nos permiten realizar sumas, restas,
+            multiplicaciones, divisiones, etc.
+        </p>
+    </ChatMessage>
+
+    <h2>Suma</h2>
+
+    <ChatMessage author="ether">
+        <p>
+            Generalmente, en programación puedes sumar números y textos usando el signo <code>+</code>. En
+            DisChord puedes usar el signo de suma o escribir <code>mas</code> para sumar:
+        </p>
+        <div class="not-prose">
+            <CodeWindow title="index.chord" lang="chord" code={sumar} />
+        </div>
+    </ChatMessage>
+
+    <ChatMessage author="ether" continued>
+        <p>
+            La suma entre textos siempre devuelve el conjunto de los dos. Es decir, si junto <code>"hola"</code> y <code>"mundo"</code>, la consola devuelve <code>"holamundo"</code>. A esto se le
+            llama <strong>concatenación</strong>.
+        </p>
+        <div class="not-prose">
+            <CodeWindow title="index.chord" lang="chord" code={concatenar} />
+        </div>
+    </ChatMessage>
+
+    <ChatMessage author="ether" continued>
+        <p>
+            Pero hay una forma todavía más cómoda de concatenar: escribir lo que quieras dentro de <strong>llaves</strong> <code>{'{}'}</code> en mitad de un texto. Lo que haya dentro se calcula y se
+            inserta en el texto:
+        </p>
+        <div class="not-prose">
+            <CodeWindow title="index.chord" lang="chord" code={llaves} />
+        </div>
+        <p>
+            A partir de ahora usaremos sobre todo esta forma en los ejemplos, pero a veces mezclaremos las dos
+            para que no se te olvide que <code>mas</code> y <code>+</code> siguen funcionando igual.
+        </p>
+    </ChatMessage>
+
+    <h2>Resta</h2>
+
+    <ChatMessage author="ether">
+        <p>Una resta normal y corriente. Con <code>menos</code> o con el signo <code>-</code>:</p>
+        <div class="not-prose">
+            <CodeWindow title="index.chord" lang="chord" code={restar} />
+        </div>
+        <p>
+            También existen los <strong>números negativos</strong>. Se pueden escribir como <code>-1</code>,
+            como <code>menos 1</code> o poniendo el signo delante de una variable (<code>-x</code>):
+        </p>
+        <div class="not-prose">
+            <CodeWindow title="index.chord" lang="chord" code={negativos} />
+        </div>
+    </ChatMessage>
+
+    <h2>Multiplicación</h2>
+
+    <ChatMessage author="ether">
+        <p>Para la multiplicación, en forma de signo, se usa <code>*</code>; con palabras, <code>por</code>:</p>
+        <div class="not-prose">
+            <CodeWindow title="index.chord" lang="chord" code={multiplicar} />
+        </div>
+    </ChatMessage>
+
+    <h2>División</h2>
+
+    <ChatMessage author="ether">
+        <p>Para la división, en forma de signo, se usa <code>/</code>; con palabras, <code>entre</code>:</p>
+        <div class="not-prose">
+            <CodeWindow title="index.chord" lang="chord" code={dividir} />
+        </div>
+    </ChatMessage>
+
+    <h2>Resto</h2>
+
+    <ChatMessage author="ether">
+        <p>Para el resto, en forma de signo, se usa <code>%</code>; con palabras, <code>resto</code>:</p>
+        <div class="not-prose">
+            <CodeWindow title="index.chord" lang="chord" code={resto} />
+        </div>
+    </ChatMessage>
+
+    <h2>Exponente</h2>
+
+    <ChatMessage author="ether">
+        <p>Para el exponente, en forma de signo, se usa <code>**</code>; con palabras, <code>exp</code>:</p>
+        <div class="not-prose">
+            <CodeWindow title="index.chord" lang="chord" code={exponente} />
+        </div>
+    </ChatMessage>
+
+    <h2>Intro y espacio</h2>
+
+    <ChatMessage author="ether">
+        <p>
+            En los textos también puedes concatenar espacios e intros de forma simple, con <code>espacio</code> e <code>intro</code>:
+        </p>
+        <div class="not-prose">
+            <CodeWindow title="index.chord" lang="chord" code={espacios} />
+        </div>
+    </ChatMessage>
+
+    <h2>¿Es mejor usar signos o escribir «mas»?</h2>
+
+    <ChatMessage author="ether">
+        <p>
+            Esta es la pregunta del millón para los programadores experimentados. Aunque a primera vista parece más
+            «profesional» usar signos en vez de escribir <code>mas</code>, <code>menos</code>...
+        </p>
+        <p>
+            La realidad es que DisChord, internamente, siempre que encuentra un signo lo convierte a la palabra. Y
+            después, al convertir la salida en JavaScript, la palabra vuelve a ser un signo:
+        </p>
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr><th>Escribes</th><th>DisChord lo entiende como</th><th>En el JavaScript</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td><code>+</code></td><td><code>mas</code> (se convierte)</td><td><code>+</code></td></tr>
+                    <tr><td><code>mas</code></td><td><code>mas</code> (no se convierte)</td><td><code>+</code></td></tr>
+                </tbody>
+            </table>
+        </div>
+        <p>
+            En resumen: si escribes <code>+</code>, se traduce internamente a <code>mas</code> para comprenderlo. Si
+            escribes <code>mas</code>, se queda igual. <strong>El motor solo entiende una forma.</strong>
+        </p>
+    </ChatMessage>
+
+    <ChatMessage author="ether" continued>
+        <div class="not-prose">
+            <Callout
+                kind="info"
+                title="Nota para los expertos"
+                text="Aunque os parezca un sacrilegio visual, usar palabras clave en lugar de símbolos reduce la ambigüedad en lenguajes de alto nivel y hace que el transpilador sea más ligero. Menos tokens duplicados = compilación más rápida. Entonces, usar palabras reservadas, en esencia, es más ligero :>"
+            />
+        </div>
+    </ChatMessage>
+
+    <h3>Conclusión</h3>
+
+    <ChatMessage author="ether">
+        <p>
+            Usa <code>1 mas 1</code> y deja que los de la vieja escuela vivan en su comodidad visual del <code>1 + 1</code>.
+        </p>
+    </ChatMessage>
+
+    <ChatMessage author="chordi">
+        <p>¡Un boom de «realidad» para los programadores tryhards!</p>
+    </ChatMessage>
+</TutorialSection>

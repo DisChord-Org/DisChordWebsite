@@ -1,0 +1,97 @@
+---
+import TutorialSection from '@/components/docs/TutorialSection.astro';
+import ChatMessage from '@/components/docs/ChatMessage.astro';
+import CodeWindow from '@/components/ui/CodeWindow.astro';
+import { CHORD_BASE, CHORD_INDEX } from '@/data/docs/chord';
+
+const comparar = `var puntos es 10
+consola.imprimir(puntos mayor 5) // verdadero
+imprimir(puntos menor 3) // falso
+imprimir(puntos igual 10) // verdadero`;
+
+const negar = `var luzEncendida es verdadero
+imprimir(no luzEncendida) // falso`;
+
+const grupo = `var edad es 18
+var tieneDinero es verdadero
+
+// ¿Puede entrar al cine? (Necesita ser mayor de edad Y tener dinero)
+consola.imprimir(edad mayor_igual 18 y tieneDinero) // verdadero
+
+// ¿Puede merendar? (Le sirve si tiene fruta O tiene tarta)
+var tieneFruta es falso
+var tieneTarta es verdadero
+imprimir(tieneFruta o tieneTarta) // verdadero`;
+---
+
+<TutorialSection id="operadores-logicos" index={CHORD_INDEX} base={CHORD_BASE} tutorial="Chord">
+    <ChatMessage author="ether">
+        <p>
+            Los <strong>operadores lógicos</strong> son como «jueces» que analizan dos valores (o cajas) y deciden
+            si lo que está pasando es verdadero o falso. Se usan para hacerle preguntas al código.
+        </p>
+    </ChatMessage>
+
+    <h2>Comparar valores</h2>
+
+    <ChatMessage author="ether">
+        <p>Estos operadores sirven para ver quién es más grande o si alguien es igual a otro:</p>
+        <ul>
+            <li><code>mayor</code> / <code>menor</code>: para saber si un número supera a otro.</li>
+            <li>
+                <code>mayor_igual</code> / <code>menor_igual</code>: como los anteriores, pero también aceptan si
+                son idénticos.
+            </li>
+            <li><code>igual</code>: para saber si el contenido de dos cajas es el mismo.</li>
+            <li>
+                <code>igual_tipado</code>: este es un juez más estricto. No solo mira el contenido, sino que
+                también mira de qué tipo es (no es lo mismo el texto <code>"10"</code> que el número <code>10</code>).
+            </li>
+        </ul>
+        <div class="not-prose">
+            <CodeWindow title="index.chord" lang="chord" code={comparar} />
+        </div>
+        <p>
+            Cuidado: para comparar se usa <code>igual</code>, no <code>es</code>. Si escribes <code>si (x es 5)</code>, el compilador da un error, porque <code>es</code> sirve para asignar.
+        </p>
+    </ChatMessage>
+
+    <h2>El operador «no»</h2>
+
+    <ChatMessage author="ether">
+        <p>
+            El operador <code>no</code> es especial: simplemente invierte la realidad. Si algo es verdadero, lo
+            convierte en falso, y si es falso, lo hace verdadero.
+        </p>
+        <div class="not-prose">
+            <CodeWindow title="index.chord" lang="chord" code={negar} />
+        </div>
+    </ChatMessage>
+
+    <h2>Decisiones en grupo («y» / «o»)</h2>
+
+    <ChatMessage author="ether">
+        <p>A veces necesitas preguntar por varias cosas a la vez para tomar una decisión:</p>
+        <ul>
+            <li>
+                <code>y</code>: solo devuelve verdadero si <strong>todas</strong> las partes son verdad. Si una
+                falla, todo es falso. Es como una lista de la compra: si te falta un ingrediente, no puedes hacer la
+                tarta.
+            </li>
+            <li>
+                <code>o</code>: devuelve verdadero si <strong>al menos una</strong> de las partes es verdad. Es
+                como elegir un postre: «puedes comer fruta o tarta». Con que haya una de las dos, eres feliz.
+            </li>
+        </ul>
+        <div class="not-prose">
+            <CodeWindow title="index.chord" lang="chord" code={grupo} />
+        </div>
+    </ChatMessage>
+
+    <ChatMessage author="chordi">
+        <p>¡Yo quiero la tarta!</p>
+        <div class="not-prose">
+            <CodeWindow title="index.chord" lang="chord" code={'var quieroTarta es verdadero'} />
+        </div>
+    </ChatMessage>
+</TutorialSection>

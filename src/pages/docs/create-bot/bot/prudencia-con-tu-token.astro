@@ -1,0 +1,48 @@
+---
+import TutorialSection from '@/components/docs/TutorialSection.astro';
+import ChatMessage from '@/components/docs/ChatMessage.astro';
+import Callout from '@/components/ui/Callout.astro';
+import { CREATE_BOT_BASE, CREATE_BOT_INDEX } from '@/data/docs/create-bot';
+---
+
+<TutorialSection id="prudencia-con-tu-token" index={CREATE_BOT_INDEX} base={CREATE_BOT_BASE} tutorial="Crear bot">
+    <ChatMessage author="ether">
+        <div class="not-prose">
+            <Callout
+                kind="warning"
+                title="Aviso de seguridad"
+                text="Tu Token es el equivalente a la contraseña de tu cuenta bancaria, pero para tu bot. Quien tenga tu Token tiene control absoluto e ilimitado sobre el bot."
+            />
+        </div>
+        <p>Si alguien consigue tu Token, podrá:</p>
+        <ol>
+            <li>Cambiar la foto y el nombre del bot.</li>
+            <li>Entrar en todos los servidores donde el bot esté instalado.</li>
+            <li>
+                Borrar canales, expulsar usuarios, mandar spam o borrar el servidor si el bot tiene permisos de
+                administración.
+            </li>
+        </ol>
+    </ChatMessage>
+
+    <ChatMessage author="ether" continued>
+        <p><strong>Buenas prácticas obligatorias:</strong></p>
+        <ol>
+            <li><strong>NUNCA</strong> subas tu Token a GitHub, GitLab o foros públicos.</li>
+            <li>
+                <strong>NUNCA</strong> le pases tu Token a nadie (ni a amigos, ni a moderadores). El equipo de
+                Discord jamás te pedirá el Token.
+            </li>
+            <li>Al guardar tu código, acostúmbrate a abstraer el Token de los ficheros públicos.</li>
+        </ol>
+    </ChatMessage>
+
+    <ChatMessage author="ether" continued>
+        <p><strong>¿Qué hago si por error he filtrado mi Token?</strong></p>
+        <p>
+            Entra inmediatamente al Developer Portal, ve a la sección <strong>Bot</strong> y haz clic en <strong>Reset Token</strong>. Esto destruirá la clave filtrada y generará una nueva. El bot se
+            desconectará al instante de cualquier sitio que estuviese usando la clave antigua hasta que actualices
+            tu código con la nueva.
+        </p>
+    </ChatMessage>
+</TutorialSection>

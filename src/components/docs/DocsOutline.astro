@@ -1,0 +1,184 @@
+---
+/*
+ * The "minimap" of a page: the list of its headings (h2 and h3), which follows what is on
+ * screen. The script builds it from the page itself, so any page of the documentation gets
+ * one without declaring anything. It also gives every heading an id and an anchor.
+ *
+ * A page with no headings of its own lists the pages around it in the menu instead.
+ */
+interface Props {
+    /** What to list when the page has no headings of its own (see `outlineFallback`). */
+    fallback?: { title: string; items: { label: string; href: string }[] };
+    /** The path of the current page, to light it in the fallback. */
+    current: string;
+}
+
+const { fallback, current } = Astro.props;
+---
+
+<aside aria-label="En esta página" class="doc-outline" data-doc-outline hidden>
+    <p class="mb-3 font-pixel text-[11px] uppercase tracking-widest text-muted">En esta página</p>
+    <ul class="doc-outline-list"></ul>
+</aside>
+
+{
+    fallback && (
+        <aside aria-label={fallback.title} class="doc-outline" data-doc-outline-fallback hidden>
+            <p class="mb-3 font-pixel text-[11px] uppercase tracking-widest text-muted">{fallback.title}</p>
+            <ul class="doc-outline-list">
+                {fallback.items.map((item) => (
+                    <li class:list={[item.href === current && 'is-active']}>
+                        <a href={item.href} aria-current={item.href === current ? 'page' : undefined}>
+                            {item.label}
+                        </a>
+                    </li>
+                ))}
+            </ul>
+        </aside>
+    )
+}
+
+<script>
+    const outline = document.querySelector<HTMLElement>('[data-doc-outline]');
+    const content = document.querySelector<HTMLElement>('[data-doc-content]');
+    const list = outline?.querySelector<HTMLUListElement>('.doc-outline-list');
+
+    if (outline && content && list) {
+        // The headings of the text; the ones inside a component (a step of a guide) are its own.
+        const headings = [...content.querySelectorAll<HTMLHeadingElement>('h2, h3')].filter(
+            (heading) => !heading.closest('.not-prose'),
+        );
+
+        const slug = (text: string) =>
+            text
+                .toLowerCase()
+                .normalize('NFD')
+                .replace(/[̀-ͯ]/g, '')
+                .replace(/[^a-z0-9]+/g, '-')
+                .replace(/^-+|-+$/g, '');
+
+        const used = new Set<string>();
+        const entries = headings.map((heading) => {
+            const text = heading.textContent?.trim() ?? '';
+            let id = heading.id || slug(text) || 'seccion';
+            for (let n = 2; used.has(id); n++) id = `${slug(text) || 'seccion'}-${n}`;
+            used.add(id);
+            heading.id = id;
+
+            // The anchor next to the heading, to copy a link to it.
+            const anchor = document.createElement('a');
+            anchor.className = 'heading-anchor';
+            anchor.href = `#${id}`;
+            anchor.textContent = '#';
+            anchor.setAttribute('aria-label', `Enlace a «${text}»`);
+            heading.append(anchor);
+
+            const item = document.createElement('li');
+            item.className = heading.tagName === 'H3' ? 'is-sub' : '';
+            const link = document.createElement('a');
+            link.href = `#${id}`;
+            link.textContent = text;
+            item.append(link);
+            list.append(item);
+
+            return { heading, item };
+        });
+
+        outline.hidden = entries.length < 2;
+        // Without headings of its own, the page shows the pages around it, if it has any.
+        const fallback = document.querySelector<HTMLElement>('[data-doc-outline-fallback]');
+        if (fallback) fallback.hidden = entries.length >= 2;
+
+        // The line of the list steps to the side where the level changes: those items get an
+        // elbow joining the line of the previous one with their own.
+        entries.forEach((entry, index) => {
+            const level = (item: HTMLElement) => item.classList.contains('is-sub');
+            if (index > 0 && level(entries[index - 1].item) !== level(entry.item)) entry.item.classList.add('has-elbow');
+        });
+
+        // The heading that is on top of the page is the current one.
+        const visible = new Set<HTMLElement>();
+        const mark = () => {
+            const first = entries.find((entry) => visible.has(entry.heading)) ?? entries
+                .filter((entry) => entry.heading.getBoundingClientRect().top < 140)
+                .at(-1);
+            for (const entry of entries) entry.item.classList.toggle('is-active', entry === first);
+        };
+
+        const observer = new IntersectionObserver(
+            (changes) => {
+                for (const change of changes) {
+                    if (change.isIntersecting) visible.add(change.target as HTMLElement);
+                    else visible.delete(change.target as HTMLElement);
+                }
+                mark();
+            },
+            { rootMargin: '-96px 0px -65% 0px' },
+        );
+        entries.forEach((entry) => observer.observe(entry.heading));
+        mark();
+    }
+</script>
+
+<style is:global>
+    /*
+     * Every item carries its own piece of the line, at its own indentation: the line of the
+     * titles is on the left, the line of the subtitles is a step to the right, and where the
+     * level changes there is an elbow joining them.
+     */
+    .doc-outline-list li {
+        --rail: 0px;
+        position: relative;
+        padding-left: var(--rail);
+    }
+    .doc-outline-list li.is-sub {
+        --rail: 18px;
+    }
+    .doc-outline-list li::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        left: var(--rail);
+        width: 2px;
+        background: var(--color-line-strong);
+    }
+    .doc-outline-list li.has-elbow::after {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 20px;
+        height: 2px;
+        background: var(--color-line-strong);
+    }
+    .doc-outline-list li a {
+        position: relative;
+        display: block;
+        padding: 0.3rem 0.5rem 0.3rem 1rem;
+        font-size: 0.85rem;
+        line-height: 1.35;
+        color: var(--color-muted);
+    }
+    .doc-outline-list li.is-sub a {
+        font-size: 0.8rem;
+    }
+    .doc-outline-list li a:hover {
+        color: var(--color-fg);
+    }
+    /* The current one: lit, and with a square on the line, like the head of the progress bar. */
+    .doc-outline-list li.is-active a {
+        color: var(--color-accent-light);
+    }
+    .doc-outline-list li.is-active a::before {
+        content: '';
+        position: absolute;
+        left: -4px;
+        top: 50%;
+        width: 10px;
+        height: 10px;
+        margin-top: -5px;
+        background: var(--color-accent);
+        border: 2px solid var(--color-bg);
+    }
+</style>

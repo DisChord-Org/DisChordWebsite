@@ -1,0 +1,18 @@
+---
+import Icon from './Icon.astro';
+import type { ButtonSpec } from '@/data/home';
+
+type Props = Omit<ButtonSpec, 'label'> & { class?: string };
+
+const { href, icon, variant = 'ghost', external = false, class: className } = Astro.props;
+---
+
+<a
+    href={href}
+    target={external ? '_blank' : undefined}
+    rel={external ? 'noopener' : undefined}
+    class:list={['px-btn', variant === 'primary' ? 'px-btn-primary' : 'px-btn-ghost', className]}
+>
+    {icon && <Icon name={icon} />}
+    <slot />
+</a>

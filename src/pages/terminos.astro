@@ -1,0 +1,98 @@
+---
+import LegalLayout from '@/layouts/LegalLayout.astro';
+import { SITE } from '@/data/site';
+---
+
+<LegalLayout
+    title="Términos del servicio"
+    description="Las condiciones de uso de la web y de la documentación de DisChord: qué puedes hacer con ellas y qué no."
+    updated="13 de octubre de 2026"
+>
+    <p>
+        Estos términos regulan el uso de la web <strong>dischord.theindiebrand.es</strong> (en adelante, «la web»), que
+        contiene la documentación del lenguaje DisChord y algunas funciones para quienes inician sesión. Al usarla
+        aceptas lo que aquí se dice. Si no estás de acuerdo, no la uses.
+    </p>
+
+    <h2>Qué es esta web</h2>
+    <p>
+        La web explica cómo instalar y usar DisChord, un lenguaje y compilador para crear bots de Discord. Puedes leer
+        toda la documentación sin iniciar sesión. Iniciar sesión con tu cuenta de Discord es opcional y sirve para
+        guardar tu progreso de lectura y dar «me gusta» a las páginas.
+    </p>
+
+    <h2>Tu cuenta</h2>
+    <ul>
+        <li>
+            Se inicia sesión con tu cuenta de Discord. La web no te pide ni guarda ninguna contraseña: ese proceso lo
+            hace Discord.
+        </li>
+        <li>
+            Debes cumplir la edad mínima que exige Discord para tener una cuenta, y las normas de Discord siguen
+            siendo de aplicación.
+        </li>
+        <li>
+            Eres responsable de lo que se haga desde tu sesión. Puedes cerrarla cuando quieras desde el menú lateral
+            de la documentación.
+        </li>
+    </ul>
+
+    <h2>Uso aceptable</h2>
+    <p>Al usar la web te comprometes a no:</p>
+    <ul>
+        <li>intentar acceder a datos de otras personas ni alterar el funcionamiento de la web;</li>
+        <li>enviar peticiones automáticas masivas ni hacer nada que pueda sobrecargar el servicio;</li>
+        <li>falsear las estadísticas (por ejemplo, los «me gusta» o las visitas) con medios automáticos;</li>
+        <li>usar la web para actividades ilegales o para molestar a otras personas.</li>
+    </ul>
+    <p>
+        Si se incumple, podemos limitar o eliminar el acceso a las funciones de cuenta sin necesidad de aviso previo.
+    </p>
+
+    <h2>Contenido y derechos</h2>
+    <p>
+        Los textos, imágenes y elementos de esta web pertenecen a sus autores. Puedes leer, compartir los enlaces y
+        usar los ejemplos de código para aprender y para tus propios bots. No se permite copiar la documentación para
+        presentarla como propia. El código del lenguaje y del compilador tiene su propia licencia, indicada en su <a href={SITE.repoUrl} target="_blank" rel="noopener">repositorio</a>.
+    </p>
+    <p>
+        Algunas imágenes o vídeos pertenecen a terceros (por ejemplo, capturas del portal de Discord, enlaces a Tenor
+        o a GitHub) y se muestran con fines didácticos. Los nombres y marcas de otros servicios son de sus
+        propietarios.
+    </p>
+
+    <h2>Enlaces y servicios de terceros</h2>
+    <p>
+        La web enlaza a servicios externos (Discord, GitHub y otros). No controlamos su contenido ni sus políticas, y
+        no somos responsables de ellos. Usarlos queda sujeto a sus propias condiciones.
+    </p>
+
+    <h2>Sin garantías</h2>
+    <p>
+        La documentación se ofrece «tal cual». Intentamos que sea correcta y esté al día, pero puede contener errores
+        o estar en preparación, y el lenguaje puede cambiar entre versiones. No garantizamos que la web esté siempre
+        disponible ni que esté libre de fallos.
+    </p>
+
+    <h2>Responsabilidad</h2>
+    <p>
+        En la medida en que lo permita la ley, no nos hacemos responsables de los daños que pudieran derivarse del uso
+        de la web o de aplicar lo que contiene (por ejemplo, la pérdida de datos de un bot o su suspensión por parte
+        de Discord). Eres tú quien decide qué hace con ello.
+    </p>
+
+    <h2>Cambios</h2>
+    <p>
+        Podemos modificar estos términos. Los cambios importantes se reflejarán en esta página con una nueva fecha de
+        actualización. Seguir usando la web después de un cambio supone aceptarlo.
+    </p>
+
+    <h2>Ley aplicable</h2>
+    <p>Estos términos se rigen por la legislación aplicable en España.</p>
+
+    <h2>Contacto</h2>
+    <p>
+        Para cualquier duda sobre estos términos puedes escribirnos en el <a href={SITE.supportUrl} target="_blank" rel="noopener">servidor de soporte de Discord</a>. También puedes
+        leer la <a href="/privacidad">política de privacidad</a>.
+    </p>
+</LegalLayout>

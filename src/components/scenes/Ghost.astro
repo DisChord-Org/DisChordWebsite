@@ -1,0 +1,83 @@
+---
+import PixelSprite from '@/components/pixel/PixelSprite.astro';
+import PixelRects from '@/components/pixel/PixelRects.astro';
+import {
+    GHOST_ANGRY_BODY,
+    GHOST_ANGRY_PALETTE,
+    GHOST_ARM,
+    GHOST_BLINK,
+    GHOST_BODY,
+    GHOST_HAPPY,
+    GHOST_HEIGHT,
+    GHOST_HEM_A,
+    GHOST_HEM_B,
+    GHOST_OUCH,
+    GHOST_SPARK,
+    GHOST_STEAM,
+    GHOST_VEIN,
+    GHOST_WIDTH,
+    MASCOT_PALETTE,
+} from '@/lib/pixel/mascots';
+import { FLOOR } from '@/lib/pixel/scene';
+
+interface Props {
+    /** Left edge where the patrol starts, in scene cells. */
+    x: number;
+}
+
+const { x } = Astro.props;
+
+// It hovers one cell above the ground; its shadow sits on the ground itself.
+const top = FLOOR - GHOST_HEIGHT - 1;
+const shadow = [{ x: 2, y: GHOST_HEIGHT, w: GHOST_WIDTH - 4, h: 1, fill: '#1e2433' }];
+const p = MASCOT_PALETTE;
+const hem = GHOST_BODY.length;
+const sparkPalette = { Y: '#f6b73c', W: '#f4f4f1' };
+const steamPalette = { W: '#c9cbd6' };
+import '@/styles/scenes/ghost.css';
+import '@/styles/scenes/ghost-reactions.css';
+---
+
+<g class="ghost" data-ghost transform={`translate(${x} ${top})`}>
+    <g class="ghost-walk">
+        <g class="ghost-face">
+            <rect class="ghost-hit" x="0" y="0" width={GHOST_WIDTH + 3} height={GHOST_HEIGHT} fill="transparent"
+            ></rect>
+            <g class="ghost-shadow"><PixelRects rects={shadow} /></g>
+            <g class="ghost-bob">
+                <g class="ghost-shake">
+                    <PixelSprite grid={GHOST_BODY} palette={p} />
+                    <g class="ghost-hem-a"><PixelSprite grid={GHOST_HEM_A} palette={p} y={hem} /></g>
+                    <g class="ghost-hem-b"><PixelSprite grid={GHOST_HEM_B} palette={p} y={hem} /></g>
+                    <g class="ghost-blink"><PixelSprite grid={GHOST_BLINK} palette={p} y={4} /></g>
+
+                    <!-- Hello -->
+                    <g class="ghost-happy"><PixelSprite grid={GHOST_HAPPY} palette={p} y={4} /></g>
+                    <g class="ghost-wave"><PixelSprite grid={GHOST_ARM} palette={p} x={GHOST_WIDTH} y={3} /></g>
+
+                    <!-- Hit: squeezed eyes, open mouth and a spark, only for the first instant -->
+                    <g class="ghost-hit-face">
+                        <PixelSprite grid={GHOST_BLINK} palette={p} y={4} />
+                        <PixelSprite grid={GHOST_OUCH} palette={p} y={7} />
+                    </g>
+                    <g class="ghost-spark"><PixelSprite grid={GHOST_SPARK} palette={sparkPalette} x={-4} y={-2} /></g>
+
+                    <!-- Angry -->
+                    <g class="ghost-angry">
+                        <PixelSprite grid={GHOST_ANGRY_BODY} palette={GHOST_ANGRY_PALETTE} />
+                        <PixelSprite grid={GHOST_HEM_A} palette={GHOST_ANGRY_PALETTE} y={hem} />
+                    </g>
+                    <g class="ghost-vein">
+                        <PixelSprite grid={GHOST_VEIN} palette={GHOST_ANGRY_PALETTE} x={GHOST_WIDTH - 1} y={-3} />
+                    </g>
+                    <g class="ghost-steam ghost-steam-a">
+                        <PixelSprite grid={GHOST_STEAM} palette={steamPalette} x={-3} y={-2} />
+                    </g>
+                    <g class="ghost-steam ghost-steam-b">
+                        <PixelSprite grid={GHOST_STEAM} palette={steamPalette} x={3} y={-4} />
+                    </g>
+                </g>
+            </g>
+        </g>
+    </g>
+</g>

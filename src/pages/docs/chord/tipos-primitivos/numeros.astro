@@ -1,0 +1,20 @@
+---
+import TutorialSection from '@/components/docs/TutorialSection.astro';
+import ChatMessage from '@/components/docs/ChatMessage.astro';
+import CodeWindow from '@/components/ui/CodeWindow.astro';
+import { CHORD_BASE, CHORD_INDEX } from '@/data/docs/chord';
+
+const code = `// esto en gris es un comentario, el lenguaje lo ignora
+// y puedo escribirte mensajes dentro del código
+imprimir(10)
+imprimir(20) // imprime otro mensaje en una ejecución`;
+---
+
+<TutorialSection id="numeros" index={CHORD_INDEX} base={CHORD_BASE} tutorial="Chord">
+    <ChatMessage author="ether">
+        <p>Empecemos por los números. Prueba este código:</p>
+        <div class="not-prose">
+            <CodeWindow title="index.chord" lang="chord" code={code} />
+        </div>
+    </ChatMessage>
+</TutorialSection>

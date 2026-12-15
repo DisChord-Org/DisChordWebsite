@@ -1,0 +1,71 @@
+<!--
+    The reading progress of whoever is logged in: the pages they have read get a check in the
+    sidebar, and a page is marked when its end has been in view for a moment. Nothing is shown to
+    visitors that are not logged in.
+-->
+<div data-progress hidden class="mt-12 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-muted">
+    <span data-progress-state class="flex items-center gap-2"></span>
+    <button
+        type="button"
+        data-progress-toggle
+        class="cursor-pointer border-2 border-line-strong px-3 py-1 font-pixel text-xs transition-colors hover:border-accent hover:text-fg"
+    ></button>
+</div>
+
+<script>
+    import { currentPath, getMe, getProgress, setRead } from '@/lib/session';
+
+    const box = document.querySelector<HTMLElement>('[data-progress]');
+
+    if (box) {
+        const state = box.querySelector<HTMLElement>('[data-progress-state]')!;
+        const toggle = box.querySelector<HTMLButtonElement>('[data-progress-toggle]')!;
+        const path = currentPath();
+
+        const paint = (read: Set<string>) => {
+            // The checks of the sidebar (it is there twice: the folded menu and the fixed one).
+            document.querySelectorAll<HTMLAnchorElement>('nav[aria-label^="Documentación"] a[href]').forEach((link) => {
+                const href = new URL(link.href).pathname.replace(/\/$/, '');
+                link.classList.toggle('is-read', read.has(href));
+            });
+
+            // The total of the account, in the sidebar, is worked out again.
+            document.dispatchEvent(new CustomEvent('docs:progress', { detail: read }));
+
+            const done = read.has(path);
+            state.textContent = done ? '✓ Has leído esta página' : 'Aún no has leído esta página';
+            toggle.textContent = done ? 'Marcar como no leída' : 'Marcar como leída';
+        };
+
+        getMe().then(async ({ user }) => {
+            if (!user) return;
+            const read = await getProgress();
+            box.hidden = false;
+            paint(read);
+
+            const change = async (value: boolean) => {
+                if (await setRead(path, value)) paint(read);
+            };
+
+            toggle.addEventListener('click', () => change(!read.has(path)));
+
+            // A page counts as read when its end stays in view for two seconds.
+            if (!read.has(path) && 'IntersectionObserver' in window) {
+                let timer: number | undefined;
+                const observer = new IntersectionObserver(
+                    ([entry]) => {
+                        window.clearTimeout(timer);
+                        if (entry.isIntersecting) {
+                            timer = window.setTimeout(() => {
+                                observer.disconnect();
+                                if (!read.has(path)) change(true);
+                            }, 2000);
+                        }
+                    },
+                    { threshold: 0.6 },
+                );
+                observer.observe(box);
+            }
+        });
+    }
+</script>

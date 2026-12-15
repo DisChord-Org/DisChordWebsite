@@ -1,0 +1,179 @@
+.ghost {
+    /* The scene is pointer-events: none; the ghost opts back in. */
+    pointer-events: all;
+    cursor: pointer;
+}
+
+.ghost-face,
+.ghost-shadow {
+    transform-box: fill-box;
+    transform-origin: center;
+}
+
+/* Layers that only exist in some state. */
+.ghost-hem-b,
+.ghost-blink,
+.ghost-happy,
+.ghost-wave,
+.ghost-hit-face,
+.ghost-spark,
+.ghost-angry,
+.ghost-vein,
+.ghost-steam {
+    display: none;
+}
+
+/* Hello: it stops, smiles with arched eyes and cheeks, and waves. */
+.ghost:hover:not(.is-angry) .ghost-happy,
+.ghost:hover:not(.is-angry) .ghost-wave {
+    display: inline;
+}
+.ghost:hover .ghost-blink {
+    display: none;
+}
+.ghost:hover .ghost-walk,
+.ghost:hover .ghost-face,
+.ghost.is-angry .ghost-walk,
+.ghost.is-angry .ghost-face {
+    animation-play-state: paused;
+}
+
+/* Angry: red, with steam and the anger mark. The pain face is only the first instant. */
+.ghost.is-angry .ghost-angry,
+.ghost.is-angry .ghost-vein,
+.ghost.is-angry .ghost-steam {
+    display: inline;
+}
+.ghost.is-angry .ghost-hem-b,
+.ghost.is-angry .ghost-blink {
+    display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .ghost-hem-b,
+    .ghost-blink {
+        display: inline;
+    }
+    .ghost:hover .ghost-blink,
+    .ghost.is-angry .ghost-hem-b,
+    .ghost.is-angry .ghost-blink {
+        display: none;
+    }
+
+    /* Walks one cell at a time to the right, turns around, and walks back. */
+    .ghost-walk {
+        animation: ghost-walk 36s steps(100) infinite;
+    }
+    .ghost-face {
+        animation: ghost-face 36s steps(1) infinite;
+    }
+    @keyframes ghost-walk {
+        0% {
+            transform: translateX(0);
+        }
+        45%,
+        50% {
+            transform: translateX(100px);
+        }
+        95%,
+        100% {
+            transform: translateX(0);
+        }
+    }
+    @keyframes ghost-face {
+        0% {
+            transform: scaleX(1);
+        }
+        45% {
+            transform: scaleX(-1);
+        }
+        95% {
+            transform: scaleX(1);
+        }
+    }
+
+    /* Hovering: up two cells and back, and the shadow shrinks while it is high. */
+    .ghost-bob {
+        animation: ghost-bob 1.6s steps(1) infinite;
+    }
+    @keyframes ghost-bob {
+        0%,
+        100% {
+            transform: translateY(0);
+        }
+        25%,
+        75% {
+            transform: translateY(-1px);
+        }
+        50% {
+            transform: translateY(-2px);
+        }
+    }
+    .ghost-shadow {
+        animation: ghost-shadow 1.6s steps(1) infinite;
+    }
+    @keyframes ghost-shadow {
+        0%,
+        100% {
+            transform: scaleX(1);
+        }
+        25%,
+        75% {
+            transform: scaleX(0.75);
+        }
+        50% {
+            transform: scaleX(0.5);
+        }
+    }
+
+    /* The hem waves between two frames. */
+    .ghost-hem-a {
+        animation: ghost-frame-a 0.5s steps(1) infinite;
+    }
+    .ghost-hem-b {
+        animation: ghost-frame-b 0.5s steps(1) infinite;
+    }
+    .ghost.is-angry .ghost-hem-a {
+        animation: none;
+    }
+    @keyframes ghost-frame-a {
+        0%,
+        50% {
+            opacity: 1;
+        }
+        51%,
+        100% {
+            opacity: 0;
+        }
+    }
+    @keyframes ghost-frame-b {
+        0%,
+        50% {
+            opacity: 0;
+        }
+        51%,
+        100% {
+            opacity: 1;
+        }
+    }
+
+    /* Blinks every few seconds. */
+    .ghost-blink {
+        opacity: 0;
+        animation: ghost-blink 4.5s steps(1) infinite;
+    }
+    @keyframes ghost-blink {
+        0%,
+        92% {
+            opacity: 0;
+        }
+        93%,
+        97% {
+            opacity: 1;
+        }
+        98%,
+        100% {
+            opacity: 0;
+        }
+    }
+}

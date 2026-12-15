@@ -1,0 +1,90 @@
+---
+import Panel from './Panel.astro';
+import Icon from './Icon.astro';
+
+interface Props {
+    code: string;
+    class?: string;
+}
+
+const { code, class: className } = Astro.props;
+
+const escape = (text: string) => text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+
+// Commands in the foreground, and what comes after a "#" (a shell comment) in the gray the
+// editor gives to comments. Built as a string so that no whitespace is added inside the <pre>.
+const html = code
+    .split(/\r?\n/)
+    .map((line) => {
+        const at = line.search(/(^|\s)#\s/);
+        if (at === -1) return escape(line);
+        const cut = line.indexOf('#', at);
+        return `${escape(line.slice(0, cut))}<span style="color:#7f848e">${escape(line.slice(cut))}</span>`;
+    })
+    .join('\n');
+---
+
+<Panel class:list={['command-block mt-4 overflow-hidden', className]}>
+    <div class="flex items-center justify-between gap-3 border-b-2 border-line-strong bg-bg-soft py-1.5 pl-4 pr-1.5">
+        <span class="flex items-center gap-3">
+            <span class="flex gap-1.5" aria-hidden="true">
+                <span class="size-2.5 bg-line-strong"></span>
+                <span class="size-2.5 bg-line-strong"></span>
+                <span class="size-2.5 bg-accent"></span>
+            </span>
+            <span class="font-pixel text-xs text-muted">terminal</span>
+        </span>
+
+        <button type="button" class="copy-button" data-copy={code}>
+            <Icon name="bi-clipboard" class="copy-icon" />
+            <span class="copy-label">Copiar</span>
+        </button>
+    </div>
+
+    <pre class="overflow-x-auto bg-bg p-4 font-pixel text-[12px] leading-6 text-fg sm:text-[13px]"><code set:html={html} /></pre>
+</Panel>
+
+<script>
+    // One handler for every "copy" button on the page.
+    document.addEventListener('click', async (event) => {
+        const button = (event.target as HTMLElement).closest<HTMLButtonElement>('.copy-button');
+        if (!button) return;
+
+        const label = button.querySelector<HTMLElement>('.copy-label');
+        try {
+            await navigator.clipboard.writeText(button.dataset.copy ?? '');
+            if (label) label.textContent = '¡Copiado!';
+            button.classList.add('is-copied');
+        } catch {
+            if (label) label.textContent = 'No se pudo copiar';
+        }
+        setTimeout(() => {
+            if (label) label.textContent = 'Copiar';
+            button.classList.remove('is-copied');
+        }, 1600);
+    });
+</script>
+
+<style is:global>
+    .copy-button {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.3rem 0.7rem;
+        font-family: var(--font-pixel);
+        font-size: 0.7rem;
+        color: var(--color-muted);
+        border: 2px solid var(--color-line-strong);
+        background: var(--color-panel);
+        cursor: pointer;
+    }
+    .copy-button:hover {
+        color: var(--color-fg);
+        border-color: var(--color-accent);
+    }
+    .copy-button.is-copied {
+        color: var(--color-bg);
+        background: var(--color-accent-light);
+        border-color: var(--color-accent-light);
+    }
+</style>

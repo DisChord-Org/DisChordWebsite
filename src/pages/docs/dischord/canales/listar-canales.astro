@@ -1,0 +1,61 @@
+---
+import TutorialSection from '@/components/docs/TutorialSection.astro';
+import ChatMessage from '@/components/docs/ChatMessage.astro';
+import CodeWindow from '@/components/ui/CodeWindow.astro';
+import { DISCHORD_BASE, DISCHORD_INDEX } from '@/data/docs/dischord';
+
+const ejemplo = `var voces es listar canales {
+    tipo "voz"
+    categoria "987654321"
+}
+
+var primero es voces[0]
+
+var tickets es listar canales {
+    nombreContiene "ticket-"
+    tipo "texto"
+}`;
+
+const propiedades = [
+    { nombre: 'servidor', texto: 'El servidor del que listar. Por defecto, el del comando o evento.' },
+    { nombre: 'tipo', texto: 'Filtra por tipo de canal (texto, voz, categoria, anuncios, escenario, foro, multimedia).' },
+    { nombre: 'categoria', texto: 'Filtra por la ID de una categoría.' },
+    { nombre: 'nombre', texto: 'Filtra por nombre (comparación exacta, sin distinguir mayúsculas).' },
+    { nombre: 'nombreContiene', texto: 'Filtra los canales cuyo nombre contiene ese texto.' },
+];
+---
+
+<TutorialSection id="listar-canales" index={DISCHORD_INDEX} base={DISCHORD_BASE} tutorial="DisChord">
+    <ChatMessage author="ether">
+        <p>
+            El bloque <code>listar canales</code> devuelve una <strong>lista</strong> de canales. Todas sus
+            propiedades son opcionales:
+        </p>
+        <ul>
+            {
+                propiedades.map((p) => (
+                    <li>
+                        <code>{p.nombre}</code>
+                        <p>{p.texto}</p>
+                    </li>
+                ))
+            }
+        </ul>
+        <div class="not-prose">
+            <CodeWindow title="index.chord" lang="chord" code={ejemplo} />
+        </div>
+    </ChatMessage>
+
+    <ChatMessage author="ether" continued>
+        <p><strong>Cosas a tener en cuenta</strong></p>
+        <ul>
+            <li>Solo devuelve los canales que quien ejecuta el comando puede ver.</li>
+            <li>
+                La lista se carga entera y se filtra después: no hay paginación.
+            </li>
+            <li>
+                Cada elemento es un canal, con las mismas propiedades que en <a href="/docs/dischord/canales/obtener-canal">Obtener canal</a>.
+            </li>
+        </ul>
+    </ChatMessage>
+</TutorialSection>

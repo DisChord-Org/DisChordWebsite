@@ -1,0 +1,16 @@
+---
+import PixelRects from './PixelRects.astro';
+import { gridToRects } from '@/lib/pixel/pixel';
+
+interface Props {
+    grid: string[];
+    palette: Record<string, string>;
+    x?: number;
+    y?: number;
+    class?: string;
+}
+
+const { grid, palette, x = 0, y = 0, class: className } = Astro.props;
+---
+
+<PixelRects rects={gridToRects(grid, palette, x, y)} class={className} />

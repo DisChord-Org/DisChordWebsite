@@ -1,0 +1,55 @@
+---
+import SectionHeading from './SectionHeading.astro';
+
+export type SectionWidth = 'narrow' | 'default' | 'wide';
+export type SectionSpacing = 'tight' | 'default' | 'loose';
+
+interface Props {
+    id?: string;
+    title?: string;
+    description?: string;
+    /** Level of the heading; "h1" for the main title of a page. */
+    heading?: 'h1' | 'h2';
+    /** Narrower column, for text-heavy sections. Same as width="narrow". */
+    narrow?: boolean;
+    /** Width of the column. The default is the one every page used before; vary it to break the rhythm. */
+    width?: SectionWidth;
+    /** Vertical padding. The default is the one every page used before. */
+    spacing?: SectionSpacing;
+    class?: string;
+}
+
+const {
+    id,
+    title,
+    description,
+    heading = 'h2',
+    narrow = false,
+    width = narrow ? 'narrow' : 'default',
+    spacing = 'default',
+    class: className,
+} = Astro.props;
+
+const WIDTHS: Record<SectionWidth, string> = {
+    narrow: 'max-w-3xl',
+    default: 'max-w-5xl',
+    wide: 'max-w-6xl',
+};
+
+const SPACINGS: Record<SectionSpacing, string> = {
+    tight: 'py-8',
+    default: 'py-14',
+    loose: 'py-20 sm:py-28',
+};
+---
+
+<section id={id} class:list={['mx-auto scroll-mt-24 px-6', SPACINGS[spacing], WIDTHS[width], className]}>
+    {
+        title && (
+            <div class="mb-10">
+                <SectionHeading title={title} description={description} as={heading} />
+            </div>
+        )
+    }
+    <slot />
+</section>

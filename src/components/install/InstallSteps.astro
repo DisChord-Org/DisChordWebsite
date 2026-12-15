@@ -1,0 +1,36 @@
+---
+import InstallStep from './InstallStep.astro';
+import Callout from '@/components/ui/Callout.astro';
+import Icon from '@/components/ui/Icon.astro';
+import Panel from '@/components/ui/Panel.astro';
+import type { InstallStepSpec, NoteSpec } from '@/data/install';
+
+interface Props {
+    steps: InstallStepSpec[];
+    /** The "you are done" box at the end. */
+    done?: string;
+    note?: NoteSpec;
+}
+
+const { steps, done, note } = Astro.props;
+---
+
+<!-- A whole guide: a note, the numbered steps and the box that closes it. -->
+{note && <Callout {...note} />}
+
+{
+    steps.length > 0 && (
+        <ol class:list={[note && 'mt-8']}>
+            {steps.map((step, index) => <InstallStep {...step} number={index + 1} />)}
+        </ol>
+    )
+}
+
+{
+    done && (
+        <Panel class="mt-10 flex items-center gap-4 border-accent! p-5">
+            <Icon name="bi-check-circle-fill" class="text-3xl text-accent-light" />
+            <p class="font-pixel text-base sm:text-lg">{done}</p>
+        </Panel>
+    )
+}

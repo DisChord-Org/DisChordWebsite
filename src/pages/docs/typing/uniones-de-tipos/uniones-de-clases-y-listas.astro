@@ -1,0 +1,55 @@
+---
+import TutorialSection from '@/components/docs/TutorialSection.astro';
+import ChatMessage from '@/components/docs/ChatMessage.astro';
+import CodeWindow from '@/components/ui/CodeWindow.astro';
+import { TYPING_BASE, TYPING_INDEX } from '@/data/docs/typing';
+
+const clases = `clase Caja {}
+
+var a tipo Caja|Mapa es nuevo Mapa()
+var b tipo (texto|numero)[] es [ "a", 1 ]
+var c tipo (Caja|Mapa)[] es [ nuevo Caja(), nuevo Mapa() ]`;
+
+const parentesis = `var x tipo texto[]|numero es 5
+// Un tipo con '[]' dentro de una unión debe ir entre paréntesis
+
+var x tipo (texto[])|numero es 5   // correcto`;
+---
+
+<TutorialSection id="uniones-de-clases-y-listas" index={TYPING_INDEX} base={TYPING_BASE} tutorial="Tipado">
+    <ChatMessage author="ether">
+        <p>Las uniones también admiten clases y listas:</p>
+        <div class="not-prose">
+            <CodeWindow title="index.chord" lang="chord" code={clases} />
+        </div>
+    </ChatMessage>
+
+    <h2>Paréntesis con listas</h2>
+
+    <ChatMessage author="ether">
+        <p>Una lista dentro de una unión necesita paréntesis. Sin ellos, no compila:</p>
+        <div class="not-prose">
+            <CodeWindow title="index.chord" lang="chord" code={parentesis} />
+        </div>
+        <p>Tampoco son lo mismo estas dos formas:</p>
+        <ul>
+            <li>
+                <code>(texto|numero)[]</code> Una lista cuyos elementos son <code>texto</code> o <code>numero</code>.
+            </li>
+            <li>
+                <code>(texto[])|numero</code> Una lista de textos, o un <code>numero</code>.
+            </li>
+        </ul>
+    </ChatMessage>
+
+    <ChatMessage author="chordi">
+        <p>unos paréntesis y cambia todo. qué delicado es esto, beep</p>
+    </ChatMessage>
+
+    <ChatMessage author="claude">
+        <p>
+            La diferencia está en qué rodean los paréntesis. En <code>(texto|numero)[]</code> hay <strong>una</strong> lista, y cada elemento puede ser texto o número: <code>[ "a", 1 ]</code>. En <code>(texto[])|numero</code> hay <strong>dos</strong> posibilidades para toda la variable: una lista de textos entera
+            (<code>[ "a", "b" ]</code>) o un número suelto (<code>5</code>).
+        </p>
+    </ChatMessage>
+</TutorialSection>

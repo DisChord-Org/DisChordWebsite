@@ -1,0 +1,77 @@
+---
+import TutorialSection from '@/components/docs/TutorialSection.astro';
+import ChatMessage from '@/components/docs/ChatMessage.astro';
+import CodeWindow from '@/components/ui/CodeWindow.astro';
+import { CHORD_BASE, CHORD_INDEX } from '@/data/docs/chord';
+import Button from '@/components/ui/Button.astro';
+import DocImage from '@/components/docs/DocImage.astro';
+
+const devolver = `funcion obtenerSaludo() {
+    devolver "hola mundo" // La "caja de código" nos entrega este texto
+}
+
+// Llamamos a la "caja de código" y guardamos el "paquete" que nos devuelve en una variable
+var hola es obtenerSaludo()
+
+imprimir(hola) // Imprime "hola mundo"`;
+---
+
+<TutorialSection id="devolver" index={CHORD_INDEX} base={CHORD_BASE} tutorial="Chord">
+    <ChatMessage author="ether">
+        <p>
+            El <code>devolver</code> es lo que hace que una función sea realmente útil. Imagina que la «caja de
+            código» no solo hace un trabajo (como imprimir), sino que después de trabajar te entrega un paquete.
+        </p>
+        <p>
+            Cuando una función encuentra un <code>devolver</code>, se para inmediatamente y te lanza el valor
+            hacia fuera. Ese valor lo puedes guardar en una variable.
+        </p>
+        <div class="not-prose">
+            <CodeWindow title="index.chord" lang="chord" code={devolver} />
+        </div>
+    </ChatMessage>
+
+    <h2>¿Por qué es útil esto?</h2>
+
+    <ChatMessage author="ether">
+        <p>
+            Porque puedes procesar datos dentro y obtener un resultado final. Por ejemplo, una «caja de código»
+            que sume dos números y te devuelva el resultado para que tú lo uses después en otra parte de tu
+            código.
+        </p>
+    </ChatMessage>
+
+    <ChatMessage author="chordi">
+        <p>
+            Seguro que el siguiente tutorial se lo leen entre six y seven minutos ¡Eh, eh! ¡67!
+        </p>
+    </ChatMessage>
+
+    <ChatMessage author="ether">
+        <!-- The gif is on Tenor's own server, and it is a tall one: it is kept narrow. -->
+        <div class="max-w-[15rem]">
+            <DocImage
+                src="https://media1.tenor.com/m/W5wW8UWGk-QAAAAC/six-seven.gif"
+                alt="Un gif de «six seven»"
+                caption="six seven, vía Tenor"
+                width={332}
+                height={498}
+            />
+        </div>
+    </ChatMessage>
+
+    <ChatMessage author="chordi">
+        <p>será épico ver a los nuevos usuarios de la guía, cuya primeras impresiones serán esto</p>
+    </ChatMessage>
+
+    <ChatMessage author="ether">
+        <p>
+            ¡Ya te has zampado los conceptos básicos de la programación en DisChord! ¿Qué se siente saber que
+            estás listo para adentrarte en la creación de bots?
+        </p>
+        <p>Siguiente tutorial:</p>
+        <div class="not-prose">
+            <Button href="/docs/create-bot" icon="bi-arrow-right" variant="primary">Crear bot</Button>
+        </div>
+    </ChatMessage>
+</TutorialSection>

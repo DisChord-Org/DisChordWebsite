@@ -1,0 +1,64 @@
+---
+import TutorialSection from '@/components/docs/TutorialSection.astro';
+import ChatMessage from '@/components/docs/ChatMessage.astro';
+import CodeWindow from '@/components/ui/CodeWindow.astro';
+import { TYPING_BASE, TYPING_INDEX } from '@/data/docs/typing';
+
+const edad = `var edad es 5
+imprimir(tipo edad)   // numero`;
+
+const decidir = `var dato es 1
+si (tipo dato igual "numero") {
+    imprimir("es un numero")
+}`;
+---
+
+<TutorialSection
+    id="comprobar-el-tipo-mientras-el-bot-funciona"
+    index={TYPING_INDEX}
+    base={TYPING_BASE}
+    tutorial="Tipado"
+>
+    <ChatMessage author="ether">
+        <p>
+            El operador <code>tipo</code> te dice qué tipo tiene un valor en el momento en que se ejecuta:
+        </p>
+        <div class="not-prose">
+            <CodeWindow title="index.chord" lang="chord" code={edad} />
+        </div>
+        <p>
+            Devuelve el tipo del valor que tiene la variable ahora, no el que declaraste. Puede ser una de estas
+            cadenas:
+        </p>
+        <ul>
+            <li><code>numero</code></li>
+            <li><code>texto</code></li>
+            <li><code>booleano</code></li>
+            <li><code>lista</code></li>
+            <li><code>bdo</code> (objetos, incluidos <code>Mapa</code> y <code>Fecha</code>)</li>
+            <li><code>indefinido</code></li>
+        </ul>
+    </ChatMessage>
+
+    <h2>Decidir según el tipo</h2>
+
+    <ChatMessage author="ether">
+        <p>Sirve para decidir qué hacer según el tipo:</p>
+        <div class="not-prose">
+            <CodeWindow title="index.chord" lang="chord" code={decidir} />
+        </div>
+        <p>Una tupla también devuelve <code>lista</code>.</p>
+    </ChatMessage>
+
+    <ChatMessage author="chordi">
+        <p>el bot que se pregunta qué tipo es lo que tiene en la mano. qué filosófico. beep</p>
+    </ChatMessage>
+
+    <ChatMessage author="claude">
+        <p>
+            No confundas este <code>tipo</code> con el que escribes al declarar una variable
+            (<code>var edad tipo numero</code>): el de la declaración lo comprueba el compilador antes de ejecutar,
+            y este responde cuando el bot ya está funcionando.
+        </p>
+    </ChatMessage>
+</TutorialSection>

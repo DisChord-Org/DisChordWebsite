@@ -1,0 +1,14 @@
+---
+import TutorialSection from '@/components/docs/TutorialSection.astro';
+import ChatMessage from '@/components/docs/ChatMessage.astro';
+import { CHORD_BASE, CHORD_INDEX } from '@/data/docs/chord';
+---
+
+<TutorialSection id="condiciones" index={CHORD_INDEX} base={CHORD_BASE} tutorial="Chord">
+    <ChatMessage author="ether">
+        <p>
+            Las condiciones son como <strong>«caminos»</strong> en tu código. Gracias a los jueces (los
+            operadores lógicos) que vimos antes, el código puede decidir si ir por un camino o por otro.
+        </p>
+    </ChatMessage>
+</TutorialSection>

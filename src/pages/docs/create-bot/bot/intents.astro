@@ -1,0 +1,64 @@
+---
+import TutorialSection from '@/components/docs/TutorialSection.astro';
+import ChatMessage from '@/components/docs/ChatMessage.astro';
+import DocImage from '@/components/docs/DocImage.astro';
+import Button from '@/components/ui/Button.astro';
+import { CREATE_BOT_BASE, CREATE_BOT_INDEX } from '@/data/docs/create-bot';
+---
+
+<TutorialSection id="intents" index={CREATE_BOT_INDEX} base={CREATE_BOT_BASE} tutorial="Crear bot">
+    <ChatMessage author="ether">
+        <p>
+            Con el paso de los años, Discord ha endurecido la privacidad de sus usuarios. Antiguamente, cualquier
+            bot leía automáticamente todo lo que pasaba en un servidor. Hoy en día, para recibir cierto tipo de
+            eventos sensibles, debes activar expresamente los llamados <strong>Privileged Gateway Intents</strong>.
+        </p>
+        <p>
+            Abajo en la pestaña <strong>Bot</strong>, encontrarás la sección <strong>Privileged Gateway Intents</strong> con tres interruptores principales:
+        </p>
+        <DocImage
+            src="/images/docs/create-bot/portal-intents.png"
+            alt="La pestaña Bot del portal: el botón para restablecer el token, el proceso de autorización con «Bot público» y los tres Privileged Gateway Intents (Presence, Server Members y Message Content)"
+            caption="La pestaña «Bot» del portal, con los tres Intents"
+            width={1427}
+            height={785}
+        />
+        <ul>
+            <li>
+                <strong>Presence Intent (Presencia):</strong> Permite a tu bot saber qué estado tienen los usuarios
+                (si están Conectados, Ausentes, Jugando a algo o en Directo).
+            </li>
+            <li>
+                <strong>Server Members Intent (Miembros del Servidor):</strong> Necesario si tu bot necesita
+                enterarse de cuándo entra o sale alguien del servidor, o si quieres obtener la lista completa de
+                miembros.
+            </li>
+            <li>
+                <strong>Message Content Intent (Contenido de Mensajes):</strong> Permite que tu bot pueda leer el
+                contenido de texto de los mensajes enviados por los usuarios. Si vas a crear comandos
+                tradicionales basados en prefijos de texto o lectura de chat en DisChord, debes activar esta
+                casilla.
+            </li>
+        </ul>
+        <p>
+            En bots pequeños (en menos de 100 servidores), basta con activar los interruptores manualmente en este
+            panel. Si tu bot supera los 100 servidores en el futuro, Discord te pedirá una verificación formal para
+            mantener estos permisos activados.
+        </p>
+    </ChatMessage>
+
+    <ChatMessage author="chordi">
+        <p>te encanta hablar, eh. beep, boop.</p>
+    </ChatMessage>
+
+    <ChatMessage author="ether">
+        <p>
+            ¡Leído! Márcale check a este tutorial porque vamos a lo que hemos venido desde un principio. Ya estás
+            listo para encender tu bot.
+        </p>
+        <p>Siguiente tutorial:</p>
+        <div class="not-prose">
+            <Button href="/docs/dischord" icon="bi-arrow-right" variant="primary">DisChord</Button>
+        </div>
+    </ChatMessage>
+</TutorialSection>

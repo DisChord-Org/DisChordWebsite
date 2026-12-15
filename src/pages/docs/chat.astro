@@ -1,0 +1,82 @@
+---
+import DocsLayout from '@/layouts/DocsLayout.astro';
+import ChatMessage from '@/components/docs/ChatMessage.astro';
+import DocImage from '@/components/docs/DocImage.astro';
+import CodeWindow from '@/components/ui/CodeWindow.astro';
+import CommandBlock from '@/components/ui/CommandBlock.astro';
+import Callout from '@/components/ui/Callout.astro';
+
+const hello = `var nombre es "Mundo"
+var a es 10
+var b es 5
+var total es a mas b
+
+consola.imprimir("¡Hola " mas nombre mas "!")`;
+---
+
+<DocsLayout
+    title="Formato chat"
+    description="Cómo se ve una página de la documentación escrita como una conversación."
+>
+    <h1>Formato chat</h1>
+    <p>
+        Esta página es un ejemplo de documentación escrita como una conversación: cada mensaje lleva su autor,
+        y dentro caben los mismos componentes de siempre, además de imágenes.
+    </p>
+
+    <h2>Tu primera variable</h2>
+
+    <ChatMessage author="chordi">
+        <p>¡Hola! ¿Qué es una variable?</p>
+    </ChatMessage>
+
+    <ChatMessage author="ether">
+        <p>
+            Una variable es <strong>una caja con nombre</strong> donde guardas un valor para usarlo después. En
+            DisChord se declara con <code>var</code> y se le da valor con <code>es</code>.
+        </p>
+        <p>Por ejemplo:</p>
+        <div class="not-prose">
+            <CodeWindow title="hola.chord" lang="chord" code={hello} />
+        </div>
+    </ChatMessage>
+
+    <ChatMessage author="ether" continued>
+        <p>Fíjate en que no hacen falta símbolos: <code>mas</code> suma, y el texto se une con <code>mas</code> también.</p>
+    </ChatMessage>
+
+    <ChatMessage author="chordi">
+        <p>¿Y cómo veo el resultado?</p>
+    </ChatMessage>
+
+    <h2>Ejecutarlo</h2>
+
+    <ChatMessage author="ether">
+        <p>Abre el archivo en el editor. Así se ve:</p>
+        <DocImage
+            src="/images/home/editor-ping-chord.png"
+            width={1920}
+            height={1032}
+            alt="DisChord Code Studio con Ping.chord abierto: el explorador del proyecto a la izquierda, el código en el centro, la terminal abajo y el asistente a la derecha"
+            caption="DisChord Code Studio con un archivo .chord abierto"
+        />
+        <p>O, si prefieres la terminal:</p>
+        <div class="not-prose">
+            <CommandBlock code={'npm run dev hola.chord'} />
+        </div>
+    </ChatMessage>
+
+    <ChatMessage author="ether" continued>
+        <div class="not-prose">
+            <Callout
+                kind="info"
+                title="Se compila a JavaScript"
+                text="El archivo .chord se convierte en JavaScript y después se ejecuta."
+            />
+        </div>
+    </ChatMessage>
+
+    <ChatMessage author="chordi">
+        <p>¡Listo! Ya tengo mi primera variable. 👻</p>
+    </ChatMessage>
+</DocsLayout>

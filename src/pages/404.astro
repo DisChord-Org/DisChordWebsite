@@ -1,0 +1,38 @@
+---
+import Base from '@/layouts/Base.astro';
+import Button from '@/components/ui/Button.astro';
+import Ghost from '@/components/scenes/Ghost.astro';
+import GhostInteraction from '@/components/scenes/GhostInteraction.astro';
+import PixelRects from '@/components/pixel/PixelRects.astro';
+import { buildScene, SCENE_H, SCENE_W } from '@/lib/pixel/scene';
+
+/*
+ * The page of the addresses that do not exist: the night of the home, without the sun, and the
+ * ghost wandering on its own.
+ */
+const scene = buildScene();
+---
+
+<Base title="Página no encontrada · DisChord" description="Esta página no existe." noindex>
+    <main
+        class="relative flex min-h-[100svh] flex-col items-center overflow-hidden px-6 pb-[min(40vw,22rem)] pt-[22vh] text-center"
+    >
+        <p class="font-pixel text-xs uppercase tracking-widest text-muted">Error 404</p>
+        <h1 class="mt-4 max-w-xl font-pixel text-2xl leading-snug sm:text-3xl">Aquí no hay nada.</h1>
+        <p class="mt-3 max-w-md text-lg text-body">Volver al inicio.</p>
+        <Button href="/" variant="primary" class="mt-8">Volver al inicio</Button>
+
+        <svg
+            class="pixelated pointer-events-none absolute bottom-0 left-1/2 aspect-[160/56] w-full -translate-x-1/2"
+            viewBox={`0 8 ${SCENE_W} ${SCENE_H - 8}`}
+            preserveAspectRatio="xMidYMax meet"
+            aria-hidden="true"
+        >
+            <PixelRects rects={scene.stars[0]} class="twinkle" />
+            <PixelRects rects={scene.stars[1]} class="twinkle scene-alt" />
+            <PixelRects rects={scene.ground} />
+            <Ghost x={24} />
+        </svg>
+        <GhostInteraction />
+    </main>
+</Base>

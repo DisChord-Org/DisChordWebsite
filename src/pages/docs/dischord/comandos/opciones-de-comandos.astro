@@ -1,0 +1,178 @@
+---
+import TutorialSection from '@/components/docs/TutorialSection.astro';
+import ChatMessage from '@/components/docs/ChatMessage.astro';
+import CodeWindow from '@/components/ui/CodeWindow.astro';
+import Callout from '@/components/ui/Callout.astro';
+import { DISCHORD_BASE, DISCHORD_INDEX } from '@/data/docs/dischord';
+
+const banear = `nuevo comando Banear {
+    descripcion "Banea a un usuario del servidor"
+    opciones {
+        usuario {
+            tipo "usuario"
+            descripcion "El usuario que se va a banear"
+            requerido verdadero
+        }
+        razon {
+            tipo "texto"
+            descripcion "Motivo del ban"
+            requerido falso
+        }
+    }
+
+    // Las variables 'usuario' y 'razon' se extraen automáticamente
+    imprimir("Baneando a {usuario.nombre} por: " mas razon)
+}`;
+
+const propiedades = [
+    {
+        nombre: 'tipo',
+        tipo: 'Texto',
+        texto: 'El tipo de dato de la opción (véase la tabla de tipos).',
+    },
+    {
+        nombre: 'descripcion',
+        tipo: 'Texto',
+        texto: 'Explicación breve de lo que representa el parámetro.',
+    },
+    {
+        nombre: 'requerido',
+        tipo: 'Booleano',
+        texto: 'Indica si el usuario está obligado a proporcionar este parámetro (verdadero o falso).',
+    },
+];
+
+const tipos = [
+    { valor: 'texto', tipo: 'Texto', texto: 'Cadena de texto convencional.' },
+    { valor: 'entero', tipo: 'Entero', texto: 'Número entero (sin decimales).' },
+    { valor: 'booleano', tipo: 'Booleano', texto: 'Valor de verdadero/falso.' },
+    { valor: 'usuario', tipo: 'Usuario', texto: 'Mención o ID de un usuario de Discord.' },
+    { valor: 'canal', tipo: 'Canal', texto: 'Canal del servidor.' },
+    { valor: 'rol', tipo: 'Rol', texto: 'Rol del servidor.' },
+    { valor: 'mencionable', tipo: 'Mencionable', texto: 'Cualquier entidad mencionable (Usuario o Rol).' },
+    { valor: 'numero', tipo: 'Número', texto: 'Número real (permite decimales).' },
+    { valor: 'archivo', tipo: 'Archivo', texto: 'Archivo adjunto (imagen, documento, etc.).' },
+];
+
+const generado = `// JavaScript generado internamente
+const { usuario, razon } = contexto.options;`;
+
+const decir = `nuevo comando Decir {
+    descripcion "Repite un mensaje en un canal específico"
+
+    opciones {
+        mensaje {
+            tipo "texto"
+            descripcion "Texto a enviar"
+            requerido verdadero
+        }
+        destino {
+            tipo "canal"
+            descripcion "Canal donde se enviará el mensaje"
+            requerido falso
+        }
+    }
+
+    enviar mensaje {
+        canal destino
+        contenido mensaje
+    }
+    enviar mensaje {
+        contenido "Mensaje enviado correctamente."
+    }
+}`;
+---
+
+<TutorialSection id="opciones-de-comandos" index={DISCHORD_INDEX} base={DISCHORD_BASE} tutorial="DisChord">
+    <ChatMessage author="ether">
+        <p>
+            Las <strong>Opciones de Comandos</strong> permiten definir los argumentos o parámetros que acepta un
+            comando de barra diagonal (slash command). Se declaran dentro del bloque <code>opciones</code> en la
+            definición de un comando.
+        </p>
+        <p>
+            Al definir opciones, DisChord genera automáticamente la extracción de estas variables desde el
+            contexto (<code>contexto.options</code>), permitiendo usarlas directamente por su nombre dentro del
+            cuerpo del comando.
+        </p>
+    </ChatMessage>
+
+    <ChatMessage author="ether" continued>
+        <p><strong>Ejemplo</strong></p>
+        <div class="not-prose">
+            <CodeWindow title="index.chord" lang="chord" code={banear} />
+        </div>
+    </ChatMessage>
+
+    <ChatMessage author="ether" continued>
+        <p><strong>Propiedades de una opción</strong></p>
+        <p>Cada opción definida en el bloque <code>opciones</code> requiere especificar las siguientes propiedades:</p>
+        <ul>
+            {
+                propiedades.map((propiedad) => (
+                    <li>
+                        <code>{propiedad.nombre}</code> :: <em>{propiedad.tipo}</em> ::{' '} <strong>Requerido</strong>
+                        <p>{propiedad.texto}</p>
+                    </li>
+                ))
+            }
+        </ul>
+        <div class="not-prose">
+            <Callout
+                kind="warning"
+                title="Propiedades obligatorias"
+                text="Si una opción omite descripcion o requerido, el compilador lanzará un error detallado indicando la falta de dichos parámetros."
+            />
+        </div>
+    </ChatMessage>
+
+    <ChatMessage author="ether" continued>
+        <p><strong>Tipos de opción soportados</strong> (<code>tipo</code>)</p>
+        <p>El campo <code>tipo</code> acepta únicamente los siguientes tipos en texto (en minúsculas):</p>
+        <ul>
+            {
+                tipos.map((tipo) => (
+                    <li>
+                        <code>"{tipo.valor}"</code> :: <em>{tipo.tipo}</em>
+                        <p>{tipo.texto}</p>
+                    </li>
+                ))
+            }
+        </ul>
+    </ChatMessage>
+
+    <ChatMessage author="ether" continued>
+        <div class="not-prose">
+            <Callout
+                kind="warning"
+                title="Cambio en la 1.8"
+                text="Antes, el tipo de la opción se escribía con la propiedad «opcion». Ahora se llama «tipo». Si usas «opcion», el compilador da error: se admite tipo, descripcion y requerido."
+            />
+        </div>
+    </ChatMessage>
+
+    <ChatMessage author="ether" continued>
+        <p><strong>Extracción de variables</strong></p>
+        <p>
+            Cuando defines el bloque <code>opciones</code>, el compilador inserta al inicio de la ejecución del
+            comando la desestructuración de las variables correspondientes a los nombres definidos:
+        </p>
+        <div class="not-prose">
+            <CodeWindow title="index.js" lang="js" code={generado} />
+        </div>
+        <p>
+            Esto evita tener que hacer llamadas manuales a <code>contexto.options.get(...)</code>.
+        </p>
+        <p>
+            Una opción no puede llamarse <code>cliente</code>, <code>contexto</code> ni <code>ctx</code>, porque
+            DisChord usa esos nombres internamente (el compilador da error). Una opción llamada <code>usuario</code> o <code>canal</code> sí vale: gana la opción.
+        </p>
+    </ChatMessage>
+
+    <ChatMessage author="ether" continued>
+        <p><strong>Ejemplo</strong></p>
+        <div class="not-prose">
+            <CodeWindow title="index.chord" lang="chord" code={decir} />
+        </div>
+    </ChatMessage>
+</TutorialSection>

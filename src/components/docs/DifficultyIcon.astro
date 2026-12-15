@@ -1,0 +1,79 @@
+---
+import PixelSprite from '@/components/pixel/PixelSprite.astro';
+import { ICON_PALETTE, PIXEL_ICONS } from '@/lib/pixel/pixel-icons';
+
+/*
+ * The signs of difficulty of the tutorials, drawn in pixel art instead of emoji:
+ * a clipboard for the informative ones and an orb of a color for each level.
+ */
+export type Level = 'info' | 'easy' | 'medium' | 'hard' | 'complex' | 'expert';
+
+interface Props {
+    level: Level;
+    /** Side of the icon in pixels. */
+    size?: number;
+}
+
+const { level, size = 24 } = Astro.props;
+
+const LABELS: Record<Level, string> = {
+    info: 'Informativo',
+    easy: 'Sencillo',
+    medium: 'Intermedio',
+    hard: 'Avanzado',
+    complex: 'Complejo',
+    expert: 'Experto',
+};
+
+// The same colors as the editor: green, yellow, orange and red; and a dark one for the experts.
+const BASE: Record<Exclude<Level, 'info'>, string> = {
+    easy: '#98c379',
+    medium: '#e5c07b',
+    hard: '#d19a66',
+    complex: '#e06c75',
+    expert: '#3a4256',
+};
+
+// Mixes a color with another one: how much of the other (0 to 1).
+const mix = (hex: string, other: string, amount: number) => {
+    const parse = (value: string) => [1, 3, 5].map((i) => parseInt(value.slice(i, i + 2), 16));
+    const [a, b] = [parse(hex), parse(other)];
+    return '#' + a.map((c, i) => Math.round(c + (b[i] - c) * amount).toString(16).padStart(2, '0')).join('');
+};
+
+// B base, H highlight, S shade, K outline.
+const orb = [
+    '...KKKK...',
+    '..KHHBBK..',
+    '.KHHBBBBK.',
+    'KHHBBBBBBK',
+    'KHBBBBBBBK',
+    'KBBBBBBBSK',
+    'KBBBBBBSSK',
+    '.KBBBBSSK.',
+    '..KSSSSK..',
+    '...KKKK...',
+];
+
+const palette: Record<string, string> =
+    level === 'info'
+        ? ICON_PALETTE
+        : {
+              K: level === 'expert' ? '#8b919c' : '#05060a',
+              B: BASE[level],
+              H: mix(BASE[level], '#ffffff', level === 'expert' ? 0.25 : 0.5),
+              S: mix(BASE[level], '#000000', 0.35),
+          };
+---
+
+<svg
+    class="pixelated inline-block align-middle"
+    viewBox="0 0 10 10"
+    width={size}
+    height={size}
+    role="img"
+    aria-label={LABELS[level]}
+>
+    <title>{LABELS[level]}</title>
+    <PixelSprite grid={level === 'info' ? PIXEL_ICONS.info : orb} palette={palette} />
+</svg>

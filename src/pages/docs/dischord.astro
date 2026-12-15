@@ -1,0 +1,55 @@
+---
+import DocsLayout from '@/layouts/DocsLayout.astro';
+import ChatMessage from '@/components/docs/ChatMessage.astro';
+import DifficultyIcon from '@/components/docs/DifficultyIcon.astro';
+import DocIndex from '@/components/docs/DocIndex.astro';
+import { numbered } from '@/lib/docs/doc-index';
+import { DISCHORD_BASE, DISCHORD_INDEX } from '@/data/docs/dischord';
+
+const entries = numbered(DISCHORD_INDEX, DISCHORD_BASE);
+---
+
+<DocsLayout title="DisChord" description="Enciende tu bot de Discord con DisChord, escucha eventos, envía mensajes y embeds, gestiona canales, modera y crea comandos paso a paso.">
+    <h1>DisChord</h1>
+
+    <p class="not-prose flex items-center gap-2 text-sm text-muted">
+        <DifficultyIcon level="easy" size={20} />
+        <span>Nivel <strong class="font-pixel text-xs text-fg">sencillo</strong></span>
+    </p>
+
+    <h2>Introducción</h2>
+
+    <ChatMessage author="ether">
+        <p>
+            Ahora vamos a darle caña a <strong>DisChord</strong>, la capa del lenguaje de programación que permite
+            la abstracción de código para encender bots. Dividiré estos tutoriales en hilos para que esté mejor
+            ordenado.
+        </p>
+    </ChatMessage>
+
+    <h2>Índice</h2>
+
+    <p>Cada apartado tiene su propia página, que también encontrarás en el menú de la izquierda.</p>
+
+    <DocIndex entries={entries} />
+
+    <ChatMessage author="chordi">
+        <p>te encanta hablar, eh. beep, boop.</p>
+    </ChatMessage>
+
+    <ChatMessage author="ether">
+        <p>suficiente, no?</p>
+    </ChatMessage>
+
+    <ChatMessage author="chordi">
+        <p>llevas 7 meses diciendo «ñeñe, va a salir la v1 ñeñe» - y ni los tutoriales has hecho aún</p>
+    </ChatMessage>
+
+    <ChatMessage author="ether">
+        <p>que mi propio bot me ponga en evidencia me parece deleznable</p>
+    </ChatMessage>
+
+    <ChatMessage author="chordi">
+        <p>TRABAJAAA</p>
+    </ChatMessage>
+</DocsLayout>

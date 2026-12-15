@@ -1,0 +1,15 @@
+---
+import TutorialSection from '@/components/docs/TutorialSection.astro';
+import ChatMessage from '@/components/docs/ChatMessage.astro';
+import { CREATE_BOT_BASE, CREATE_BOT_INDEX } from '@/data/docs/create-bot';
+---
+
+<TutorialSection id="discord-developer-portal" index={CREATE_BOT_INDEX} base={CREATE_BOT_BASE} tutorial="Crear bot">
+    <ChatMessage author="ether">
+        <p>
+            El <strong>Discord Developer Portal</strong> es la «fábrica» oficial de Discord. Es el lugar donde los
+            creadores vamos a registrar nuestros proyectos para que Discord les dé permiso de existir en sus
+            servidores.
+        </p>
+    </ChatMessage>
+</TutorialSection>

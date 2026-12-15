@@ -1,0 +1,95 @@
+---
+import TutorialSection from '@/components/docs/TutorialSection.astro';
+import ChatMessage from '@/components/docs/ChatMessage.astro';
+import CodeWindow from '@/components/ui/CodeWindow.astro';
+import Button from '@/components/ui/Button.astro';
+import { DISCHORD_BASE, DISCHORD_INDEX } from '@/data/docs/dischord';
+
+const objetos = [
+    {
+        nombre: 'usuario',
+        items: [
+            { clase: 'Propiedad', nombre: 'usuario.nombre', tipo: 'Texto', seyfert: 'usuario.username', texto: 'Nombre de usuario de la cuenta (username).' },
+            { clase: 'Propiedad', nombre: 'usuario.nombreGlobal', tipo: 'Texto', seyfert: 'usuario.globalName', texto: 'Nombre global o apodo visible en Discord.' },
+            { clase: 'Propiedad', nombre: 'usuario.flags', tipo: 'Número', seyfert: 'usuario.publicFlags', texto: 'Insignias y flags públicas de la cuenta.' },
+        ],
+    },
+    {
+        nombre: 'cliente',
+        items: [
+            { clase: 'Propiedad', nombre: 'cliente.id', tipo: 'Texto', seyfert: 'cliente.me.id', texto: 'ID única de Discord de la aplicación/bot.' },
+            { clase: 'Propiedad', nombre: 'cliente.nombre', tipo: 'Texto', seyfert: 'cliente.me.username', texto: 'Nombre de la cuenta del bot.' },
+            { clase: 'Propiedad', nombre: 'cliente.avatar', tipo: 'Texto', seyfert: 'cliente.me.avatar', texto: 'Hash del avatar actual del bot.' },
+            { clase: 'Propiedad', nombre: 'cliente.avatarUrl', tipo: 'Texto', seyfert: 'cliente.me.avatarUrl', texto: 'URL directa a la imagen del avatar del bot.' },
+            { clase: 'Propiedad', nombre: 'cliente.ping', tipo: 'Número', seyfert: 'cliente.gateway.latency', texto: 'Latencia actual con el gateway de Discord (en ms).' },
+            { clase: 'Método', nombre: 'cliente.emitir', tipo: 'Método', seyfert: 'cliente.events.runEvent', texto: 'Emite/ejecuta un evento internamente en el bot.' },
+        ],
+    },
+    {
+        nombre: 'canal',
+        items: [
+            { clase: 'Propiedad', nombre: 'canal.nombre', tipo: 'Texto', seyfert: 'canal.name', texto: 'Nombre del canal.' },
+            { clase: 'Propiedad', nombre: 'canal.topico', tipo: 'Texto', seyfert: 'canal.topic', texto: 'Tema o descripción configurada en el canal.' },
+            { clase: 'Propiedad', nombre: 'canal.ratelimit', tipo: 'Número', seyfert: 'canal.rateLimitPerUser', texto: 'Tiempo de espera (cooldown) entre mensajes por usuario (en segundos).' },
+            { clase: 'Propiedad', nombre: 'canal.posicion', tipo: 'Número', seyfert: 'canal.position', texto: 'Posición jerárquica del canal dentro del servidor.' },
+            { clase: 'Propiedad', nombre: 'canal.categoria', tipo: 'Texto', seyfert: 'canal.parentId', texto: 'ID de la categoría a la que pertenece el canal.' },
+            { clase: 'Propiedad', nombre: 'canal.ultimoMensaje', tipo: 'Texto', seyfert: 'canal.lastMessageId', texto: 'ID del último mensaje enviado en dicho canal.' },
+        ],
+    },
+];
+
+const imprimir = `imprimir("Mensaje enviado por: " mas usuario.nombre)`;
+---
+
+<TutorialSection id="otras-opciones" index={DISCHORD_INDEX} base={DISCHORD_BASE} tutorial="DisChord">
+    <ChatMessage author="ether">
+        <p>
+            DisChord mapea de forma nativa variables y métodos integrados para interactuar con la API de Discord
+            sin necesidad de acceder a la API de Seyfert directamente.
+        </p>
+        <p>
+            Estas propiedades están disponibles globalmente en los contextos de ejecución (como comandos o
+            eventos).
+        </p>
+    </ChatMessage>
+
+    {
+        objetos.map((objeto) => (
+            <ChatMessage author="ether" continued>
+                <p>
+                    <strong>
+                        Objeto <code>{objeto.nombre}</code>
+                    </strong>
+                </p>
+                <ul>
+                    {objeto.items.map((item) => (
+                        <li>
+                            {item.clase} <code>{item.nombre}</code> :: <em>{item.tipo}</em> (<code>{item.seyfert}</code>)
+                            <p>{item.texto}</p>
+                        </li>
+                    ))}
+                </ul>
+            </ChatMessage>
+        ))
+    }
+
+    <ChatMessage author="ether" continued>
+        <p><strong>Funciones auxiliares globales</strong></p>
+        <p><code>imprimir</code></p>
+        <p>
+            Muestra mensajes en la consola del sistema, y funciona igual que <code>consola.imprimir</code> (el que viste en el tutorial de <a href="/docs/chord/consola">Chord</a>), incluso aunque todavía no
+            tengas ningún bot encendido. Por eso también te sirve en un archivo suelto para probar cosas.
+        </p>
+        <div class="not-prose">
+            <CodeWindow title="index.chord" lang="chord" code={imprimir} />
+        </div>
+    </ChatMessage>
+    <ChatMessage author="ether">
+        <p>¡Eso es todo lo que DisChord ofrece hasta ahora!</p>
+        <p>Ahora, ¿cómo promocionar mi bot? (En el caso de que sea público)</p>
+        <p>Siguiente tutorial:</p>
+        <div class="not-prose">
+            <Button href="/docs/botlist" icon="bi-arrow-right" variant="primary">Botlist</Button>
+        </div>
+    </ChatMessage>
+</TutorialSection>

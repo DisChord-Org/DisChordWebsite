@@ -1,0 +1,14 @@
+---
+import { SYNTAX_COLORS } from '@/lib/highlight';
+import type { ChipSpec } from '@/data/home';
+
+type Props = ChipSpec;
+
+const { text, kind } = Astro.props;
+---
+
+<!-- A word of code in a little box, with the color it has in the editor. -->
+<span
+    class="inline-block border border-line-strong bg-bg px-2 py-0.5 font-pixel text-[11px] leading-5"
+    style={`color: ${SYNTAX_COLORS[kind]}`}>{text}</span
+>

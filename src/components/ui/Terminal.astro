@@ -1,0 +1,19 @@
+---
+import Panel from './Panel.astro';
+import type { TerminalLine } from '@/data/home';
+
+interface Props {
+    lines: TerminalLine[];
+    class?: string;
+}
+
+const { lines, class: className } = Astro.props;
+---
+
+<Panel class:list={['p-5 font-pixel text-[13px] leading-7', className]}>
+    {
+        lines.map((line, i) => (
+            <p class:list={[line.comment && 'text-muted', line.comment && i > 0 && 'mt-3']}>{line.text}</p>
+        ))
+    }
+</Panel>

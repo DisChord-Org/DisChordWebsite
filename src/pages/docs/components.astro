@@ -1,0 +1,187 @@
+---
+import DocsLayout from '@/layouts/DocsLayout.astro';
+import CodeWindow from '@/components/ui/CodeWindow.astro';
+import CommandBlock from '@/components/ui/CommandBlock.astro';
+import Callout from '@/components/ui/Callout.astro';
+import CodeChip from '@/components/ui/CodeChip.astro';
+import Button from '@/components/ui/Button.astro';
+import InstallStep from '@/components/install/InstallStep.astro';
+import ChatMessage from '@/components/docs/ChatMessage.astro';
+import { AUTHORS, type AuthorId } from '@/data/authors';
+
+// Every voice of the chat, so a new one in `authors.ts` shows up here by itself.
+const authors = Object.keys(AUTHORS) as AuthorId[];
+
+const chord = `// Un comando de ejemplo
+var saludo es "¡Hola!"
+
+nuevo comando Ping {
+    descripcion "¡Prueba la latencia del bot!"
+
+    enviar mensaje {
+        contenido saludo
+    }
+}`;
+
+const js = `import './lib/consoleRuntime.js';
+let total = 10 + 5;
+if (total > 10) {
+    console.log('El total es mayor a 10');
+}`;
+---
+
+<DocsLayout
+    title="Componentes"
+    description="Todos los componentes que se pueden usar al escribir la documentación de DisChord."
+>
+    <h1>Componentes</h1>
+    <p>
+        Esta página reúne los componentes por defecto de la documentación, para ver cómo se ven y para copiar
+        el que haga falta. Todo lo que está aquí se puede usar en cualquier página.
+    </p>
+
+    <h2>Texto</h2>
+    <p>
+        Un párrafo normal puede llevar <strong>negrita</strong>, <em>cursiva</em>, <code>código en línea</code>,
+        una <a href="/docs">enlace interno</a> y un <a href="https://github.com/DisChord-Org" target="_blank" rel="noopener">enlace externo</a>.
+        Para una tecla, <kbd>Ctrl</kbd> + <kbd>S</kbd>.
+    </p>
+
+    <h3>Títulos</h3>
+    <p>
+        El <code>h1</code> es el título de la página; los <code>h2</code> y <code>h3</code> son los que salen en
+        el minimapa de la derecha. Al pasar el ratón por un título aparece un <code>#</code> para copiar el
+        enlace a esa sección.
+    </p>
+
+    <h4>Un título de nivel 4</h4>
+    <p>El nivel 4 existe, pero no sale en el minimapa.</p>
+
+    <h2>Listas</h2>
+    <h3>Con viñetas</h3>
+    <ul>
+        <li>Primer elemento</li>
+        <li>
+            Segundo elemento, con una lista dentro
+            <ul>
+                <li>Un subelemento</li>
+                <li>Otro subelemento</li>
+            </ul>
+        </li>
+        <li>Tercer elemento</li>
+    </ul>
+
+    <h3>Numerada</h3>
+    <ol>
+        <li>Primer paso</li>
+        <li>Segundo paso</li>
+        <li>Tercer paso</li>
+    </ol>
+
+    <h2>Citas y separadores</h2>
+    <blockquote>
+        <p>Una cita sirve para destacar una idea o una frase de otra fuente.</p>
+    </blockquote>
+    <hr />
+    <p>El separador de arriba es una línea de rayitas, como el suelo de las escenas.</p>
+
+    <h2>Tablas</h2>
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr><th>Palabra</th><th>Hace</th><th>Equivale a</th></tr>
+            </thead>
+            <tbody>
+                <tr><td><code>mas</code></td><td>Suma</td><td><code>+</code></td></tr>
+                <tr><td><code>menos</code></td><td>Resta</td><td><code>-</code></td></tr>
+                <tr><td><code>por</code></td><td>Multiplica</td><td><code>*</code></td></tr>
+                <tr><td><code>entre</code></td><td>Divide</td><td><code>/</code></td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <h2>Código</h2>
+    <h3>Bloque de código</h3>
+    <p>Con el nombre del archivo y el resaltado del editor:</p>
+    <div class="not-prose">
+        <CodeWindow title="ping.chord" lang="chord" code={chord} />
+    </div>
+
+    <h3>Resultado en JavaScript</h3>
+    <div class="not-prose">
+        <CodeWindow title="dist/main.js" lang="js" code={js} />
+    </div>
+
+    <h3>Comandos de terminal</h3>
+    <p>Con un botón para copiarlos:</p>
+    <div class="not-prose">
+        <CommandBlock code={'git clone https://github.com/DisChord-Org/DisChord.git # clona el repositorio\ncd DisChord\npnpm install'} />
+    </div>
+
+    <h3>Etiquetas de código</h3>
+    <p>Para mostrar palabras sueltas del lenguaje con su color:</p>
+    <div class="not-prose flex flex-wrap gap-2">
+        <CodeChip text="var" kind="keyword" />
+        <CodeChip text="mas" kind="keyword" />
+        <CodeChip text="imprimir" kind="function" />
+        <CodeChip text="token" kind="property" />
+        <CodeChip text={'"Hola"'} kind="string" />
+        <CodeChip text="42" kind="number" />
+    </div>
+
+    <h2>Avisos</h2>
+    <div class="not-prose">
+        <Callout kind="info" title="Información" text="Para datos que ayudan, pero que no son imprescindibles." />
+        <Callout kind="warning" title="Atención" text="Para algo que puede dar problemas si se pasa por alto." />
+    </div>
+
+    <h2>Pasos</h2>
+    <p>Para guías con orden, con un botón o un comando dentro de cada paso:</p>
+    <ol class="not-prose">
+        <InstallStep number={1} title="Descarga el instalador" text="Baja el archivo desde la página de descargas." />
+        <InstallStep
+            number={2}
+            title="Ejecuta el comando"
+            text="Cópialo y pégalo en la terminal."
+            code={'npm run dev hello.chord'}
+        />
+        <InstallStep
+            number={3}
+            title="Abre el editor"
+            text="Con un aviso dentro del paso."
+            note={{ kind: 'info', title: 'Solo la primera vez', text: 'Puede tardar un poco en abrirse.' }}
+        />
+    </ol>
+
+    <h2>Botones</h2>
+    <div class="not-prose flex flex-wrap gap-4">
+        <Button href="/installation" icon="bi-terminal" variant="primary">Principal</Button>
+        <Button href="/docs" icon="bi-journal-code" variant="ghost">Secundario</Button>
+    </div>
+
+    <h2>Desplegables</h2>
+    <details>
+        <summary>Un bloque que se pliega</summary>
+        <p>Sirve para dejar fuera de la vista lo que no hace falta leer siempre.</p>
+    </details>
+    <h2>Autores del chat</h2>
+    <p>
+        Todas las voces que pueden hablar en la documentación. Cada una sale con su avatar, su nombre, su rol y su
+        color; las que tienen decoración la llevan puesta. Si se añade una nueva en <code>authors.ts</code>,
+        aparece aquí sola.
+    </p>
+    {
+        authors.map((id) => (
+            <>
+                <ChatMessage author={id}>
+                    <p>
+                        Hola, soy <strong>{AUTHORS[id].name}</strong> <code>({id})</code>.
+                    </p>
+                </ChatMessage>
+                <ChatMessage author={id} continued>
+                    <p>Y este es un segundo mensaje seguido, sin avatar ni nombre.</p>
+                </ChatMessage>
+            </>
+        ))
+    }
+</DocsLayout>

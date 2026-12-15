@@ -1,0 +1,77 @@
+---
+import TutorialSection from '@/components/docs/TutorialSection.astro';
+import ChatMessage from '@/components/docs/ChatMessage.astro';
+import CodeWindow from '@/components/ui/CodeWindow.astro';
+import { DISCHORD_BASE, DISCHORD_INDEX } from '@/data/docs/dischord';
+
+const minimo = `var avisos es crear canal {
+    nombre "avisos"
+}`;
+
+const completo = `var reglas es crear canal {
+    nombre "reglas"
+    tipo "texto"
+    tema "Lee las reglas"
+    categoria "123456789"
+    nsfw falso
+    posicion 2
+    modoLento 5
+}`;
+
+const propiedades = [
+    { nombre: 'nombre', requerido: true, texto: 'El nombre del canal.' },
+    { nombre: 'tipo', requerido: false, texto: 'El tipo de canal (véase la lista de tipos).' },
+    { nombre: 'tema', requerido: false, texto: 'El tema (descripción) del canal.' },
+    { nombre: 'nsfw', requerido: false, texto: 'Si el canal es solo para mayores de edad.' },
+    { nombre: 'categoria', requerido: false, texto: 'La ID de la categoría (o un canal obtenido).' },
+    { nombre: 'posicion', requerido: false, texto: 'La posición del canal.' },
+    { nombre: 'modoLento', requerido: false, texto: 'Los segundos de modo lento.' },
+    { nombre: 'bitrate', requerido: false, texto: 'La calidad de audio (canales de voz).' },
+    { nombre: 'limiteUsuarios', requerido: false, texto: 'El límite de usuarios (canales de voz).' },
+    { nombre: 'servidor', requerido: false, texto: 'El servidor donde se crea. Por defecto, el del comando o evento.' },
+];
+
+const tipos = ['texto', 'voz', 'categoria', 'anuncios', 'escenario', 'foro', 'multimedia'];
+---
+
+<TutorialSection id="crear-canal" index={DISCHORD_INDEX} base={DISCHORD_BASE} tutorial="DisChord">
+    <ChatMessage author="ether">
+        <p>
+            El bloque <code>crear canal</code> crea un canal nuevo en el servidor y <strong>devuelve el canal
+            creado</strong>, así que puedes guardarlo en una variable. Lo único obligatorio es el <code>nombre</code>:
+        </p>
+        <div class="not-prose">
+            <CodeWindow title="index.chord" lang="chord" code={minimo} />
+        </div>
+    </ChatMessage>
+
+    <ChatMessage author="ether" continued>
+        <p><strong>Propiedades</strong></p>
+        <ul>
+            {
+                propiedades.map((p) => (
+                    <li>
+                        <code>{p.nombre}</code> :: <strong>{p.requerido ? 'Requerido' : 'Opcional'}</strong>
+                        <p>{p.texto}</p>
+                    </li>
+                ))
+            }
+        </ul>
+    </ChatMessage>
+
+    <ChatMessage author="ether" continued>
+        <p><strong>Tipos de canal</strong> (<code>tipo</code>)</p>
+        <p>
+            Se escribe como texto literal y acepta únicamente estos valores:
+            {tipos.map((t, i) => <><code>{t}</code>{i < tipos.length - 1 ? ', ' : '.'}</>)}
+            Cualquier otro valor es un error de compilación.
+        </p>
+    </ChatMessage>
+
+    <ChatMessage author="ether" continued>
+        <p><strong>Ejemplo completo</strong></p>
+        <div class="not-prose">
+            <CodeWindow title="index.chord" lang="chord" code={completo} />
+        </div>
+    </ChatMessage>
+</TutorialSection>

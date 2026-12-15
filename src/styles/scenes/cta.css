@@ -1,0 +1,143 @@
+/*
+ * The typed line: as wide as its text (measured by the script) plus the cursor, which is a
+ * border and counts towards the width, uncovered one character at a time.
+ */
+.cta-hem-b,
+.cta-happy,
+.cta-arm {
+    display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    /*
+     * Only when it is typed is the line kept in one row (it grows in width); without motion, or
+     * when it does not fit (.is-wrapped, set by the script), it wraps like any other text.
+     */
+    .cta-typed {
+        display: inline-block;
+        vertical-align: bottom;
+        overflow: hidden;
+        white-space: nowrap;
+    }
+    /* The text, the cursor and the comment wait until the terminal is on screen. */
+    /* Hidden only once the script is on (.is-armed): without it the text is simply there. */
+    .cta.is-armed:not(.is-typing) .cta-typed {
+        width: 0;
+    }
+    .cta.is-armed:not(.is-typing) .cta-comment {
+        opacity: 0;
+    }
+    .cta.is-typing .cta-typed {
+        width: calc(var(--full, calc(var(--chars) * 1ch)) + 0.6ch);
+        border-right: 0.6ch solid var(--color-accent-light);
+        /* It is typed once, and the cursor keeps blinking afterwards. */
+        animation:
+            cta-type 2.2s steps(var(--chars)) backwards,
+            cta-caret 0.8s steps(1) infinite;
+    }
+    .cta.is-typing .cta-comment {
+        animation: cta-show 0.01s steps(1) 2.3s backwards;
+    }
+    @keyframes cta-type {
+        from {
+            width: 0;
+        }
+        to {
+            width: calc(var(--full, calc(var(--chars) * 1ch)) + 0.6ch);
+        }
+    }
+    @keyframes cta-caret {
+        50% {
+            border-right-color: transparent;
+        }
+    }
+    @keyframes cta-show {
+        from {
+            opacity: 0;
+        }
+    }
+
+    .cta-hem-b {
+        display: inline;
+    }
+    .cta-hem-a {
+        animation: cta-frame-a 0.8s steps(1) infinite;
+    }
+    .cta-hem-b {
+        animation: cta-frame-b 0.8s steps(1) infinite;
+    }
+    @keyframes cta-frame-a {
+        0%,
+        50% {
+            opacity: 1;
+        }
+        51%,
+        100% {
+            opacity: 0;
+        }
+    }
+    @keyframes cta-frame-b {
+        0%,
+        50% {
+            opacity: 0;
+        }
+        51%,
+        100% {
+            opacity: 1;
+        }
+    }
+}
+
+/* Too long for one row: no typing, the text wraps and the comment is there from the start. */
+.cta.is-wrapped .cta-typed {
+    display: inline;
+    overflow: visible;
+    white-space: normal;
+    width: auto;
+    border-right: 0;
+    animation: none;
+}
+.cta.is-wrapped .cta-comment {
+    opacity: 1;
+    animation: none;
+}
+
+/* The mouse is on the button: the ghost smiles, waves and jumps for joy. */
+.cta:has(.cta-button:hover) .cta-happy,
+.cta:has(.cta-button:hover) .cta-arm {
+    display: inline;
+}
+@media (prefers-reduced-motion: no-preference) {
+    .cta:has(.cta-button:hover) .cta-ghost {
+        animation: cta-jump 0.7s steps(1) infinite;
+    }
+    .cta:has(.cta-button:hover) .cta-arm {
+        animation: cta-wave 0.3s steps(1) infinite;
+    }
+    @keyframes cta-jump {
+        0%,
+        60%,
+        100% {
+            transform: translateY(0);
+        }
+        10%,
+        50% {
+            transform: translateY(-2px);
+        }
+        20%,
+        40% {
+            transform: translateY(-4px);
+        }
+        30% {
+            transform: translateY(-5px);
+        }
+    }
+    @keyframes cta-wave {
+        0% {
+            transform: translateY(0);
+        }
+        50% {
+            transform: translateY(-2px);
+        }
+    }
+}

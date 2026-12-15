@@ -1,0 +1,28 @@
+---
+import TutorialSection from '@/components/docs/TutorialSection.astro';
+import { unwritten } from '@/lib/docs/doc-index';
+import { TYPING_BASE, TYPING_INDEX } from '@/data/docs/typing';
+
+// A page file of its own takes the place of the page of its section, so the sections that are
+// written are left out of this one.
+export function getStaticPaths() {
+    const written = Object.keys(import.meta.glob(['./*.astro', './*/*.astro']));
+
+    return unwritten(TYPING_INDEX, TYPING_BASE, written).map(({ entry, slug }) => ({
+        params: { slug },
+        props: { id: entry.id, soon: Boolean(entry.soon) },
+    }));
+}
+
+interface Props {
+    id: string;
+    /** Planned, not written yet. */
+    soon: boolean;
+}
+
+const { id, soon } = Astro.props;
+---
+
+<TutorialSection id={id} index={TYPING_INDEX} base={TYPING_BASE} tutorial="Tipado" noindex>
+    <p class="text-muted">{soon ? 'Próximamente.' : 'Esta sección está en preparación.'}</p>
+</TutorialSection>

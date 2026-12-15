@@ -1,0 +1,157 @@
+---
+import TutorialSection from '@/components/docs/TutorialSection.astro';
+import ChatMessage from '@/components/docs/ChatMessage.astro';
+import CodeWindow from '@/components/ui/CodeWindow.astro';
+import Callout from '@/components/ui/Callout.astro';
+import { DISCHORD_BASE, DISCHORD_INDEX } from '@/data/docs/dischord';
+
+const basico = `nuevo boton Confirmar {
+    id "btn_confirmar"
+    etiqueta "Confirmar"
+    estilo "verde"
+}
+
+enviar mensaje {
+    contenido "Haz clic en el botón para confirmar:"
+    boton Confirmar
+}`;
+
+const propiedades = [
+    {
+        nombre: 'id',
+        requerido: true,
+        texto: 'Identificador único (customId) utilizado para detectar cuando un usuario pulsa el botón.',
+    },
+    { nombre: 'etiqueta', requerido: true, texto: 'El texto visible dentro del botón.' },
+    {
+        nombre: 'estilo',
+        requerido: true,
+        texto: 'Nombre del estilo visual del botón (véase la tabla de estilos).',
+    },
+    {
+        nombre: 'emoji',
+        requerido: false,
+        texto: 'Emoji (estándar o personalizado) que se mostrará junto a la etiqueta.',
+    },
+];
+
+const estilos = [
+    { titulo: 'Botón primario', estilo: 'azul', color: 'Azul', texto: 'Para acciones primarias o principales.' },
+    { titulo: 'Botón secundario', estilo: 'gris', color: 'Gris', texto: 'Acciones secundarias o neutrales.' },
+    {
+        titulo: 'Botón de confirmación',
+        estilo: 'verde',
+        color: 'Verde',
+        texto: 'Confirmaciones, éxito o acciones positivas.',
+    },
+    {
+        titulo: 'Botón de peligro',
+        estilo: 'rojo',
+        color: 'Rojo',
+        texto: 'Cancelaciones, borrados o acciones de riesgo',
+    },
+    {
+        titulo: 'Botón de enlace',
+        estilo: 'enlace',
+        color: 'Gris (enlace externo)',
+        texto: 'Redirige a una URL externa.',
+    },
+    { titulo: 'Botón premium', estilo: 'premium', color: 'Dorado', texto: 'Funcionalidades exclusivas o de pago.' },
+];
+
+const completo = `nuevo evento encendido {
+    nuevo embed Verificacion {
+        color "Verde"
+        titulo "Sistema de Verificación"
+        descripcion "Haz clic en el botón inferior para obtener acceso al servidor."
+    }
+
+    nuevo boton VerificacionBtn {
+        id "verificar_usuario"
+        etiqueta "Verificarme"
+        estilo "verde"
+        emoji "✅"
+    }
+
+    enviar mensaje {
+        embed Verificacion
+        boton VerificacionBtn
+    }
+}`;
+---
+
+<TutorialSection id="botones" index={DISCHORD_INDEX} base={DISCHORD_BASE} tutorial="DisChord">
+    <ChatMessage author="ether">
+        <p>
+            Los <strong>Botones</strong> son componentes interactivos que se adjuntan a los mensajes para permitir
+            que los usuarios ejecuten acciones al hacer clic sobre ellos (como confirmar una acción, abrir un
+            enlace o navegar entre páginas).
+        </p>
+        <p>
+            Actualmente, un botón se adjunta a un mensaje mediante la propiedad <code>boton</code> dentro de un
+            bloque de mensaje.
+        </p>
+    </ChatMessage>
+
+    <ChatMessage author="ether" continued>
+        <p>
+            Para añadir un botón a un mensaje, define el bloque <code>boton</code> especificando sus propiedades
+            obligatorias (<code>id</code>, <code>etiqueta</code> y <code>estilo</code>):
+        </p>
+        <div class="not-prose">
+            <CodeWindow title="index.chord" lang="chord" code={basico} />
+        </div>
+    </ChatMessage>
+
+    <ChatMessage author="ether" continued>
+        <p><strong>Propiedades del botón</strong></p>
+        <p>A continuación se detallan todas las propiedades soportadas dentro del bloque <code>boton</code>:</p>
+        <ul>
+            {
+                propiedades.map((propiedad) => (
+                    <li>
+                        <code>{propiedad.nombre}</code> :: <em>Texto</em> ::{' '}
+                        <strong>{propiedad.requerido ? 'Requerido' : 'Opcional'}</strong>
+                        <p>{propiedad.texto}</p>
+                    </li>
+                ))
+            }
+        </ul>
+        <div class="not-prose">
+            <Callout
+                kind="info"
+                title="Propiedades obligatorias"
+                text="Si falta alguna de las propiedades obligatorias (id, etiqueta o estilo), el compilador lanzará un error indicando la propiedad faltante."
+            />
+        </div>
+    </ChatMessage>
+
+    <ChatMessage author="ether" continued>
+        <p><strong>Estilos disponibles</strong> (<code>estilo</code>)</p>
+        <p>El campo <code>estilo</code> acepta únicamente los siguientes valores en minúsculas:</p>
+        <ul>
+            {
+                estilos.map((estilo) => (
+                    <li>
+                        <strong>{estilo.titulo}</strong>
+                        <p>
+                            Estilo: <code>{estilo.estilo}</code>
+                            <br />
+                            Color: {estilo.color}
+                            <br />
+                            {estilo.texto}
+                        </p>
+                    </li>
+                ))
+            }
+        </ul>
+    </ChatMessage>
+
+    <ChatMessage author="ether" continued>
+        <p><strong>Ejemplo completo</strong> (mensaje con embed y botón)</p>
+        <p>Puedes combinar un mensaje con un embed y un <code>boton</code> dentro de la misma declaración:</p>
+        <div class="not-prose">
+            <CodeWindow title="index.chord" lang="chord" code={completo} />
+        </div>
+    </ChatMessage>
+</TutorialSection>

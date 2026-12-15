@@ -1,0 +1,149 @@
+---
+import LegalLayout from '@/layouts/LegalLayout.astro';
+import { SITE } from '@/data/site';
+---
+
+<LegalLayout
+    title="Política de privacidad"
+    description="Qué datos recoge la web de DisChord, para qué se usan y cómo puedes pedir que se borren."
+    updated="13 de octubre de 2026"
+>
+    <p>
+        Esta política explica qué información trata la web <strong>dischord.theindiebrand.es</strong>, para qué y
+        qué puedes hacer con ella. La idea es recoger lo mínimo: leer la documentación no necesita cuenta ni deja
+        rastro de ti.
+    </p>
+
+    <h2>Quién es el responsable</h2>
+    <p>
+        El responsable del tratamiento es <strong>ether</strong>, creador del proyecto DisChord. Puedes contactar en
+        el <a href={SITE.supportUrl} target="_blank" rel="noopener">servidor de soporte de Discord</a>.
+    </p>
+
+    <h2>Si solo lees la web</h2>
+    <p>
+        No necesitas iniciar sesión. En ese caso, la web solo cuenta cuántas veces se abre cada página, sin
+        guardarlo contra ninguna persona (es un número por página). Para no contar la misma visita varias veces, tu
+        navegador guarda durante la sesión una marca que dice qué páginas ya has abierto (<code>sessionStorage</code>);
+        desaparece al cerrar la pestaña y no se envía a nadie.
+    </p>
+
+    <h2>Si inicias sesión con Discord</h2>
+    <p>
+        El inicio de sesión usa el sistema oficial de Discord y pide solo el permiso <code>identify</code>: quién eres
+        en Discord. <strong>No</strong> accedemos a tu correo, a tus mensajes ni a la lista de tus servidores. De tu
+        cuenta guardamos:
+    </p>
+    <ul>
+        <li>tu identificador de Discord;</li>
+        <li>tu nombre de usuario y tu nombre visible;</li>
+        <li>la referencia de tu avatar (la imagen se carga desde Discord);</li>
+        <li>la fecha de tu primer y último inicio de sesión.</li>
+    </ul>
+    <p>Además, cuando usas la web con tu cuenta, guardamos:</p>
+    <ul>
+        <li>las páginas de la documentación que has leído (tu progreso);</li>
+        <li>las páginas a las que has dado «me gusta», con la fecha;</li>
+        <li>
+            una sesión: de ella solo guardamos una huella irreversible de la clave (nunca la clave en sí) y cuándo
+            caduca.
+        </li>
+    </ul>
+    <p>
+        La clave de acceso que nos entrega Discord al iniciar sesión se usa una sola vez para leer tu identidad y se
+        descarta: no se guarda.
+    </p>
+
+    <h2>Para qué se usan los datos</h2>
+    <ul>
+        <li>Mantenerte conectado y mostrarte quién eres en el menú de la documentación.</li>
+        <li>Guardar y mostrarte tu progreso de lectura y el porcentaje completado.</li>
+        <li>Recordar tus «me gusta» y contarlos en cada página.</li>
+        <li>Saber, de forma agregada, qué páginas se leen más para mejorar la documentación.</li>
+    </ul>
+    <p>
+        No vendemos tus datos, no hacemos perfiles publicitarios y no usamos herramientas de analítica ni de
+        publicidad de terceros.
+    </p>
+
+    <h2>Base legal</h2>
+    <p>
+        Los datos de tu cuenta se tratan porque tú decides iniciar sesión y usar esas funciones (tu consentimiento y
+        la prestación del servicio que pides). El recuento anónimo de visitas se basa en el interés legítimo de
+        mejorar la documentación, sin identificarte.
+    </p>
+
+    <h2>Cookies y almacenamiento</h2>
+    <ul>
+        <li>
+            <code>session</code>: la cookie del inicio de sesión compartido de theindiebrand.es
+            (<code>login.theindiebrand.es</code>), que mantiene tu sesión abierta en todos sus servicios. La
+            gestiona ese servicio y dura hasta que cierres sesión o caduque. Es
+            necesaria para que funcione el inicio de sesión.
+        </li>
+        <li>
+            <code>sessionStorage</code> (<code>visited:…</code>): evita contar varias veces la misma visita durante
+            la sesión.
+        </li>
+    </ul>
+    <p>No usamos cookies de analítica ni de publicidad.</p>
+
+    <h2>Servicios de terceros</h2>
+    <ul>
+        <li>
+            <strong>Inicio de sesión de The Indie Brand</strong> (<code>login.theindiebrand.es</code>): el servicio
+            que comparten nuestras webs. Pregunta a Discord quién eres y nos devuelve tu identificador, tu nombre y
+            tu avatar; esta web no recibe ni guarda ninguna clave de Discord.
+        </li>
+        <li>
+            <strong>Discord</strong>: confirma tu identidad en el inicio de sesión y sirve las imágenes de los
+            avatares. Su política de privacidad aplica a lo que haces en su servicio.
+        </li>
+        <li>
+            <strong>Google Fonts</strong>: la web carga la tipografía de texto desde los servidores de Google, que
+            reciben tu dirección IP al hacerlo.
+        </li>
+        <li>
+            <strong>Tenor, GitHub y otros</strong>: algunas páginas incluyen imágenes, vídeos o enlaces de terceros.
+            Si los abres o se cargan, esos servicios pueden recibir datos técnicos como tu IP.
+        </li>
+        <li>
+            <strong>El servidor de la web</strong>: como cualquier servidor, puede conservar registros técnicos
+            (dirección IP, fecha, página pedida) para el funcionamiento y la seguridad del servicio.
+        </li>
+    </ul>
+
+    <h2>Cuánto tiempo se conservan</h2>
+    <p>
+        Los datos de tu cuenta, tu progreso y tus «me gusta» se conservan mientras uses la web, hasta que pidas que se
+        borren. Las sesiones caducan a los 30 días. Los registros técnicos del servidor se conservan el tiempo
+        habitual de seguridad.
+    </p>
+
+    <h2>Tus derechos</h2>
+    <p>
+        Puedes pedir acceder a tus datos, corregirlos, que se borren, limitar su uso, oponerte o recibirlos en un
+        formato usable. Para ejercerlos, escríbenos en el <a href={SITE.supportUrl} target="_blank" rel="noopener">servidor de soporte</a> indicando tu usuario de
+        Discord: borraremos tu cuenta, tu progreso y tus «me gusta». Si crees que no hemos tratado tus datos
+        correctamente, puedes reclamar ante la Agencia Española de Protección de Datos
+        (<a href="https://www.aepd.es" target="_blank" rel="noopener">aepd.es</a>).
+    </p>
+
+    <h2>Seguridad</h2>
+    <p>
+        Las cookies de sesión no son accesibles desde el código de la página y las sesiones guardan solo una huella
+        de la clave. Aun así, ningún sistema es infalible: si descubres un problema de seguridad, avísanos por el
+        servidor de soporte.
+    </p>
+
+    <h2>Menores</h2>
+    <p>
+        La web no está dirigida a menores de la edad mínima que Discord exige para tener una cuenta. Si crees que
+        una persona menor ha iniciado sesión, avísanos y borraremos sus datos.
+    </p>
+
+    <h2>Cambios</h2>
+    <p>
+        Si esta política cambia, se actualizará esta página con una nueva fecha. Puedes leer también los <a href="/terminos">términos del servicio</a>.
+    </p>
+</LegalLayout>

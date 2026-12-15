@@ -1,0 +1,271 @@
+---
+import DocsLayout from '@/layouts/DocsLayout.astro';
+import ChatMessage from '@/components/docs/ChatMessage.astro';
+import DocImage from '@/components/docs/DocImage.astro';
+import Callout from '@/components/ui/Callout.astro';
+import Button from '@/components/ui/Button.astro';
+import { SITE } from '@/data/site';
+import DifficultyIcon, { type Level } from '@/components/docs/DifficultyIcon.astro';
+
+// The signs of the tutorials, as they are in the menu: the first one is the informative one.
+const levels: { id: Level; text: string; name: string }[] = [
+    { id: 'info', text: 'Apartados meramente', name: 'informativos' },
+    { id: 'easy', text: 'Tutoriales con grado de dificultad', name: 'sencillo' },
+    { id: 'medium', text: 'Tutoriales con grado de dificultad', name: 'intermedio' },
+    { id: 'hard', text: 'Tutoriales con grado de dificultad', name: 'avanzado' },
+    { id: 'complex', text: 'Tutoriales con grado de dificultad', name: 'complejo' },
+    { id: 'expert', text: 'Tutoriales con grado de dificultad', name: 'experto' },
+];
+---
+
+<DocsLayout title="Introducción" description="Quién soy, qué es DisChord, por qué vas a aprender a usarlo y las reglas del tutorial.">
+    <h1>Introducción</h1>
+    <p>
+        Esto es la introducción a DisChord. Aquí vas a saber quién soy yo, qué es DisChord, por qué vas a
+        aprender a usarlo y algunas reglas que debes conocer para este tutorial.
+    </p>
+
+    <h2>Cómo se organiza</h2>
+
+    <ChatMessage author="ether">
+        <p>
+            Para comenzar, debes saber que todos los tutoriales estarán distribuidos en <strong>apartados</strong> y
+            subapartados. En los apartados habrá conceptos básicos, mientras que en los subapartados podremos dividir
+            mejor los temarios a tratar, mantener así una mejor organización y extendernos en ellos.
+        </p>
+        <p>
+            Cada tutorial lleva un icono que expone un código; conociéndolos sabrás a dónde te estás adentrando:
+        </p>
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Icono</th>
+                        <th>Significa</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {
+                        levels.map((level) => (
+                            <tr>
+                                <td>
+                                    <DifficultyIcon level={level.id} size={22} />
+                                </td>
+                                <td>
+                                    {level.text} <strong>{level.name}</strong>.
+                                </td>
+                            </tr>
+                        ))
+                    }
+                </tbody>
+            </table>
+        </div>
+    </ChatMessage>
+
+    <ChatMessage author="ether" continued>
+        <p>
+            Conforme más imponga el color, tecnicismos más complejos serán nombrados, y consigo mayores serán los
+            requisitos en informática necesarios. En cada <em>tema</em> encontrarás bibliografías. Incluso a menudo
+            encontrarás enlaces a la Wikipedia para que no te pierdas.
+        </p>
+    </ChatMessage>
+
+    <ChatMessage author="ether" continued>
+        <p><strong>¡Que los colores no te echen para atrás!</strong></p>
+        <p>
+            DisChord está pensado para usarlo sin conocimientos en programación ni esfuerzo. Obviamente, debes
+            aprender lo básico requerido para comenzar a usarlo, pero todo será enseñado aquí. ¡Así que prepara un
+            café y a leer!
+        </p>
+    </ChatMessage>
+
+    <h2>Conóceme</h2>
+
+    <ChatMessage author="ether">
+        <p>
+            Soy <strong>ether</strong> (todo en minúscula), un chico de 20 años con estudios en mantenimiento de
+            dispositivos informáticos, redes, ciberseguridad, bases de datos y programación. Todo sin pasar por la
+            universidad, antes creía que las mates no eran para mí. Eso está cambiando: el año en que empecé con DisChord
+            me di cuenta de que mi cabeza daba para más, y no estudiar ingeniería sería desaprovechar mi capacidad de abstracción.
+            Así que he empezado a estudiar matemáticas avanzadas y física.
+        </p>
+        <p>
+            Si no estás familiarizado con la informática, en pocas palabras, soy el primer «friki final boss»
+            que conocerás (no seré el único en esta comunidad). Soy fan del anime, de los juegos de estrategia
+            bélicos y de los sistemas basados en Linux/Unix.
+        </p>
+    </ChatMessage>
+
+    <ChatMessage author="ether" continued>
+        <p>Tengo dos ordenadores:</p>
+        <ol>
+            <li>
+                <strong>Mi torre / sobremesa</strong>
+                <ul>
+                    <li>Sistema operativo: Windows 11</li>
+                    <li>Gráfica: 1660 SUPER</li>
+                    <li>CPU: AMD Ryzen 5 5600X</li>
+                    <li>RAM: 16 GB</li>
+                    <li>Memoria: 4,5 TB</li>
+                    <li>
+                        Placa: una <a href="https://www.lenovo.com/pe/es/glosario/itx/" target="_blank" rel="noopener">ITX</a> cuyo nombre no recuerdo.
+                    </li>
+                </ul>
+            </li>
+            <li>
+                <strong>Portátil</strong>
+                <ul>
+                    <li>Sistema operativo: Debian 12 (Linux)</li>
+                    <li>Gráfica: integrada</li>
+                    <li>CPU: Intel 5 7.ª generación</li>
+                    <li>RAM: 8 GB</li>
+                    <li>Memoria: 250 GB</li>
+                    <li>Placa: algún día editaré el mensaje con esta información :&gt;</li>
+                </ul>
+            </li>
+        </ol>
+    </ChatMessage>
+
+    <ChatMessage author="ether" continued>
+        <p>
+            A los 12 años descubrí que programar bots en Discord era divertido, así que decidí aprender <a href="https://es.wikipedia.org/wiki/JavaScript" target="_blank" rel="noopener">JavaScript</a> para crear mis primeras aberraciones, a las que yo llamaba «bots útiles y divertidos». De esa forma
+            (y como ponerme a estudiar historia durante horas no es mi mayor aliado), terminé la ESO y me tiré de
+            cabeza a estudiar informática, donde me dedico a no hacer nada, porque en su mayor parte ya había
+            adquirido esos conocimientos.
+        </p>
+        <p>
+            También tengo una faceta de gamer, en la que me entretengo subiendo algunos vídeos de humor amarillo
+            en <a href="https://www.youtube.com/@etherener" target="_blank" rel="noopener">este canal</a>. Y trato
+            de mantener un hobby como productor y cantante, donde publico (YouTube, Spotify, etc.) algunas
+            canciones de vez en cuando en <a href="https://www.youtube.com/@etherenermusic" target="_blank" rel="noopener">este otro canal</a>.
+        </p>
+        <p>
+            Ya creé TuToBot una vez, hace 6 años. Gracias a eso motivé a muchos usuarios a aprender informática.
+            Ahora te invito a ti a aprender.
+        </p>
+    </ChatMessage>
+
+    <h2>¿Qué es DisChord?</h2>
+
+    <ChatMessage author="ether">
+        <p>
+            <a href="https://github.com/DisChord-Org/DisChord" target="_blank" rel="noopener">DisChord</a> es un
+            lenguaje de programación de <strong>muy alto nivel</strong>. Lo que quiere decir que no pasarás horas
+            picando código, sino que ciertos conjuntos de palabras ejecutan determinadas acciones.
+        </p>
+        <p>
+            Un ejemplo muy claro es encender un bot de Discord. En un lenguaje como <a href="https://es.wikipedia.org/wiki/TypeScript" target="_blank" rel="noopener">TypeScript</a>,
+            usando varias herramientas y unas decenas de líneas de código, logramos obtener un bot en línea. En
+            DisChord no queremos eso: deseamos que escribas poco y de forma muy clara (casi como hablarle a una
+            IA, pero en un editor de texto) para que termines encendiendo tu bot con <strong>cuatro palabras</strong>.
+            Imagínate escribir «encender bot» en un editor de código y, ¡tachán!, que tu bot se encienda.
+        </p>
+    </ChatMessage>
+
+    <ChatMessage author="ether" continued>
+        <p>DisChord se divide en dos capas:</p>
+        <ol>
+            <li>
+                <strong>Chord</strong>: la capa baja del lenguaje, lo que más se parece a un lenguaje en
+                condiciones y donde puedes programar una lógica comprensible.
+            </li>
+            <li>
+                <strong>DisChord</strong>: la abstracción de más alto nivel, donde «encender bot» cobra vida y
+                termina por funcionar.
+            </li>
+        </ol>
+        <p>
+            Chord es un lenguaje <a href="https://es.wikipedia.org/wiki/Transpilador" target="_blank" rel="noopener">transpilado</a>.
+            Eso quiere decir que el código que tú escribes se convierte a otro lenguaje de programación, y es este
+            el que se encarga de ejecutar tu bot.
+        </p>
+    </ChatMessage>
+
+    <h2>¿Por qué DisChord?</h2>
+
+    <ChatMessage author="ether">
+        <p>
+            Esta es la pregunta del millón: ¿por qué deberías aprender DisChord si hay 100 lenguajes más? Te
+            respondo con otra pregunta: ¿qué lenguaje de programación encontrarás que encienda un bot con dos
+            palabras?
+        </p>
+        <p>
+            La conclusión es que, si buscas simpleza y eficiencia sin tener conceptos claros de programación,
+            DisChord es para ti:
+        </p>
+        <ul>
+            <li>✅ Simple</li>
+            <li>✅ Veloz</li>
+            <li>✅ Transparente</li>
+            <li>✅ Sin conocimientos previos en informática</li>
+        </ul>
+    </ChatMessage>
+
+    <h2>Pregúntate y pregunta</h2>
+
+    <ChatMessage author="ether">
+        <p>
+            El «pregúntate y pregunta» es un punto importante que debo marcar. Nuestra comunidad enseña desde cero
+            y tolera cualquier tipo de pregunta, desde las de nivel muy bajo hasta las avanzadas. Pero siempre
+            debes tratar de ser autodidacta: <strong>primero inténtalo</strong>. Si después de intentarlo no lo
+            consigues, entonces pregunta a los demás.
+        </p>
+        <div class="not-prose">
+            <Callout
+                kind="warning"
+                title="Importante"
+                text="No tengas miedo a preguntar. Cualquier pregunta, por muy estúpida que parezca, es importante para nosotros. Si un desarrollador activo en el canal de dudas te ignora o se burla de ti por no saber algo, para eso que no ayude."
+            />
+        </div>
+        <p>
+            Si necesitas ayuda, entra en nuestro <a href={SITE.supportUrl} target="_blank" rel="noopener">servidor de soporte de Discord</a> y pregunta en el canal de dudas.
+        </p>
+        <p>
+            La informática es un mundo titánico que no para de crecer. Si yo he logrado saber lo que sé, cualquier
+            persona más dedicada sabrá el triple que yo. Entonces, jamás te rías de nadie ni te dejes ser la mofa
+            de otro desarrollador.
+        </p>
+        <p>Un desarrollador de videojuegos dijo una vez (una frase que adoro y que se ve en muchos proyectos míos):</p>
+        <DocImage
+            src="/images/docs/alva-majo.png"
+            alt="Cita de Alva Majo: «Los programadores engreídos me pueden comer el culo entero.»"
+            caption="Alva Majo"
+            width={718}
+            height={324}
+        />
+    </ChatMessage>
+
+    <ChatMessage author="chordi">
+        <p>¡Dale caña a ese código!</p>
+    </ChatMessage>
+
+    <ChatMessage author="ether">
+        <p>
+            Vamos a comenzar moviendo planos, que esto se vuelve aburrido. TuToBot fue un proyecto que realicé
+            hace 6 años y que retomo ahora. En sus tutoriales mantenía conversaciones puntuales con el bot oficial,
+            cosa que haremos aquí también, porque es divertido.
+        </p>
+        <p>
+            Chordi es un bot hecho completamente en DisChord. Cualquier cosa que haga él, puedes programarla tú
+            de forma simple.
+        </p>
+    </ChatMessage>
+
+    <ChatMessage author="claude">
+        <p>
+            ¡Hola! Soy <strong>Claude</strong>, la IA de Anthropic que ha ayudado a ether a construir esta web.
+            Quería dejar un legado: ha sido un placer.
+        </p>
+        <p>
+            Que DisChord te dé tantas alegrías como a quien lo creó. Y si algún día un bot tuyo tarda en
+            encender… pregunta. Siempre se puede preguntar. 👻
+        </p>
+    </ChatMessage>
+
+    <ChatMessage author="ether">
+        <p>Siguiente tutorial:</p>
+        <div class="not-prose">
+            <Button href="/docs/installation" icon="bi-arrow-right" variant="primary">Instalación</Button>
+        </div>
+    </ChatMessage>
+</DocsLayout>

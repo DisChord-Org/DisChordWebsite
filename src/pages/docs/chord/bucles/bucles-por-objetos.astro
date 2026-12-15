@@ -1,0 +1,60 @@
+---
+import TutorialSection from '@/components/docs/TutorialSection.astro';
+import ChatMessage from '@/components/docs/ChatMessage.astro';
+import CodeWindow from '@/components/ui/CodeWindow.astro';
+import { CHORD_BASE, CHORD_INDEX } from '@/data/docs/chord';
+
+const objeto = `var a es {
+    uno 1
+    dos 2
+    tres 3
+}
+
+para (x en a) {
+    imprimir(x)
+}
+// Imprime: uno, dos, tres`;
+
+const control = `para (x en rango(10)) {
+    si (x igual 5) {
+        pasar // Cuando llega a 5, no imprime y salta al 6
+    }
+
+    si (x igual 7) {
+        salir // Cuando llega a 7, se acaba el bucle para siempre
+    }
+
+    imprimir(x)
+}`;
+---
+
+<TutorialSection id="bucles-por-objetos" index={CHORD_INDEX} base={CHORD_BASE} tutorial="Chord">
+    <ChatMessage author="ether">
+        <p>
+            Cuando usas un bucle en un objeto, lo que obtienes en cada vuelta es la <strong>clave</strong> (el
+            nombre de la etiqueta).
+        </p>
+        <div class="not-prose">
+            <CodeWindow title="index.chord" lang="chord" code={objeto} />
+        </div>
+    </ChatMessage>
+
+    <h2>Controlando el bucle: pasar y salir</h2>
+
+    <ChatMessage author="ether">
+        <p>A veces, mientras estamos dando vueltas, queremos hacer algo especial:</p>
+        <ul>
+            <li>
+                <code>pasar</code>: es como saltarse un obstáculo. Le dices a DisChord: «Oye, en esta vuelta no
+                hagas nada más, salta directamente a la siguiente».
+            </li>
+            <li>
+                <code>salir</code>: es el botón de pánico. Rompe el bucle por completo y se sale de la pista,
+                aunque le quedaran vueltas por dar.
+            </li>
+        </ul>
+        <div class="not-prose">
+            <CodeWindow title="index.chord" lang="chord" code={control} />
+        </div>
+    </ChatMessage>
+</TutorialSection>

@@ -1,0 +1,109 @@
+---
+import TutorialSection from '@/components/docs/TutorialSection.astro';
+import ChatMessage from '@/components/docs/ChatMessage.astro';
+import CodeWindow from '@/components/ui/CodeWindow.astro';
+import { DISCHORD_BASE, DISCHORD_INDEX } from '@/data/docs/dischord';
+
+const conCanal = `enviar mensaje {
+    canal "canal_id"
+    contenido "hola mundo!"
+}`;
+
+const sinCanal = `enviar mensaje {
+    contenido "hola mundo!"
+}`;
+
+const porPrivado = `enviar mensaje {
+    usuario "usuario_id"
+    contenido "hola, te escribo por privado!"
+}`;
+---
+
+<TutorialSection id="mensajes" index={DISCHORD_INDEX} base={DISCHORD_BASE} tutorial="DisChord">
+    <ChatMessage author="ether">
+        <p>
+            En DisChord, la estructura <code>enviar mensaje</code> es el bloque encargado de construir y enviar
+            mensajes de texto a un canal de Discord.
+        </p>
+        <p>Existen varias formas de utilizarlo según cómo especifiques el destino del mensaje.</p>
+    </ChatMessage>
+
+    <ChatMessage author="ether" continued>
+        <p>
+            Recuerda que <code>enviar mensaje</code> solo se puede usar <strong>dentro de un comando o de un
+            evento</strong>. Si lo escribes en cualquier otro sitio, el compilador lo rechaza.
+        </p>
+    </ChatMessage>
+
+    <ChatMessage author="ether" continued>
+        <p><strong>Mensaje con canal explícito (Envío por ID)</strong></p>
+        <div class="not-prose">
+            <CodeWindow title="index.chord" lang="chord" code={conCanal} />
+        </div>
+        <p>
+            <strong>Cómo funciona:</strong> Al incluir la propiedad <code>canal</code> seguida de una ID de texto
+            fija, le indicas a DisChord exactamente a qué canal del servidor debe enviar la publicación,
+            independientemente de dónde se haya producido el evento original.
+        </p>
+        <p>
+            <strong>Uso habitual:</strong> Ideal para canales fijos como sistemas de bienvenidas, registros de
+            auditoría (logs), anuncios o alertas globales.
+        </p>
+    </ChatMessage>
+
+    <ChatMessage author="ether" continued>
+        <p><strong>Mensaje sin canal explícito (Envío por contexto)</strong></p>
+        <div class="not-prose">
+            <CodeWindow title="index.chord" lang="chord" code={sinCanal} />
+        </div>
+        <p>
+            <strong>Cómo funciona:</strong> Si omites la propiedad <code>canal</code>, DisChord deduce
+            automáticamente el destino según el contexto del evento en el que se encuentra encerrado el bloque.
+        </p>
+        <p>
+            <strong>Uso habitual:</strong> Si estás dentro de un evento de mensaje (como <code>mensajeCreado</code>), el bot responderá directamente en el mismo canal donde se escribió el
+            mensaje original sin necesidad de especificar la ID.
+        </p>
+    </ChatMessage>
+
+    <ChatMessage author="ether" continued>
+        <p><strong>Mensaje por privado (DM)</strong></p>
+        <div class="not-prose">
+            <CodeWindow title="index.chord" lang="chord" code={porPrivado} />
+        </div>
+        <p>
+            <strong>Cómo funciona:</strong> Con la propiedad <code>usuario</code>, DisChord envía el mensaje por
+            privado (DM) a esa persona. Acepta una ID escrita como texto (<code>"123456789"</code>) o una
+            variable que contenga un usuario. No entiende menciones como <code>&lt;@id&gt;</code>: usa la ID
+            limpia.
+        </p>
+        <p>
+            <strong>Uso habitual:</strong> Avisos personales, bienvenidas privadas o notificaciones que no
+            quieres que vea todo el servidor.
+        </p>
+        <p>
+            Si pones <code>canal</code> y <code>usuario</code> a la vez, el mensaje se envía al canal <strong>y</strong> al privado. Solo funciona en comandos y eventos, y admite <code>embed</code> y <code>boton</code>.
+        </p>
+    </ChatMessage>
+
+    <ChatMessage author="ether" continued>
+        <p><strong>Guardar el mensaje enviado</strong></p>
+        <p>
+            Si guardas el resultado de <code>enviar mensaje</code> en una variable, esa variable es un <strong>Mensaje</strong> (<code>var m es enviar mensaje {'{'} … {'}'}</code>). Un Mensaje tiene los
+            métodos <code>editar</code>, <code>borrar</code>, <code>reaccionar</code> y <code>responder</code>,
+            y DisChord los espera solo, sin que tengas que hacer nada más.
+        </p>
+        <p>
+            Además, la propiedad <code>canal</code> admite tanto el canal en sí (por ejemplo uno obtenido con <code>obtener canal</code>) como su ID. Y dos <code>enviar mensaje</code> seguidos dentro de un
+            comando ya no se pisan entre sí.
+        </p>
+    </ChatMessage>
+
+    <ChatMessage author="claude">
+        <p>
+            Un detalle a tener en cuenta con los privados: Discord solo deja que un bot escriba por DM a quien
+            tiene los mensajes directos abiertos. Si esa persona los tiene cerrados, Discord rechazará el envío y
+            verás un error al ejecutar.
+        </p>
+    </ChatMessage>
+</TutorialSection>

@@ -1,0 +1,114 @@
+---
+import type { PixelRect } from '@/lib/pixel/pixel';
+
+interface Props {
+    /** Width of the first row, in cells. */
+    cells?: number;
+    rows?: number;
+    /** Rows from this index on only show while the object is up in the air. */
+    extraFrom?: number;
+    color?: string;
+    class?: string;
+}
+
+const { cells = 16, rows = 5, extraFrom = 3, color = '#5865f2', class: className } = Astro.props;
+
+interface TrailRect extends PixelRect {
+    opacity: number;
+    extra: boolean;
+}
+
+// A tapering, dithered trail: each row is narrower and fainter than the one above it.
+// The cells are split by parity into two layers that swap, so the trail flickers.
+const layers: [TrailRect[], TrailRect[]] = [[], []];
+const center = cells / 2;
+for (let row = 0; row < rows; row++) {
+    const half = Math.max(1, Math.round((cells / 2) * (1 - row / rows)));
+    for (let x = center - half; x < center + half; x++) {
+        layers[(x + row) % 2].push({
+            x,
+            y: row,
+            w: 1,
+            h: 1,
+            fill: color,
+            opacity: Math.max(0.15, 1 - (row / rows) * 0.9),
+            extra: row >= extraFrom,
+        });
+    }
+}
+---
+
+<svg class:list={['pixelated', className]} viewBox={`0 0 ${cells} ${rows}`} aria-hidden="true">
+    {
+        layers.map((layer, i) => (
+            <g class={`trail-p${i}`}>
+                {layer.map((r) => (
+                    <rect
+                        class={r.extra ? 'trail-extra' : undefined}
+                        x={r.x}
+                        y={r.y}
+                        width={r.w}
+                        height={r.h}
+                        fill={r.fill}
+                        fill-opacity={r.opacity}
+                    />
+                ))}
+            </g>
+        ))
+    }
+</svg>
+
+<style>
+    .trail-p1 {
+        display: none;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+        .trail-p1 {
+            display: inline;
+        }
+        .trail-p0 {
+            animation: trail-a 0.5s steps(1) infinite;
+        }
+        .trail-p1 {
+            animation: trail-b 0.5s steps(1) infinite;
+        }
+        /* The tail grows longer while the object is up (same period as the float). */
+        .trail-extra {
+            animation: trail-extra var(--float-period, 3.2s) steps(1) infinite;
+            animation-delay: var(--float-delay, 0s);
+        }
+        @keyframes trail-a {
+            0%,
+            50% {
+                opacity: 1;
+            }
+            51%,
+            100% {
+                opacity: 0;
+            }
+        }
+        @keyframes trail-b {
+            0%,
+            50% {
+                opacity: 0;
+            }
+            51%,
+            100% {
+                opacity: 1;
+            }
+        }
+        @keyframes trail-extra {
+            0%,
+            24%,
+            76%,
+            100% {
+                opacity: 0;
+            }
+            25%,
+            75% {
+                opacity: 1;
+            }
+        }
+    }
+</style>

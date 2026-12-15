@@ -1,0 +1,13 @@
+---
+interface Props {
+    title: string;
+    description?: string;
+    /** Use "h1" for the main title of a page. */
+    as?: 'h1' | 'h2';
+}
+
+const { title, description, as: Tag = 'h2' } = Astro.props;
+---
+
+<Tag class="font-pixel text-2xl sm:text-3xl">{title}</Tag>
+{description && <p class="mt-3 max-w-2xl text-body">{description}</p>}

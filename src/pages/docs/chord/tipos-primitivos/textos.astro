@@ -1,0 +1,19 @@
+---
+import TutorialSection from '@/components/docs/TutorialSection.astro';
+import ChatMessage from '@/components/docs/ChatMessage.astro';
+import CodeWindow from '@/components/ui/CodeWindow.astro';
+import { CHORD_BASE, CHORD_INDEX } from '@/data/docs/chord';
+---
+
+<TutorialSection id="textos" index={CHORD_INDEX} base={CHORD_BASE} tutorial="Chord">
+    <ChatMessage author="ether">
+        <p>
+            Los textos deben ir entre <strong>comillas dobles</strong>, como <code>"hola"</code>, para que el
+            lenguaje los detecte.
+        </p>
+        <p>Es mítico hacer un «hola mundo» la primera vez que aprendes un lenguaje:</p>
+        <div class="not-prose">
+            <CodeWindow title="index.chord" lang="chord" code={'consola.imprimir("¡hola mundo!")'} />
+        </div>
+    </ChatMessage>
+</TutorialSection>

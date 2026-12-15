@@ -1,0 +1,59 @@
+---
+import TutorialSection from '@/components/docs/TutorialSection.astro';
+import ChatMessage from '@/components/docs/ChatMessage.astro';
+import DocImage from '@/components/docs/DocImage.astro';
+import { CREATE_BOT_BASE, CREATE_BOT_INDEX } from '@/data/docs/create-bot';
+---
+
+<TutorialSection id="crear-una-aplicacion" index={CREATE_BOT_INDEX} base={CREATE_BOT_BASE} tutorial="Crear bot">
+    <ChatMessage author="ether">
+        <p>¡Estás a punto de crear tu primer bot! Sigue los siguientes pasos:</p>
+        <ol>
+            <li>
+                Al acceder a <a href="https://discord.com/developers/applications" target="_blank" rel="noopener">este enlace</a>,
+                verás un panel de «Mis aplicaciones» vacío. Dale al botón <strong>Crear</strong>.
+                <DocImage
+                    src="/images/docs/create-bot/portal-crear.png"
+                    alt="El Discord Developer Portal con el panel de Aplicaciones vacío; una flecha señala el botón «Crear», arriba a la derecha"
+                    caption="El botón «Crear», arriba a la derecha del portal"
+                    width={1827}
+                    height={296}
+                />
+            </li>
+            <li>
+                Saldrá un menú desplegable con varias plantillas. Nosotros no somos unos perezosos, y como no he
+                probado ninguna opción y prefiero ir a lo seguro, vamos a elegir una plantilla en blanco :&gt;
+                <DocImage
+                    src="/images/docs/create-bot/portal-plantillas.png"
+                    alt="El menú de plantillas del Developer Portal; una flecha señala el botón «Crear aplicación blank», arriba a la derecha"
+                    caption="«Crear aplicación blank», arriba a la derecha del menú"
+                    width={929}
+                    height={383}
+                />
+            </li>
+            <li>
+                Dale un nombre a tu aplicación.
+                <DocImage
+                    src="/images/docs/create-bot/portal-nombre.png"
+                    alt="El diálogo «Crea una nueva aplicación»; una flecha señala el campo «Nombre»"
+                    caption="El campo «Nombre» de la nueva aplicación"
+                    width={503}
+                    height={449}
+                />
+            </li>
+            <li>
+                Marca la casilla.
+                <DocImage
+                    src="/images/docs/create-bot/portal-casilla.png"
+                    alt="El diálogo «Crea una nueva aplicación»; una flecha señala la casilla marcada de aceptación de las condiciones"
+                    caption="La casilla de las condiciones, marcada"
+                    width={493}
+                    height={450}
+                />
+            </li>
+            <li>
+                Pulsa el botón de <strong>Crear</strong> y... ¡Listo, has creado tu primera aplicación en Discord!
+            </li>
+        </ol>
+    </ChatMessage>
+</TutorialSection>

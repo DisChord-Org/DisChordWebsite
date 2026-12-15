@@ -1,0 +1,53 @@
+---
+import Section from '@/components/layout/Section.astro';
+import Panel from '@/components/ui/Panel.astro';
+import Button from '@/components/ui/Button.astro';
+import { SITE } from '@/data/site';
+import { getLive } from '@/data/live';
+
+/*
+ * The support server as a Discord invite, drawn in pixels: its icon, its name, what it is for
+ * and two figures. The numbers are approximate and of the last hour (data/live.ts); the icon is
+ * a local copy, so no visitor's browser asks Discord for anything.
+ */
+const LIVE = await getLive();
+const number = new Intl.NumberFormat('es-ES', { useGrouping: 'always' });
+---
+
+<Section width="narrow" spacing="default">
+    <h2 class="font-pixel text-2xl text-fg sm:text-3xl">Aquí lo preguntamos</h2>
+
+    <Panel class="mt-8 p-5 sm:p-7">
+        <div class="flex items-start gap-4 sm:gap-6">
+            <img
+                src="/images/server-icon.png"
+                alt=""
+                width="72"
+                height="72"
+                class="pixelated size-16 shrink-0 border-2 border-line-strong sm:size-[72px]"
+                loading="lazy"
+                decoding="async"
+            />
+            <div class="min-w-0">
+                <p class="font-pixel text-xs text-muted">Servidor de Discord</p>
+                <h3 class="mt-1 break-words font-pixel text-xl text-accent-light sm:text-2xl">{LIVE.serverName}</h3>
+                <p class="mt-1 flex flex-wrap items-center gap-x-5 gap-y-1 text-sm text-muted">
+                    <span class="inline-flex items-center gap-2">
+                        <span class="size-2.5 bg-online" aria-hidden="true"></span>
+                        {number.format(LIVE.online)} en línea
+                    </span>
+                    <span class="inline-flex items-center gap-2">
+                        <span class="size-2.5 bg-muted" aria-hidden="true"></span>
+                        {number.format(LIVE.members)} miembros
+                    </span>
+                </p>
+            </div>
+        </div>
+
+        <p class="text-body mt-5">{LIVE.serverDescription}</p>
+
+        <div class="mt-6 flex flex-wrap items-center gap-x-5 gap-y-3">
+            <Button href={SITE.supportUrl} icon="bi-discord" variant="primary" external>Unirme al servidor</Button>
+        </div>
+    </Panel>
+</Section>

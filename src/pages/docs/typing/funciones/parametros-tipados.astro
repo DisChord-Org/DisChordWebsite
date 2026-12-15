@@ -1,0 +1,60 @@
+---
+import TutorialSection from '@/components/docs/TutorialSection.astro';
+import ChatMessage from '@/components/docs/ChatMessage.astro';
+import CodeWindow from '@/components/ui/CodeWindow.astro';
+import { TYPING_BASE, TYPING_INDEX } from '@/data/docs/typing';
+
+const sumar = `funcion sumar(a tipo numero, b tipo numero) -> numero {
+    devolver a + b
+}`;
+
+const saludar = `funcion saludar(nombre tipo texto, veces tipo numero) -> texto {
+    devolver nombre
+}`;
+
+const sinAnotar = `funcion mostrar(dato) {
+    imprimir(dato)   // dato puede ser cualquier cosa
+}`;
+---
+
+<TutorialSection id="parametros-tipados" index={TYPING_INDEX} base={TYPING_BASE} tutorial="Tipado">
+    <ChatMessage author="ether">
+        <p>
+            Los parámetros de una función se tipan igual que las variables: nombre, <code>tipo</code> y el tipo.
+        </p>
+        <div class="not-prose">
+            <CodeWindow title="index.chord" lang="chord" code={sumar} />
+        </div>
+        <p>
+            Dentro de la función, <code>a</code> y <code>b</code> son <code>numero</code>. Un parámetro puede ser
+            de cualquier tipo que ya conoces: primitivos, listas, uniones o clases.
+        </p>
+        <div class="not-prose">
+            <CodeWindow title="index.chord" lang="chord" code={saludar} />
+        </div>
+    </ChatMessage>
+
+    <h2>Si no anotas un parámetro</h2>
+
+    <ChatMessage author="ether">
+        <p>
+            Si no anotas un parámetro, la función lo acepta igualmente, pero el compilador no comprueba qué valores
+            le pasas:
+        </p>
+        <div class="not-prose">
+            <CodeWindow title="index.chord" lang="chord" code={sinAnotar} />
+        </div>
+    </ChatMessage>
+
+    <ChatMessage author="chordi">
+        <p>una función sin tipos en sus parámetros. qué valientes. beep</p>
+    </ChatMessage>
+
+    <ChatMessage author="claude">
+        <p>
+            Un parámetro sin anotar es, en la práctica, como uno de tipo <a href="/docs/typing/tipo-cualquiera"><code>cualquiera</code></a>: acepta lo que le pases y la
+            comprobación no llega hasta ahí. Anotarlo es lo que hace que el error aparezca al compilar y no cuando
+            alguien usa el comando.
+        </p>
+    </ChatMessage>
+</TutorialSection>

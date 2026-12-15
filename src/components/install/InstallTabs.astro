@@ -1,0 +1,209 @@
+---
+import Icon from '@/components/ui/Icon.astro';
+import Callout from '@/components/ui/Callout.astro';
+import InstallSteps from './InstallSteps.astro';
+import VideoBlock from '@/components/ui/VideoBlock.astro';
+import type { PlatformSpec } from '@/data/install';
+import ChatMessage from '@/components/docs/ChatMessage.astro';
+
+interface Props {
+    platforms: PlatformSpec[];
+}
+
+const { platforms } = Astro.props;
+---
+
+<!--
+    One tab per operating system and, inside a system, one per way of installing (the
+    distributions of Linux). The first one is shown by default, and without scripts; the
+    script opens the one of the visitor's own system.
+-->
+<div data-tabs data-install-tabs>
+    <div role="tablist" aria-label="Sistema operativo" class="flex flex-wrap gap-3">
+        {
+            platforms.map((platform, index) => (
+                <button
+                    type="button"
+                    role="tab"
+                    id={`tab-${platform.id}`}
+                    aria-controls={`panel-${platform.id}`}
+                    aria-selected={index === 0 ? 'true' : 'false'}
+                    tabindex={index === 0 ? 0 : -1}
+                    data-tab={platform.id}
+                    class="install-tab"
+                >
+                    <Icon name={platform.icon} class="text-base" />
+                    <span>{platform.label}</span>
+                    <span class="install-tab-badge" hidden>
+                        tu sistema
+                    </span>
+                </button>
+            ))
+        }
+    </div>
+
+    {
+        platforms.map((platform, index) => (
+            <div
+                role="tabpanel"
+                id={`panel-${platform.id}`}
+                aria-labelledby={`tab-${platform.id}`}
+                hidden={index !== 0}
+                class="mt-10"
+            >
+                {/* The guide is a message of whoever guides this system, like the ones of the documentation. */}
+                <ChatMessage author={platform.author}>
+                {platform.intro && <Callout {...platform.intro} />}
+
+                {platform.variants ? (
+                    <div data-tabs class:list={[platform.intro && 'mt-10']}>
+                        <div role="tablist" aria-label="Distribución" class="flex flex-wrap gap-2">
+                            {platform.variants.map((variant, i) => (
+                                <button
+                                    type="button"
+                                    role="tab"
+                                    id={`tab-${platform.id}-${variant.id}`}
+                                    aria-controls={`panel-${platform.id}-${variant.id}`}
+                                    aria-selected={i === 0 ? 'true' : 'false'}
+                                    tabindex={i === 0 ? 0 : -1}
+                                    data-tab={`${platform.id}-${variant.id}`}
+                                    class="install-tab install-tab-small"
+                                >
+                                    <span>{variant.label}</span>
+                                </button>
+                            ))}
+                        </div>
+
+                        {platform.variants.map((variant, i) => (
+                            <div
+                                role="tabpanel"
+                                id={`panel-${platform.id}-${variant.id}`}
+                                aria-labelledby={`tab-${platform.id}-${variant.id}`}
+                                hidden={i !== 0}
+                                class="mt-8"
+                            >
+                                <InstallSteps steps={variant.steps} note={variant.note} />
+                            </div>
+                        ))}
+                    </div>
+                ) : (
+                    <div class:list={[platform.intro && 'mt-10']}>
+                        <InstallSteps steps={platform.steps} done={platform.done} />
+                    </div>
+                )}
+
+                {platform.video && <VideoBlock {...platform.video} />}
+
+                {platform.pending && <Callout {...platform.pending} />}
+                </ChatMessage>
+            </div>
+        ))
+    }
+</div>
+
+<script>
+    type Group = { select: (id: string, focus?: boolean) => void };
+
+    // A group of tabs: the tab list is the direct child; its panels are found by id.
+    const setup = (root: HTMLElement): Group => {
+        const tabs = [...root.querySelectorAll<HTMLButtonElement>(':scope > [role="tablist"] > [role="tab"]')];
+
+        const select = (id: string, focus = false) => {
+            for (const tab of tabs) {
+                const active = tab.dataset.tab === id;
+                tab.setAttribute('aria-selected', String(active));
+                tab.tabIndex = active ? 0 : -1;
+                const panel = document.getElementById(tab.getAttribute('aria-controls') ?? '');
+                if (panel) panel.hidden = !active;
+                if (active && focus) tab.focus();
+            }
+        };
+
+        tabs.forEach((tab, index) => {
+            tab.addEventListener('click', () => select(tab.dataset.tab ?? ''));
+            // Arrow keys move between tabs, as in any tab list.
+            tab.addEventListener('keydown', (event) => {
+                const step = event.key === 'ArrowRight' ? 1 : event.key === 'ArrowLeft' ? -1 : 0;
+                if (!step) return;
+                event.preventDefault();
+                select(tabs[(index + step + tabs.length) % tabs.length].dataset.tab ?? '', true);
+            });
+        });
+
+        return { select };
+    };
+
+    // The visitor's system, from userAgentData where it exists and from the user agent string
+    // otherwise. Phones and tablets are not desktops, so they keep the default tab.
+    const detect = (): string | undefined => {
+        const nav = navigator as Navigator & { userAgentData?: { platform?: string } };
+        const hint = `${nav.userAgentData?.platform ?? ''} ${navigator.userAgent}`.toLowerCase();
+
+        if (/android|iphone|ipad|ipod/.test(hint)) return undefined;
+        if (/win/.test(hint)) return 'windows';
+        if (/mac/.test(hint)) return 'macos';
+        if (/linux|x11|cros/.test(hint)) return 'linux';
+        return undefined;
+    };
+
+    const groups = new Map<HTMLElement, Group>();
+    document.querySelectorAll<HTMLElement>('[data-tabs]').forEach((root) => groups.set(root, setup(root)));
+
+    const top = document.querySelector<HTMLElement>('[data-install-tabs]');
+    const detected = detect();
+    const own = detected ? top?.querySelector<HTMLElement>(`#tab-${detected}`) : undefined;
+    if (top && detected && own) {
+        own.querySelector<HTMLElement>('.install-tab-badge')?.removeAttribute('hidden');
+        groups.get(top)?.select(detected);
+    }
+</script>
+
+<style>
+    .install-tab {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.6rem;
+        padding: 0.65rem 1rem;
+        font-family: var(--font-pixel);
+        font-size: 0.85rem;
+        color: var(--color-muted);
+        background: var(--color-panel);
+        border: 2px solid var(--color-line-strong);
+        cursor: pointer;
+        transition: transform 0.08s steps(2);
+    }
+    .install-tab:hover {
+        color: var(--color-fg);
+        border-color: var(--color-accent);
+    }
+    .install-tab[aria-selected='true'] {
+        color: #fff;
+        background: var(--color-accent);
+        border-color: var(--color-accent-light);
+        box-shadow: 4px 4px 0 0 #000;
+        transform: translate(-2px, -2px);
+    }
+    .install-tab:focus-visible {
+        outline: 2px solid var(--color-accent-light);
+        outline-offset: 3px;
+    }
+
+    /* The tabs inside a system are smaller and have no shadow. */
+    .install-tab-small {
+        padding: 0.45rem 0.8rem;
+        font-size: 0.75rem;
+    }
+    .install-tab-small[aria-selected='true'] {
+        box-shadow: none;
+        transform: none;
+    }
+
+    /* A small mark on the tab of the visitor's own system. */
+    .install-tab-badge {
+        padding: 0 0.4rem;
+        font-size: 0.65rem;
+        line-height: 1.2rem;
+        color: var(--color-bg);
+        background: var(--color-accent-light);
+    }
+</style>

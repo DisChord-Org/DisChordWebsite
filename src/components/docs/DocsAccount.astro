@@ -1,0 +1,213 @@
+---
+import Icon from '@/components/ui/Icon.astro';
+
+interface Props {
+    /** The paths of every page of the set: the total is calculated from them. */
+    pages: string[];
+}
+
+const { pages } = Astro.props;
+---
+
+<!--
+    The account, at the bottom of the sidebar. It is hidden until the server says that the login is
+    set up: then it is a button to log in with Discord, or who is logged in and a button to log out.
+-->
+<div data-account data-pages={JSON.stringify(pages)} hidden class="sticky bottom-0 -mx-1 mt-auto bg-bg px-1 pb-4 pt-3">
+    <!-- Logged out: a button like the ones of the rest of the website. -->
+    <div data-account-login hidden>
+        <a data-account-login-link href="/api/auth/login" class="px-btn px-btn-primary w-full justify-center">
+            <Icon name="bi-discord" />
+            Iniciar sesión
+        </a>
+    </div>
+
+    <!-- Logged in: the avatar in its pixel frame, the name, what they have read and the way out. -->
+    <form
+        data-account-user
+        method="post"
+        action="/api/auth/logout"
+        hidden
+        class="flex items-center gap-3 border-2 border-line-strong bg-bg-soft p-2.5"
+    >
+        <input type="hidden" name="next" value="/docs" />
+        <!-- The avatar inside a ring of pixels: it fills with the share of the pages that were read. -->
+        <span class="relative grid size-12 shrink-0 place-items-center" data-account-ring>
+            <svg
+                data-account-ring-cells
+                viewBox="0 0 12 12"
+                class="absolute inset-0 size-full"
+                shape-rendering="crispEdges"
+                aria-hidden="true"
+            >
+            </svg>
+            <img data-account-avatar src="" alt="" width="32" height="32" class="relative block size-8 rounded-full object-cover" />
+            <!-- "17 de 51": a pixel bubble above the ring, seen while the pointer is over it. -->
+            <span data-account-count class="account-count" aria-hidden="true"></span>
+        </span>
+        <span class="flex min-w-0 flex-1 flex-col gap-0.5 leading-tight">
+            <span data-account-name class="truncate font-pixel text-xs text-fg"></span>
+            <span data-account-percent class="truncate text-xs text-muted"></span>
+        </span>
+        <button
+            type="submit"
+            title="Cerrar sesión"
+            aria-label="Cerrar sesión"
+            class="grid size-8 shrink-0 cursor-pointer place-items-center border-2 border-line-strong text-muted transition-colors hover:border-accent hover:text-fg"
+        >
+            <Icon name="bi-box-arrow-right" class="text-[13px]" />
+        </button>
+    </form>
+</div>
+
+<script>
+    import { currentPath, getMe, getProgress } from '@/lib/session';
+
+    const SVG = 'http://www.w3.org/2000/svg';
+
+    // The cells of a ring on a grid of 12 x 12, in order, from the top and clockwise. The ring is
+    // centered on the grid (a cell is 1 wide, so its center is at its index plus a half), and the
+    // tiny turn keeps the cells that fall exactly between two from always rounding the same way.
+    const ringCells = (() => {
+        const cells: [number, number][] = [];
+        const steps = 120;
+        for (let i = 0; i < steps; i++) {
+            const angle = (i / steps) * Math.PI * 2 + 0.001;
+            const x = Math.round(5.5 + 5.5 * Math.sin(angle));
+            const y = Math.round(5.5 - 5.5 * Math.cos(angle));
+            const last = cells[cells.length - 1];
+            if (!last || last[0] !== x || last[1] !== y) cells.push([x, y]);
+        }
+        const first = cells[0];
+        const end = cells[cells.length - 1];
+        if (end && first && end[0] === first[0] && end[1] === first[1]) cells.pop();
+        return cells;
+    })();
+
+    const drawRing = (svg: SVGElement, fraction: number) => {
+        const lit = Math.round(fraction * ringCells.length);
+        svg.replaceChildren(
+            ...ringCells.map(([x, y], index) => {
+                const cell = document.createElementNS(SVG, 'rect');
+                cell.setAttribute('x', String(x));
+                cell.setAttribute('y', String(y));
+                cell.setAttribute('width', '1');
+                cell.setAttribute('height', '1');
+                cell.setAttribute('fill', index < lit ? 'var(--color-accent-light)' : 'var(--color-line-strong)');
+                return cell;
+            }),
+        );
+    };
+
+    // The sidebar is on the page twice (the folded menu and the fixed one): both are filled.
+    const accounts = document.querySelectorAll<HTMLElement>('[data-account]');
+
+    // The total: the pages read, among the ones of the set. It is worked out by itself from them.
+    const paint = (read: Set<string>) => {
+        for (const account of accounts) {
+            const pages: string[] = JSON.parse(account.dataset.pages ?? '[]');
+            const done = pages.filter((page) => read.has(page)).length;
+            const fraction = pages.length ? done / pages.length : 0;
+            const percent = Math.round(fraction * 100);
+
+            const svg = account.querySelector<SVGElement>('[data-account-ring-cells]');
+            if (svg) drawRing(svg, fraction);
+            const shown = account.querySelector<HTMLElement>('[data-account-percent]');
+            if (shown) shown.textContent = `${percent}%`;
+            const count = account.querySelector<HTMLElement>('[data-account-count]');
+            if (count) count.textContent = `${done} de ${pages.length}`;
+        }
+    };
+    // DocsProgress says so when a page is marked as read or as not read.
+    document.addEventListener('docs:progress', (event) => paint((event as CustomEvent<Set<string>>).detail));
+
+    if (accounts.length) {
+        getMe().then(async ({ configured, user }) => {
+            if (!configured) return;
+
+            const read = user ? await getProgress() : undefined;
+            for (const account of accounts) {
+                account.hidden = false;
+                const login = account.querySelector<HTMLElement>('[data-account-login]')!;
+                const loginLink = account.querySelector<HTMLAnchorElement>('[data-account-login-link]')!;
+                const form = account.querySelector<HTMLFormElement>('[data-account-user]')!;
+
+                if (user) {
+                    form.hidden = false;
+                    form.querySelector<HTMLImageElement>('[data-account-avatar]')!.src = user.avatar;
+                    form.querySelector<HTMLElement>('[data-account-name]')!.textContent = user.name;
+                    form.querySelector<HTMLInputElement>('input[name="next"]')!.value = currentPath();
+                } else {
+                    login.hidden = false;
+                    loginLink.href = `/api/auth/login?next=${encodeURIComponent(currentPath())}`;
+                }
+            }
+            if (read) paint(read);
+        });
+    }
+</script>
+
+<style is:global>
+    /* "17 de 51" is a bubble over the ring: it is only seen while the pointer is over the avatar. */
+    .account-count {
+        position: absolute;
+        bottom: calc(100% + 6px);
+        left: 50%;
+        z-index: 5;
+        padding: 0.2rem 0.5rem;
+        font-family: var(--font-pixel);
+        font-size: 0.65rem;
+        line-height: 1.3;
+        white-space: nowrap;
+        color: var(--color-fg);
+        background: var(--color-bg);
+        border: 2px solid var(--color-accent);
+        box-shadow: 2px 2px 0 0 #000;
+        transform: translateX(-50%);
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+        transition: opacity 0.12s steps(2);
+    }
+    /* A stepped pixel arrow that points at the ring: no rotated square, so no line cuts through it. */
+    .account-count::after {
+        content: '';
+        position: absolute;
+        top: 100%;
+        left: 50%;
+        width: 10px;
+        height: 6px;
+        margin-left: -5px;
+        background: var(--color-accent);
+        clip-path: polygon(
+            0 0,
+            100% 0,
+            100% 33.4%,
+            80% 33.4%,
+            80% 66.7%,
+            60% 66.7%,
+            60% 100%,
+            40% 100%,
+            40% 66.7%,
+            20% 66.7%,
+            20% 33.4%,
+            0 33.4%
+        );
+    }
+    /*
+     * The strip between the ring and the bubble (where the arrow is) still counts as the ring: the
+     * pointer can go up to the arrow without the bubble going away under it.
+     */
+    [data-account-ring]::before {
+        content: '';
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 100%;
+        height: 14px;
+    }
+    [data-account-ring]:hover .account-count {
+        opacity: 1;
+        visibility: visible;
+    }
+</style>

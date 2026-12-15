@@ -1,0 +1,40 @@
+---
+import TutorialSection from '@/components/docs/TutorialSection.astro';
+import ChatMessage from '@/components/docs/ChatMessage.astro';
+import CodeWindow from '@/components/ui/CodeWindow.astro';
+import { TYPING_BASE, TYPING_INDEX } from '@/data/docs/typing';
+
+const propia = `clase Caja {}
+
+var c tipo Caja es nuevo Caja()`;
+
+const error = `var d tipo Caja es "x"
+// La variable 'd' se declaró con tipo 'Caja' pero se le asignó un valor de tipo 'texto'`;
+
+const funcion = `funcion abrir(caja tipo Caja) -> nada { }`;
+---
+
+<TutorialSection id="clases-propias-como-tipo" index={TYPING_INDEX} base={TYPING_BASE} tutorial="Tipado">
+    <ChatMessage author="ether">
+        <p>Las clases que defines tú también sirven como tipo:</p>
+        <div class="not-prose">
+            <CodeWindow title="index.chord" lang="chord" code={propia} />
+        </div>
+        <p>Un valor de otro tipo da error:</p>
+        <div class="not-prose">
+            <CodeWindow title="index.chord" lang="chord" code={error} />
+        </div>
+        <p>También valen en parámetros y retornos:</p>
+        <div class="not-prose">
+            <CodeWindow title="index.chord" lang="chord" code={funcion} />
+        </div>
+    </ChatMessage>
+
+    <ChatMessage author="claude">
+        <p>
+            Es la misma idea que con las clases de la librería: <code>Caja</code> es, para el compilador, un tipo
+            tan válido como <code>Mapa</code> o <code>Fecha</code>. Y también puedes usarla dentro de una unión o de
+            una lista, como viste en el <a href="/docs/typing/uniones-de-tipos/uniones-de-clases-y-listas">3.3</a>.
+        </p>
+    </ChatMessage>
+</TutorialSection>

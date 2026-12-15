@@ -1,0 +1,92 @@
+---
+import TutorialSection from '@/components/docs/TutorialSection.astro';
+import ChatMessage from '@/components/docs/ChatMessage.astro';
+import CodeWindow from '@/components/ui/CodeWindow.astro';
+import { TYPING_BASE, TYPING_INDEX } from '@/data/docs/typing';
+
+const listas = `var nombres tipo texto[] es [ "Ana", "Luis" ]
+var notas tipo numero[] es [ 7, 9, 10 ]
+var flags tipo booleano[] es [ verdadero, falso ]`;
+
+const forma = `var <nombre> tipo <tipo>[] es [ <valores> ]`;
+
+const mezcla = `var nombres tipo texto[] es [ "Ana", 5 ]
+// La variable 'nombres' se declaró con tipo 'texto[]' pero se le asignó un valor de tipo '(numero|texto)[]'`;
+
+const inferida = `var nombres es [ "Ana", "Luis" ]   // texto[]
+var notas es [ 7, 9, 10 ]          // numero[]`;
+
+const lista = `var xs tipo lista es [ 1, 2 ]    // error: 'lista' no es un tipo anotable
+var xs tipo numero[] es [ 1, 2 ] // correcto`;
+
+const enEjecucion = `var notas tipo texto[] es []
+imprimir(tipo notas)   // lista`;
+---
+
+<TutorialSection id="tipar-listas" index={TYPING_INDEX} base={TYPING_BASE} tutorial="Tipado">
+    <ChatMessage author="ether">
+        <p>
+            Una lista guarda varios valores, y su tipo dice qué tipo tienen esos valores. Se escribe con el tipo de
+            los elementos seguido de <code>[]</code>:
+        </p>
+        <div class="not-prose">
+            <CodeWindow title="index.chord" lang="chord" code={listas} />
+        </div>
+        <p>La forma general es:</p>
+        <div class="not-prose">
+            <CodeWindow title="forma" lang="chord" code={forma} />
+        </div>
+    </ChatMessage>
+
+    <h2>Todos los elementos deben tener el mismo tipo</h2>
+
+    <ChatMessage author="ether">
+        <p>El compilador comprueba cada elemento. Si uno no encaja, no compila:</p>
+        <div class="not-prose">
+            <CodeWindow title="index.chord" lang="chord" code={mezcla} />
+        </div>
+        <p>
+            El mensaje muestra el tipo que tiene en realidad la lista: una mezcla de <code>numero</code> y <code>texto</code>, escrita <code>(numero|texto)[]</code>. Para permitir esa mezcla a propósito, usa una
+            unión (<a href="/docs/typing/uniones-de-tipos">apartado 3</a>).
+        </p>
+    </ChatMessage>
+
+    <ChatMessage author="chordi">
+        <p>una lista de nombres con un 5 dentro. qué desorden, beep</p>
+    </ChatMessage>
+
+    <h2>Inferencia</h2>
+
+    <ChatMessage author="ether">
+        <p>Si no escribes el tipo, el compilador lo deduce de los elementos:</p>
+        <div class="not-prose">
+            <CodeWindow title="index.chord" lang="chord" code={inferida} />
+        </div>
+    </ChatMessage>
+
+    <h2>No existe un tipo lista</h2>
+
+    <ChatMessage author="ether">
+        <p>
+            <code>lista</code> no se puede usar como anotación. Escribe siempre el tipo de los elementos y <code>[]</code>:
+        </p>
+        <div class="not-prose">
+            <CodeWindow title="index.chord" lang="chord" code={lista} />
+        </div>
+        <p>
+            <code>lista</code> solo aparece como resultado del operador <code>tipo</code> en tiempo de ejecución:
+        </p>
+        <div class="not-prose">
+            <CodeWindow title="index.chord" lang="chord" code={enEjecucion} />
+        </div>
+    </ChatMessage>
+
+    <ChatMessage author="claude">
+        <p>
+            Hay dos usos de <code>tipo</code> que conviene no mezclar. Después del nombre de una variable
+            (<code>var xs tipo numero[]</code>) sirve para <strong>anotar</strong> el tipo al compilar; delante de
+            un valor (<code>tipo notas</code>) pregunta <strong>qué tipo tiene</strong> mientras el bot funciona, y
+            lo que responde es una palabra como <code>lista</code>.
+        </p>
+    </ChatMessage>
+</TutorialSection>

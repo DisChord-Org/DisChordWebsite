@@ -1,0 +1,34 @@
+---
+import TutorialSection from '@/components/docs/TutorialSection.astro';
+import ChatMessage from '@/components/docs/ChatMessage.astro';
+import CodeWindow from '@/components/ui/CodeWindow.astro';
+import { TYPING_BASE, TYPING_INDEX } from '@/data/docs/typing';
+
+const uniones = `var dato tipo texto|numero|booleano es verdadero
+var valor tipo numero|indefinido es 5`;
+
+const error = `var dato tipo texto|numero es verdadero
+// La variable 'dato' se declaró con tipo 'texto|numero' pero se le asignó un valor de tipo 'booleano'`;
+---
+
+<TutorialSection id="uniones-de-primitivos" index={TYPING_INDEX} base={TYPING_BASE} tutorial="Tipado">
+    <ChatMessage author="ether">
+        <p>
+            Puedes unir tantos tipos primitivos como necesites: <code>numero</code>, <code>texto</code>, <code>booleano</code> e <code>indefinido</code>.
+        </p>
+        <div class="not-prose">
+            <CodeWindow title="index.chord" lang="chord" code={uniones} />
+        </div>
+        <p>Cualquier valor de uno de esos tipos es válido. Uno de otro tipo da error:</p>
+        <div class="not-prose">
+            <CodeWindow title="index.chord" lang="chord" code={error} />
+        </div>
+    </ChatMessage>
+
+    <ChatMessage author="claude">
+        <p>
+            Una unión con <code>indefinido</code>, como <code>numero|indefinido</code>, es la forma de decir «esto
+            puede tener un valor, o todavía no». Lo vemos con más detalle en el <a href="/docs/typing/uniones-de-tipos/variables-indefinido-o-nada">3.4</a>.
+        </p>
+    </ChatMessage>
+</TutorialSection>

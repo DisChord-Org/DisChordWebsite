@@ -1,0 +1,62 @@
+---
+import TutorialSection from '@/components/docs/TutorialSection.astro';
+import ChatMessage from '@/components/docs/ChatMessage.astro';
+import CodeWindow from '@/components/ui/CodeWindow.astro';
+import Callout from '@/components/ui/Callout.astro';
+import { DISCHORD_BASE, DISCHORD_INDEX } from '@/data/docs/dischord';
+
+const minimo = `editar canal {
+    canal avisos
+    nombre "anuncios"
+}`;
+
+const completo = `editar canal {
+    canal avisos
+    nombre "anuncios"
+    tema "Novedades"
+    modoLento 10
+    razon "renombrado"
+}`;
+
+const cambiables = ['nombre', 'tipo', 'tema', 'nsfw', 'categoria', 'posicion', 'modoLento', 'bitrate', 'limiteUsuarios'];
+---
+
+<TutorialSection id="editar-canal" index={DISCHORD_INDEX} base={DISCHORD_BASE} tutorial="DisChord">
+    <ChatMessage author="ether">
+        <p>
+            El bloque <code>editar canal</code> modifica un canal que ya existe. La propiedad obligatoria es <code>canal</code>, que acepta una ID o una variable que contenga un canal:
+        </p>
+        <div class="not-prose">
+            <CodeWindow title="index.chord" lang="chord" code={minimo} />
+        </div>
+        <div class="not-prose">
+            <Callout
+                kind="info"
+                title="Debe cambiar algo"
+                text="Un bloque que solo tiene «canal» y ninguna propiedad que cambiar es un error de compilación."
+            />
+        </div>
+    </ChatMessage>
+
+    <ChatMessage author="ether" continued>
+        <p><strong>Propiedades que se pueden cambiar</strong></p>
+        <p>
+            {cambiables.map((c, i) => <><code>{c}</code>{i < cambiables.length - 1 ? ', ' : '.'}</>)}
+        </p>
+        <p>
+            Además, puedes añadir <code>razon</code> (opcional): el texto que quedará en el registro de
+            auditoría del servidor.
+        </p>
+    </ChatMessage>
+
+    <ChatMessage author="ether" continued>
+        <p><strong>Ejemplo completo</strong></p>
+        <div class="not-prose">
+            <CodeWindow title="index.chord" lang="chord" code={completo} />
+        </div>
+        <p>
+            Recuerda: el canal debe pertenecer al servidor donde se ejecuta el comando, y quien lo ejecuta
+            necesita el permiso <strong>Gestionar canales</strong>.
+        </p>
+    </ChatMessage>
+</TutorialSection>

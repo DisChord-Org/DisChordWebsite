@@ -1,0 +1,26 @@
+---
+import TutorialSection from '@/components/docs/TutorialSection.astro';
+import ChatMessage from '@/components/docs/ChatMessage.astro';
+import CodeWindow from '@/components/ui/CodeWindow.astro';
+import { CHORD_BASE, CHORD_INDEX } from '@/data/docs/chord';
+
+const code = `// podemos imprimir varios tipos en un solo "imprimir"
+imprimir(verdadero, falso)`;
+---
+
+<TutorialSection id="booleanos" index={CHORD_INDEX} base={CHORD_BASE} tutorial="Chord">
+    <ChatMessage author="ether">
+        <p>
+            Este concepto es algo más complejo. Los booleanos son estados «sí» o «no», verdadero o falso:
+            representan estados binarios.
+        </p>
+        <p>Internamente:</p>
+        <ul>
+            <li><code>verdadero</code> = <code>1</code></li>
+            <li><code>falso</code> = <code>0</code></li>
+        </ul>
+        <div class="not-prose">
+            <CodeWindow title="index.chord" lang="chord" code={code} />
+        </div>
+    </ChatMessage>
+</TutorialSection>

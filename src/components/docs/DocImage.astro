@@ -1,0 +1,55 @@
+---
+import ImageZoom from '@/components/ui/ImageZoom.astro';
+
+interface Props {
+    src: string;
+    alt: string;
+    /** The line under the image. */
+    caption?: string;
+    width?: number;
+    height?: number;
+}
+
+const { src, alt, caption, width, height } = Astro.props;
+---
+
+<!--
+    An image of the documentation: in a frame, with a caption. Clicking it opens it larger on the same
+    page (a dialog); the link to the file is what is left without scripts.
+-->
+<figure class="not-prose doc-figure">
+    <a href={src} target="_blank" rel="noopener" class="doc-figure-link" data-zoom aria-label={`Ampliar la imagen: ${alt}`}>
+        <img src={src} alt={alt} width={width} height={height} loading="lazy" decoding="async" />
+    </a>
+    {caption && <figcaption>{caption}</figcaption>}
+</figure>
+
+<ImageZoom />
+
+<style is:global>
+    .doc-figure {
+        margin-inline: 0;
+    }
+    .doc-figure-link {
+        display: block;
+        overflow: hidden;
+        background: var(--color-bg);
+        border: 2px solid var(--color-line-strong);
+        transition: border-color 0.1s steps(2);
+    }
+    .doc-figure-link:hover {
+        border-color: var(--color-accent);
+    }
+    .doc-figure img {
+        display: block;
+        width: 100%;
+        height: auto;
+        cursor: zoom-in;
+    }
+    .doc-figure figcaption {
+        margin-top: 0.5rem;
+        font-size: 0.85rem;
+        color: var(--color-muted);
+        text-align: center;
+    }
+</style>

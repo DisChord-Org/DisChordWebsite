@@ -1,0 +1,47 @@
+---
+import TutorialSection from '@/components/docs/TutorialSection.astro';
+import ChatMessage from '@/components/docs/ChatMessage.astro';
+import CodeWindow from '@/components/ui/CodeWindow.astro';
+import { TYPING_BASE, TYPING_INDEX } from '@/data/docs/typing';
+
+const clases = `var m tipo Mapa es nuevo Mapa()
+var c tipo Conjunto es nuevo Conjunto()
+var hoy tipo Fecha es nuevo Fecha()`;
+
+const estrictas = `var m tipo Mapa es nuevo Conjunto()
+// La variable 'm' se declaró con tipo 'Mapa' pero se le asignó un valor de tipo 'Conjunto'`;
+
+const noTipo = `var x tipo Mates es 5
+// Tipo desconocido 'Mates'`;
+---
+
+<TutorialSection id="clases-con-anotacion" index={TYPING_INDEX} base={TYPING_BASE} tutorial="Tipado">
+    <ChatMessage author="ether">
+        <p>
+            Las clases de la librería se pueden usar como tipo: <code>Mapa</code>, <code>Conjunto</code>, <code>Fecha</code>, <code>Promesa</code> y <code>Expresion</code>.
+        </p>
+        <div class="not-prose">
+            <CodeWindow title="index.chord" lang="chord" code={clases} />
+        </div>
+        <p>Son estrictas entre sí: una no vale donde se espera otra.</p>
+        <div class="not-prose">
+            <CodeWindow title="index.chord" lang="chord" code={estrictas} />
+        </div>
+    </ChatMessage>
+
+    <h2>Las que no son un tipo</h2>
+
+    <ChatMessage author="ether">
+        <p>
+            <code>Mates</code>, <code>JSON</code>, <code>Aleatorio</code> y <code>consola</code> solo tienen
+            funciones estáticas, no se instancian, así que no valen como tipo:
+        </p>
+        <div class="not-prose">
+            <CodeWindow title="index.chord" lang="chord" code={noTipo} />
+        </div>
+    </ChatMessage>
+
+    <ChatMessage author="chordi">
+        <p>¿Mates no es un tipo? qué alivio, las mates me dan miedo. beep</p>
+    </ChatMessage>
+</TutorialSection>

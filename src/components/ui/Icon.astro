@@ -1,0 +1,11 @@
+---
+interface Props {
+    /** Bootstrap Icons class, e.g. "bi-discord". */
+    name: string;
+    class?: string;
+}
+
+const { name, class: className } = Astro.props;
+---
+
+<i class:list={['bi', name, className]} aria-hidden="true"></i>

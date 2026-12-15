@@ -1,0 +1,27 @@
+---
+import TutorialSection from '@/components/docs/TutorialSection.astro';
+import ChatMessage from '@/components/docs/ChatMessage.astro';
+import CodeWindow from '@/components/ui/CodeWindow.astro';
+import { CREATE_BOT_BASE, CREATE_BOT_INDEX } from '@/data/docs/create-bot';
+---
+
+<TutorialSection id="que-es-un-token" index={CREATE_BOT_INDEX} base={CREATE_BOT_BASE} tutorial="Crear bot">
+    <ChatMessage author="ether">
+        <p>
+            El <strong>Token</strong> es, esencialmente, la contraseña secreta de tu bot. Es una cadena larga de
+            caracteres alfanuméricos que actúa como su credencial de identidad ante los servidores de Discord.
+        </p>
+        <p>Cuando ejecutas una línea en DisChord como:</p>
+        <div class="not-prose">
+            <CodeWindow title="index.chord" lang="chord" code={'encender bot { token "tu_token" }'} />
+        </div>
+        <p>
+            Tu ordenador le dice a Discord: «Hola, tengo este Token. Vengo a controlar a este bot en concreto».
+            Discord comprueba que la contraseña sea válida y, si todo coincide, tu bot se conecta y se pone en
+            línea instantáneamente.
+        </p>
+        <p>
+            Sin el Token, tu código no es más que texto en tu ordenador y el bot de Discord seguirá desconectado.
+        </p>
+    </ChatMessage>
+</TutorialSection>

@@ -1,0 +1,65 @@
+---
+import DocsLayout from '@/layouts/DocsLayout.astro';
+import ChatMessage from '@/components/docs/ChatMessage.astro';
+import DifficultyIcon from '@/components/docs/DifficultyIcon.astro';
+import Button from '@/components/ui/Button.astro';
+import { SITE } from '@/data/site';
+---
+
+<DocsLayout title="Soporte" description="Dónde pedir ayuda, hablar con la comunidad y contar lo que estás haciendo con DisChord.">
+    <h1>Soporte</h1>
+
+    <p class="not-prose flex items-center gap-2 text-sm text-muted">
+        <DifficultyIcon level="info" size={20} />
+        <span>Apartado <strong class="font-pixel text-xs text-fg">informativo</strong></span>
+    </p>
+
+    <h2>El servidor de Discord</h2>
+
+    <ChatMessage author="ether">
+        <p>
+            Toda la comunidad de DisChord vive en un servidor de Discord. Allí puedes preguntar tus dudas,
+            enseñar lo que estás haciendo y conocer a otras personas que usan el lenguaje.
+        </p>
+        <div class="not-prose">
+            <Button href={SITE.supportUrl} icon="bi-discord" variant="primary" external>Entrar al servidor</Button>
+        </div>
+    </ChatMessage>
+
+    <ChatMessage author="chordi">
+        <p>¡yo también vivo ahí! pásate y dime hola. beep, boop</p>
+    </ChatMessage>
+
+    <h2>Qué hay en el servidor</h2>
+
+    <ChatMessage author="ether">
+        <ul>
+            <li>
+                <strong>El canal de dudas:</strong> para preguntar cuando algo no te sale, después de intentarlo tú
+                primero.
+            </li>
+            <li>
+                <strong>La comunidad:</strong> un foro con tutoriales y proyectos de otras personas. Incluso puedes
+                crear los tuyos.
+            </li>
+        </ul>
+        <div class="not-prose">
+            <Button href={SITE.communityUrl} icon="bi-chat-square-text" variant="ghost" external>
+                Ir a la comunidad
+            </Button>
+        </div>
+    </ChatMessage>
+
+    <h2>Antes de preguntar</h2>
+
+    <ChatMessage author="ether">
+        <p>
+            Recuerda lo que contábamos en la <a href="/docs">introducción</a>: <strong>primero inténtalo</strong>, y
+            si después de intentarlo no lo consigues, pregunta. Ninguna duda es demasiado pequeña.
+        </p>
+        <p>
+            Cuando preguntes, ayuda mucho contar qué querías hacer, qué escribiste y qué error te salió: así será
+            más fácil que alguien te ayude.
+        </p>
+    </ChatMessage>
+</DocsLayout>

@@ -1,0 +1,47 @@
+---
+import TutorialSection from '@/components/docs/TutorialSection.astro';
+import ChatMessage from '@/components/docs/ChatMessage.astro';
+import CodeWindow from '@/components/ui/CodeWindow.astro';
+import { TYPING_BASE, TYPING_INDEX } from '@/data/docs/typing';
+
+const cualquiera = `var edad tipo cualquiera es 5
+edad es "cinco"   // compila, aunque probablemente sea un error`;
+
+const union = `var edad tipo numero|texto es 5   // solo admite estos dos`;
+---
+
+<TutorialSection id="cuando-evitarlo" index={TYPING_INDEX} base={TYPING_BASE} tutorial="Tipado">
+    <ChatMessage author="ether">
+        <p>
+            Cada <code>cualquiera</code> es un sitio donde el compilador deja de ayudarte: un error de tipo que con
+            otro tipo saldría al compilar, aquí aparece cuando el bot ya está funcionando.
+        </p>
+        <div class="not-prose">
+            <CodeWindow title="index.chord" lang="chord" code={cualquiera} />
+        </div>
+    </ChatMessage>
+
+    <ChatMessage author="chordi">
+        <p>y luego el usuario se encuentra el error en el bot. la sorpresa. beep</p>
+    </ChatMessage>
+
+    <h2>Qué usar en su lugar</h2>
+
+    <ChatMessage author="ether">
+        <p>
+            Úsalo solo cuando el tipo no se pueda saber de antemano, como los datos que vienen de un <code>JSON.leer</code>. Si sabes qué tipos puede tener un valor, usa una unión
+            (<a href="/docs/typing/uniones-de-tipos">apartado 3</a>):
+        </p>
+        <div class="not-prose">
+            <CodeWindow title="index.chord" lang="chord" code={union} />
+        </div>
+    </ChatMessage>
+
+    <ChatMessage author="claude">
+        <p>
+            La pregunta que te ayuda a decidir es: «¿sé qué tipos puede tener este valor?». Si la respuesta es sí,
+            aunque sean varios, una unión los enumera y sigue vigilando. Si es no, <code>cualquiera</code> es la
+            salida, y ahí el cuidado pasa a ser tuyo.
+        </p>
+    </ChatMessage>
+</TutorialSection>

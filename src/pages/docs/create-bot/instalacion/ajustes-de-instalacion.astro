@@ -1,0 +1,67 @@
+---
+import TutorialSection from '@/components/docs/TutorialSection.astro';
+import ChatMessage from '@/components/docs/ChatMessage.astro';
+import DocImage from '@/components/docs/DocImage.astro';
+import Callout from '@/components/ui/Callout.astro';
+import { CREATE_BOT_BASE, CREATE_BOT_INDEX } from '@/data/docs/create-bot';
+---
+
+<TutorialSection id="ajustes-de-instalacion" index={CREATE_BOT_INDEX} base={CREATE_BOT_BASE} tutorial="Crear bot">
+    <ChatMessage author="ether">
+        <p>
+            Si los Contextos responden a «dónde» puede estar el bot, los Ajustes de instalación definen «cómo» se
+            va a instalar y qué permisos necesitará para funcionar nada más entrar.
+        </p>
+        <p>
+            Para configurar esto, en el panel lateral izquierdo del Developer Portal entra en <strong>Installation</strong> (Instalación). Aquí verás las siguientes opciones clave:
+        </p>
+        <DocImage
+            src="/images/docs/create-bot/portal-instalacion.png"
+            alt="El apartado «Instalación» del portal, con los contextos de instalación, el enlace de instalación proporcionado por Discord y los ajustes predeterminados de ámbitos y permisos"
+            caption="El apartado «Instalación» del portal"
+            width={1178}
+            height={872}
+        />
+    </ChatMessage>
+
+    <ChatMessage author="ether" continued>
+        <p><strong>1. Enlace de instalación</strong></p>
+        <ul>
+            <li>Al seleccionar <strong>None</strong>, no habrá botón de instalación público.</li>
+            <li>
+                Si eliges <strong>Custom</strong>, puedes poner un enlace a tu propia página web donde expliques
+                cómo invitar al bot.
+            </li>
+        </ul>
+        <div class="not-prose">
+            <Callout
+                kind="info"
+                title="Consejo DisChord"
+                text="Selecciona Discord Provided Link. Te evitará tener que construir enlaces de invitación a mano y garantiza que siempre se soliciten los permisos correctos."
+            />
+        </div>
+    </ChatMessage>
+
+    <ChatMessage author="ether" continued>
+        <p><strong>2. Permisos por defecto</strong></p>
+        <p>
+            Cuando alguien invita a tu bot, Discord le muestra una lista de permisos que el bot está solicitando.
+            En esta sección defines la configuración inicial:
+        </p>
+        <p><strong>Ámbitos</strong></p>
+        <p>
+            Especifican a qué partes de la API de Discord necesita acceder la aplicación. Para la inmensa mayoría
+            de los bots programados en DisChord, el ámbito principal que siempre debe estar marcado es <code>bot</code> (y habitualmente <code>applications.commands</code> para soportar comandos de barra
+            diagonal <code>/</code>).
+        </p>
+        <p><strong>Permissions</strong></p>
+        <p>Aquí marcas los permisos exactos que el bot requerirá al entrar a un servidor.</p>
+        <div class="not-prose">
+            <Callout
+                kind="warning"
+                title="Pide solo lo que uses"
+                text="Pide únicamente los permisos que tu bot vaya a usar. Si tu bot solo responde mensajes de texto, no le pidas permisos de Administrador ni de Expulsar miembros. Solicitar permisos excesivos o innecesarios genera desconfianza en los usuarios y hace que muchos duden antes de instalarlo."
+            />
+        </div>
+    </ChatMessage>
+</TutorialSection>

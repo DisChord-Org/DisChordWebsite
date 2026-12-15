@@ -1,0 +1,11 @@
+---
+import Section from '@/components/layout/Section.astro';
+import InstallTabs from './InstallTabs.astro';
+import { getInstall } from '@/data/install';
+
+const { title, description, platforms } = await getInstall();
+---
+
+<Section title={title} description={description} heading="h1" narrow class="pb-28 pt-32">
+    <InstallTabs platforms={platforms} />
+</Section>

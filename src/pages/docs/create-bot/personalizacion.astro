@@ -1,0 +1,26 @@
+---
+import TutorialSection from '@/components/docs/TutorialSection.astro';
+import ChatMessage from '@/components/docs/ChatMessage.astro';
+import DocImage from '@/components/docs/DocImage.astro';
+import { CREATE_BOT_BASE, CREATE_BOT_INDEX } from '@/data/docs/create-bot';
+---
+
+<TutorialSection id="personalizacion" index={CREATE_BOT_INDEX} base={CREATE_BOT_BASE} tutorial="Crear bot">
+    <ChatMessage author="ether">
+        <p>
+            Una vez crees tu primera aplicación, te redireccionará a esta página. En el apartado de
+            «Información general» puedes modificar el avatar de la aplicación, su nombre y su descripción.
+        </p>
+        <p>
+            Esto luego debe verse reflejado en el bot, ya que si editas este tipo de cosas antes de crear el bot,
+            Discord las clonará.
+        </p>
+        <DocImage
+            src="/images/docs/create-bot/portal-informacion-general.png"
+            alt="El apartado «Información general» del portal, con el icono, el nombre, la descripción y las etiquetas de la aplicación TuToBot, y su identificador"
+            caption="«Información general» de la aplicación"
+            width={1495}
+            height={634}
+        />
+    </ChatMessage>
+</TutorialSection>

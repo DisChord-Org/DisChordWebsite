@@ -1,0 +1,13 @@
+---
+import type { IndexEntry } from '@/lib/docs/doc-index';
+
+interface Props {
+    entry: IndexEntry;
+}
+
+const { entry } = Astro.props;
+const Tag = entry.level === 1 ? 'h2' : 'h3';
+---
+
+<!-- A section of a tutorial: its heading carries the number and the id the index links to. -->
+<Tag id={entry.id}>{entry.number}. {entry.title}</Tag>

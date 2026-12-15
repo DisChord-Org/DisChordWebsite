@@ -1,0 +1,21 @@
+---
+import TutorialSection from '@/components/docs/TutorialSection.astro';
+import ChatMessage from '@/components/docs/ChatMessage.astro';
+import { TYPING_BASE, TYPING_INDEX } from '@/data/docs/typing';
+---
+
+<TutorialSection id="tipo-cualquiera" index={TYPING_INDEX} base={TYPING_BASE} tutorial="Tipado">
+    <ChatMessage author="ether">
+        <p>
+            <code>cualquiera</code> es el tipo que desactiva la comprobación: una variable <code>cualquiera</code> acepta valores de cualquier tipo y el compilador no vigila qué guarda.
+        </p>
+        <p>
+            Es útil cuando no puedes saber de antemano qué tipo tendrá un valor, pero cada vez que lo usas pierdes
+            la ayuda del compilador. En este apartado verás qué hace exactamente y cuándo conviene evitarlo.
+        </p>
+    </ChatMessage>
+
+    <ChatMessage author="chordi">
+        <p>cualquiera... como yo, que me creo todo lo que me dicen. beep</p>
+    </ChatMessage>
+</TutorialSection>

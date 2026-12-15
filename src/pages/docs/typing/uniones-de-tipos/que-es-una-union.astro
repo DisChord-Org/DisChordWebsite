@@ -1,0 +1,47 @@
+---
+import TutorialSection from '@/components/docs/TutorialSection.astro';
+import ChatMessage from '@/components/docs/ChatMessage.astro';
+import CodeWindow from '@/components/ui/CodeWindow.astro';
+import { TYPING_BASE, TYPING_INDEX } from '@/data/docs/typing';
+
+const unionB = `var id tipo texto|numero es 7
+var otro tipo texto|numero es "abc"`;
+
+const error = `var id tipo texto|numero es verdadero
+// La variable 'id' se declaró con tipo 'texto|numero' pero se le asignó un valor de tipo 'booleano'`;
+---
+
+<TutorialSection id="que-es-una-union" index={TYPING_INDEX} base={TYPING_BASE} tutorial="Tipado">
+    <ChatMessage author="ether">
+        <p>
+            Una unión es un tipo que admite varios tipos posibles. Se escribe con <code>|</code> entre ellos:
+        </p>
+        <div class="not-prose">
+            <CodeWindow title="index.chord" lang="chord" code={unionB} />
+        </div>
+        <p><code>id</code> puede guardar un <code>texto</code> o un <code>numero</code>, pero nada más:</p>
+        <div class="not-prose">
+            <CodeWindow title="index.chord" lang="chord" code={error} />
+        </div>
+    </ChatMessage>
+
+    <ChatMessage author="chordi">
+        <p>una tubería para separar tipos. | | | beep</p>
+    </ChatMessage>
+
+    <h2>Para qué sirve</h2>
+
+    <ChatMessage author="ether">
+        <p>
+            Cuando un valor puede ser de más de un tipo y no quieres perder la comprobación con <a href="/docs/typing/tipo-cualquiera"><code>cualquiera</code></a>. Una unión sigue vigilando: solo deja
+            pasar los tipos que enumeras.
+        </p>
+    </ChatMessage>
+
+    <ChatMessage author="claude">
+        <p>
+            Piénsalo como una lista de invitados: <code>texto|numero</code> deja entrar a esos dos y a nadie más.
+            Con <code>cualquiera</code>, en cambio, no se pide a nadie la entrada.
+        </p>
+    </ChatMessage>
+</TutorialSection>

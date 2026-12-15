@@ -1,0 +1,280 @@
+@import "tailwindcss";
+@import "bootstrap-icons/font/bootstrap-icons.css";
+
+/*
+ * "Cartucho" palette: night background, blurple only for what is Discord (main buttons and
+ * links), amber for the sun and the keyboard focus, green for "online", ghost white for text.
+ * Contrast on --color-bg (#0b0e14): fg 17.9:1, body 12:1, muted 6.1:1, amber 11:1.
+ */
+@theme {
+    --color-bg: #0b0e14;
+    --color-night: #0b0e14;
+    --color-bg-soft: #111214;
+    --color-panel: #12151c;
+    --color-line: #1e1f22;
+    --color-line-strong: #30363d;
+    --color-fg: #f4f4f1;
+    --color-ghost: #f4f4f1;
+    /* Running text: paragraphs. Brighter than --color-muted, which stays for labels and captions. */
+    --color-body: #c9cdd4;
+    --color-muted: #8b919c;
+    --color-accent: #5865f2;
+    --color-accent-hover: #4752c4;
+    --color-accent-light: #8992f5;
+    --color-amber: #f2b84b;
+    --color-amber-dark: #c98a2b;
+    --color-online: #7bd88f;
+
+    --font-pixel: "Monocraft", ui-monospace, monospace;
+    --font-sans: "Atkinson Hyperlegible Next", ui-sans-serif, system-ui, sans-serif;
+
+    /* Text sizes of the running text (utility classes text-copy and text-copy-lg). */
+    --text-copy: 1.0625rem;
+    --text-copy--line-height: 1.65;
+    --text-copy-lg: 1.1875rem;
+    --text-copy-lg--line-height: 1.6;
+}
+
+@font-face {
+    font-family: "Monocraft";
+    src: url("/fonts/monocraft/Monocraft.ttf") format("truetype");
+    font-display: swap;
+}
+
+/* Atkinson Hyperlegible Next (SIL OFL, public/fonts/atkinson/OFL.txt), hosted here: 400 and 700. */
+@font-face {
+    font-family: "Atkinson Hyperlegible Next";
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url("/fonts/atkinson/atkinson-hyperlegible-next-latin-400-normal.woff2") format("woff2");
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308,
+        U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+    font-family: "Atkinson Hyperlegible Next";
+    font-style: normal;
+    font-weight: 700;
+    font-display: swap;
+    src: url("/fonts/atkinson/atkinson-hyperlegible-next-latin-700-normal.woff2") format("woff2");
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308,
+        U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+    font-family: "Atkinson Hyperlegible Next";
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url("/fonts/atkinson/atkinson-hyperlegible-next-latin-ext-400-normal.woff2") format("woff2");
+    unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329,
+        U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+    font-family: "Atkinson Hyperlegible Next";
+    font-style: normal;
+    font-weight: 700;
+    font-display: swap;
+    src: url("/fonts/atkinson/atkinson-hyperlegible-next-latin-ext-700-normal.woff2") format("woff2");
+    unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329,
+        U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+html {
+    background: var(--color-bg);
+    color: var(--color-fg);
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+}
+
+/*
+ * Hierarchy: Monocraft for headings and labels (set by the components), Atkinson for the text.
+ * The body is 17px at 400 with a long line height, in --color-body; only 400 and 700 exist,
+ * so bold text is 700 (font-medium falls back to 400 and font-semibold to 700).
+ */
+body {
+    min-height: 100dvh;
+    font-size: var(--text-copy);
+    font-weight: 400;
+    line-height: var(--text-copy--line-height);
+    color: var(--color-body);
+    -webkit-font-smoothing: antialiased;
+}
+:where(h1, h2, h3, h4, h5, h6) {
+    color: var(--color-fg);
+    line-height: 1.25;
+}
+:where(strong, b) {
+    font-weight: 700;
+    color: var(--color-fg);
+}
+
+/*
+ * Keyboard focus: an amber outline, the same everywhere (links, buttons, Button, inputs).
+ * Only with the keyboard (:focus-visible), so a click does not leave it drawn.
+ */
+:focus-visible {
+    outline: 2px solid var(--color-amber);
+    outline-offset: 3px;
+}
+:focus:not(:focus-visible) {
+    outline: none;
+}
+/*
+ * .px-box is cut with clip-path, which also cuts anything painted outside its border box (the
+ * outline above too). Its focus is drawn inside instead: 4-6px in from the edge, so it clears the
+ * 4px stepped corners that the clip-path removes and is never cut.
+ */
+.px-box:focus-visible {
+    outline-offset: -6px;
+}
+
+::selection {
+    background: var(--color-accent);
+    color: #fff;
+}
+
+/* Pixel-art "stepped" corners and hard shadows, used as the accent of the UI. */
+.px-box {
+    border: 2px solid var(--color-line-strong);
+    background: var(--color-panel);
+    clip-path: polygon(
+        0 4px, 4px 4px, 4px 0,
+        calc(100% - 4px) 0, calc(100% - 4px) 4px, 100% 4px,
+        100% calc(100% - 4px), calc(100% - 4px) calc(100% - 4px), calc(100% - 4px) 100%,
+        4px 100%, 4px calc(100% - 4px), 0 calc(100% - 4px)
+    );
+}
+
+.px-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.75rem 1.25rem;
+    font-family: var(--font-pixel);
+    font-size: 0.85rem;
+    border: 2px solid var(--color-fg);
+    box-shadow: 4px 4px 0 0 var(--color-line-strong);
+    transition: transform 0.08s steps(2), box-shadow 0.08s steps(2);
+}
+.px-btn:hover {
+    transform: translate(2px, 2px);
+    box-shadow: 2px 2px 0 0 var(--color-line-strong);
+}
+.px-btn:active {
+    transform: translate(4px, 4px);
+    box-shadow: 0 0 0 0 var(--color-line-strong);
+}
+.px-btn-primary {
+    background: var(--color-accent);
+    border-color: var(--color-accent-light);
+    color: #fff;
+    box-shadow: 4px 4px 0 0 #000;
+}
+.px-btn-primary:hover { box-shadow: 2px 2px 0 0 #000; }
+.px-btn-ghost { background: transparent; color: var(--color-fg); }
+
+.px-dither {
+    background-color: #0f121a;
+    background-image: conic-gradient(#161a24 25%, transparent 0 50%, #161a24 0 75%, transparent 0);
+    background-size: 8px 8px;
+}
+
+.px-lift {
+    transition: transform 0.12s steps(2), border-color 0.12s steps(2);
+}
+.px-lift:hover {
+    transform: translateY(-6px);
+    border-color: var(--color-accent);
+}
+
+.pixelated { image-rendering: pixelated; shape-rendering: crispEdges; }
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+/*
+ * The browser's scrollbar is hidden: the page is still scrolled with the wheel, the keys or
+ * touch, and ScrollProgress draws the bar and turns it into a scrollbar near the right edge.
+ */
+html {
+    scrollbar-width: none;
+}
+html::-webkit-scrollbar,
+body::-webkit-scrollbar {
+    display: none;
+}
+
+/*
+ * Scrollable boxes inside the page keep a thin, flat scrollbar: the code blocks, and the sidebar
+ * and the minimap of the documentation when they are taller than the screen.
+ */
+.overflow-x-auto::-webkit-scrollbar {
+    height: 8px;
+}
+[class*="overflow-y-auto"]::-webkit-scrollbar {
+    width: 8px;
+}
+.overflow-x-auto::-webkit-scrollbar-track,
+[class*="overflow-y-auto"]::-webkit-scrollbar-track {
+    background-color: var(--color-bg);
+}
+.overflow-x-auto::-webkit-scrollbar-thumb,
+[class*="overflow-y-auto"]::-webkit-scrollbar-thumb {
+    background-color: var(--color-line-strong);
+}
+.overflow-x-auto::-webkit-scrollbar-thumb:hover,
+[class*="overflow-y-auto"]::-webkit-scrollbar-thumb:hover {
+    background-color: var(--color-accent);
+}
+.overflow-x-auto::-webkit-scrollbar-button,
+[class*="overflow-y-auto"]::-webkit-scrollbar-button {
+    display: none;
+}
+@supports not selector(::-webkit-scrollbar) {
+    .overflow-x-auto,
+    [class*="overflow-y-auto"] {
+        scrollbar-width: thin;
+        scrollbar-color: var(--color-line-strong) var(--color-bg);
+    }
+}
+
+/*
+ * The stepped blink of the night scenes (home hero and 404): "alt" groups swap places with the
+ * others. Without motion the alt groups stay hidden and the scene is a still image.
+ */
+.scene-alt {
+    display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .scene-alt {
+        display: inline;
+    }
+    .twinkle {
+        animation: on-off 2.4s steps(1) infinite;
+    }
+    .twinkle.scene-alt {
+        animation-name: off-on;
+    }
+    @keyframes on-off {
+        0%,
+        50% {
+            opacity: 1;
+        }
+        51%,
+        100% {
+            opacity: 0;
+        }
+    }
+    @keyframes off-on {
+        0%,
+        50% {
+            opacity: 0;
+        }
+        51%,
+        100% {
+            opacity: 1;
+        }
+    }
+}

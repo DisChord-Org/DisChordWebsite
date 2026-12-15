@@ -1,0 +1,18 @@
+---
+import TutorialSection from '@/components/docs/TutorialSection.astro';
+import ChatMessage from '@/components/docs/ChatMessage.astro';
+import { CHORD_BASE, CHORD_INDEX } from '@/data/docs/chord';
+---
+
+<TutorialSection id="tipos-primitivos" index={CHORD_INDEX} base={CHORD_BASE} tutorial="Chord">
+    <ChatMessage author="ether">
+        <p>
+            Los <strong>tipos primitivos</strong> son los valores predefinidos más básicos que un lenguaje puede
+            tener.
+        </p>
+        <p>
+            En Chord tenemos 4 tipos, que vamos a ver ahora mismo intentando imprimirlos al instante en la
+            consola.
+        </p>
+    </ChatMessage>
+</TutorialSection>

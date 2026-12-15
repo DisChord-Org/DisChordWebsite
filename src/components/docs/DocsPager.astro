@@ -1,0 +1,42 @@
+---
+import Icon from '@/components/ui/Icon.astro';
+import { neighbours } from '@/data/docs/sets';
+
+interface Props {
+    pathname: string;
+}
+
+const { previous, next } = neighbours(Astro.props.pathname);
+---
+
+<!-- Previous and next page, in the order of the sidebar. -->
+{
+    (previous || next) && (
+        <nav aria-label="Páginas" class="mt-16 grid gap-4 sm:grid-cols-2">
+            {previous ? (
+                <a
+                    href={previous.href}
+                    class="group flex flex-col gap-1 border-2 border-line-strong bg-bg-soft p-4 transition-colors hover:border-accent"
+                >
+                    <span class="flex items-center gap-2 text-xs text-muted">
+                        <Icon name="bi-arrow-left" /> Anterior
+                    </span>
+                    <span class="font-pixel text-sm group-hover:text-accent-light">{previous.label}</span>
+                </a>
+            ) : (
+                <span />
+            )}
+            {next && (
+                <a
+                    href={next.href}
+                    class="group flex flex-col items-end gap-1 border-2 border-line-strong bg-bg-soft p-4 text-right transition-colors hover:border-accent"
+                >
+                    <span class="flex items-center gap-2 text-xs text-muted">
+                        Siguiente <Icon name="bi-arrow-right" />
+                    </span>
+                    <span class="font-pixel text-sm group-hover:text-accent-light">{next.label}</span>
+                </a>
+            )}
+        </nav>
+    )
+}

@@ -1,0 +1,141 @@
+---
+import TutorialSection from '@/components/docs/TutorialSection.astro';
+import ChatMessage from '@/components/docs/ChatMessage.astro';
+import CodeWindow from '@/components/ui/CodeWindow.astro';
+import { CHORD_BASE, CHORD_INDEX } from '@/data/docs/chord';
+
+const objeto = `// Definiendo el objeto de la tienda del chiste
+var tienda es {
+    hayHuevos verdadero
+    stockPan 50
+    nombre "La Tienda de Ether"
+}
+
+consola.imprimir(tienda.nombre) // "La Tienda de Ether"`;
+
+const anidado = `var tienda es {
+    nombre "La Tienda de Ether"
+    dueno {
+        nombre "ether"
+        edad 20
+    }
+}
+
+imprimir(tienda.dueno.nombre) // "ether"`;
+
+const reservadas = `var ajustes es {
+    tipo "texto"
+    si 1
+    clase "b"
+    funcion 2
+}
+
+imprimir(ajustes.tipo) // "texto"
+imprimir(ajustes.si) // 1`;
+
+const bdoi = `var panas es {
+    Ether "está chetado"
+    JustEvil "goat"
+
+    consola.imprimir(JustEvil)
+    JustEvil es "la cabra"
+}`;
+
+const forzado = `@BDOI
+var a es {
+    x 1
+    y x mas 1
+}`;
+---
+
+<TutorialSection id="objetos" index={CHORD_INDEX} base={CHORD_BASE} tutorial="Chord">
+    <ChatMessage author="ether">
+        <p>
+            Los objetos son para cuando necesitas «etiquetar» la información. En lugar de solo una posición,
+            tienes una <strong>clave</strong> y un <strong>valor</strong>.
+        </p>
+        <ul>
+            <li><strong>Sintaxis</strong>: se usan llaves <code>{'{ }'}</code>.</li>
+            <li>
+                <strong>Utilidad</strong>: ideal para definir «entidades», como el perfil de un usuario o el
+                estado de una tienda.
+            </li>
+        </ul>
+        <div class="not-prose">
+            <CodeWindow title="index.chord" lang="chord" code={objeto} />
+        </div>
+    </ChatMessage>
+
+    <ChatMessage author="ether" continued>
+        <p>
+            A este tipo de objeto, escrito como un bloque de <code>clave valor</code> (sin comas ni dos puntos, y
+            una propiedad por línea), lo llamamos <strong>BDO</strong>. Un BDO puede tener propiedades anidadas:
+            el valor de una propiedad puede ser otro bloque <code>{'{ }'}</code>.
+        </p>
+        <div class="not-prose">
+            <CodeWindow title="index.chord" lang="chord" code={anidado} />
+        </div>
+        <p>
+            Si quieres indicar su tipo, se tipa como <code>bdo</code>: <code>var b tipo bdo es tienda</code>.
+        </p>
+    </ChatMessage>
+
+    <ChatMessage author="ether" continued>
+        <p><strong>Palabras reservadas como nombre de propiedad</strong></p>
+        <p>
+            Una propiedad puede llamarse como una palabra reservada del lenguaje (<code>tipo</code>, <code>si</code>, <code>clase</code>, <code>funcion</code>, <code>es</code>...). Se accede a ella con
+            el punto, como a cualquier otra:
+        </p>
+        <div class="not-prose">
+            <CodeWindow title="index.chord" lang="chord" code={reservadas} />
+        </div>
+    </ChatMessage>
+
+    <ChatMessage author="ether" continued>
+        <p><strong>BDOI: un BDO con código dentro</strong></p>
+        <p>
+            Si después de las propiedades dejas <strong>una línea en blanco</strong> y escribes código, el BDO
+            pasa a ser un <strong>BDOI</strong> (un BDO «inteligente»). Sus propiedades se convierten en
+            variables locales del bloque, y el resultado es el objeto con sus valores finales:
+        </p>
+        <div class="not-prose">
+            <CodeWindow title="index.chord" lang="chord" code={bdoi} />
+        </div>
+        <ul>
+            <li>
+                Es un BDOI si, y solo si, hay código tras la línea en blanco (o si pones <code>@BDOI</code> encima del <code>var</code>).
+            </li>
+            <li>
+                El código tiene que ir separado de las propiedades por una línea en blanco. Si va pegado a ellas,
+                el compilador da el error «Separa el código de las propiedades con una línea en blanco».
+            </li>
+            <li>
+                Puedes dejar líneas en blanco entre propiedades para agruparlas: mientras lo siguiente sea otra
+                propiedad (<code>clave valor</code>), sigue siendo una propiedad y no código.
+            </li>
+            <li>No puedes repetir una propiedad dentro del mismo bloque.</li>
+        </ul>
+    </ChatMessage>
+
+    <ChatMessage author="ether" continued>
+        <p>
+            Con <code>@BDOI</code> puedes forzar el modo inteligente aunque no haya código, por ejemplo para que
+            una propiedad use otra anterior:
+        </p>
+        <div class="not-prose">
+            <CodeWindow title="index.chord" lang="chord" code={forzado} />
+        </div>
+    </ChatMessage>
+
+    <ChatMessage author="chordi">
+        <p>Tanto hate y resulta que mi chiste te resultó útil</p>
+    </ChatMessage>
+
+    <ChatMessage author="ether">
+        <p>Algo bueno había que sacar de ahí</p>
+    </ChatMessage>
+
+    <ChatMessage author="chordi">
+        <p>:c</p>
+    </ChatMessage>
+</TutorialSection>

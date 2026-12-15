@@ -1,0 +1,264 @@
+---
+import TutorialSection from '@/components/docs/TutorialSection.astro';
+import ChatMessage from '@/components/docs/ChatMessage.astro';
+import CodeWindow from '@/components/ui/CodeWindow.astro';
+import Callout from '@/components/ui/Callout.astro';
+import { DISCHORD_BASE, DISCHORD_INDEX } from '@/data/docs/dischord';
+
+const simple = `enviar mensaje {
+    embed {
+        descripcion "¡Hola mundo! Este es mi primer embed en DisChord."
+    }
+}`;
+
+const visual = `// creas el embed
+nuevo embed HolaMundo {
+    descripcion "¡Hola mundo! Este es mi primer embed en DisChord."
+}
+
+// enviamos el mensaje con el embed
+enviar mensaje {
+    embed HolaMundo
+}`;
+
+const varios = `nuevo embed Embed1 {
+    descripcion "mi primer embed"
+}
+
+nuevo embed Embed2 {
+    descripcion "mi segundo embed"
+}
+
+enviar mensaje {
+    embed [ Embed1, Embed2 ]
+}`;
+
+const propiedades = [
+    { nombre: 'color', tipo: 'Texto', texto: 'Nombre del color para el borde lateral del embed (véase la tabla de colores).' },
+    { nombre: 'titulo', tipo: 'Texto', texto: 'Título principal del embed.' },
+    { nombre: 'descripcion', tipo: 'Texto', texto: 'Cuerpo o texto principal del mensaje.' },
+    { nombre: 'autor', tipo: 'Bloque', texto: 'Define la cabecera del embed (nombre, icono).' },
+    { nombre: 'imagen', tipo: 'Texto', texto: 'URL de una imagen grande que se mostrará en el cuerpo.' },
+    {
+        nombre: 'cartel',
+        tipo: 'Texto',
+        texto: 'URL de una imagen en miniatura (thumbnail) situada en la esquina superior derecha.',
+    },
+    { nombre: 'hora', tipo: 'Cualquiera', texto: 'Si se especifica, añade la fecha y hora actual al pie del embed.' },
+    { nombre: 'campos', tipo: 'Lista', texto: 'Array de bloques de campos secundarios (titulo, descripcion, lineado).' },
+    { nombre: 'pie', tipo: 'Bloque', texto: 'Define el pie del embed (texto, icono).' },
+];
+
+const autor = `enviar mensaje {
+    embed {
+        autor {
+            nombre "Sistema de Seguridad"
+            icono "https://ejemplo.com/icono.png"
+        }
+    }
+}`;
+
+const campos = `enviar mensaje {
+    embed {
+        campos [
+            {
+                titulo "Estado"
+                descripcion "En línea"
+                lineado true
+            },
+            {
+                titulo "Latencia"
+                descripcion "24ms"
+                lineado true
+            }
+        ]
+    }
+}`;
+
+const pie = `enviar mensaje {
+    embed {
+        pie {
+            texto "DisChord Bot v1.0"
+            icono "https://ejemplo.com/logo.png"
+        }
+    }
+}`;
+
+const colores = [
+    'Aleatorio',
+    'Amarillo',
+    'Aqua',
+    'AquaOscuro',
+    'Azul',
+    'AzulMarino',
+    'AzulMarinoOscuro',
+    'AzulOscuro',
+    'Blanco',
+    'CasiNegro',
+    'Desenfocado',
+    'DiscordClaro',
+    'DiscordOscuro',
+    'Fucsia',
+    'Gris',
+    'GrisClaro',
+    'GrisMuyOscuro',
+    'GrisOscuro',
+    'GrisPurpura',
+    'Morado',
+    'MoradoOscuro',
+    'Naranja',
+    'NaranjaOscuro',
+    'Oro',
+    'OroOscuro',
+    'Oscuro',
+    'Predeterminado',
+    'Rojo',
+    'RojoOscuro',
+    'RosaVividoLuminoso',
+    'RosaVividoOscuro',
+    'Verde',
+    'VerdeOscuro',
+];
+
+const completo = `nuevo evento encendido {
+    nuevo embed Test {
+        color "Azul"
+        titulo "Perfil de Usuario"
+
+        autor {
+            nombre usuario.nombre
+            icono "https://ejemplo.com/avatar.png"
+        }
+
+        descripcion "Aquí tienes el resumen de la cuenta seleccionada."
+        cartel "https://ejemplo.com/thumbnail.png"
+        imagen "https://ejemplo.com/banner.png"
+
+        hora verdadero
+
+        campos [
+            {
+                titulo "Rango"
+                descripcion "Administrador"
+                lineado true
+            },
+            {
+                titulo "Puntos"
+                descripcion "1500 XP"
+                lineado true
+            }
+        ]
+
+        pie {
+            texto "ID de consulta: 89412"
+        }
+    }
+
+    enviar mensaje {
+        embed Test
+    }
+}`;
+---
+
+<TutorialSection id="embeds" index={DISCHORD_INDEX} base={DISCHORD_BASE} tutorial="DisChord">
+    <ChatMessage author="ether">
+        <p>
+            Un <strong>Embed</strong> es una tarjeta con formato especial (bordes de color, imágenes, campos
+            alineados y pie de página) que permite estructurar la información de forma mucho más visual e intuitiva
+            que un mensaje de texto plano.
+        </p>
+        <div class="not-prose">
+            <Callout
+                kind="info"
+                title="Uno o varios embeds"
+                text="Un mensaje puede llevar un solo embed o una lista de ellos: lo verás en los ejemplos de más abajo."
+            />
+        </div>
+    </ChatMessage>
+
+    <ChatMessage author="ether" continued>
+        <p>
+            Para enviar un embed dentro de un mensaje, utiliza la propiedad <code>embed</code> asignándole un
+            bloque con las propiedades que quieras definir:
+        </p>
+        <div class="not-prose">
+            <CodeWindow title="index.chord" lang="chord" code={simple} />
+        </div>
+        <p>También se puede enviar el embed de esta forma más visual, hazlo como más te guste:</p>
+        <div class="not-prose">
+            <CodeWindow title="index.chord" lang="chord" code={visual} />
+        </div>
+        <p>Además, puedes enviar más de un embed en un mensaje:</p>
+        <div class="not-prose">
+            <CodeWindow title="index.chord" lang="chord" code={varios} />
+        </div>
+    </ChatMessage>
+
+    <ChatMessage author="ether" continued>
+        <p><strong>Propiedades del embed</strong></p>
+        <p>A continuación se detallan todas las propiedades soportadas por la etiqueta <code>embed</code>:</p>
+        <ul>
+            {
+                propiedades.map((propiedad) => (
+                    <li>
+                        <code>{propiedad.nombre}</code> :: <em>{propiedad.tipo}</em>
+                        <p>{propiedad.texto}</p>
+                    </li>
+                ))
+            }
+        </ul>
+    </ChatMessage>
+
+    <ChatMessage author="ether" continued>
+        <p><strong>Sub-bloques específicos</strong></p>
+
+        <p><code>autor</code></p>
+        <p>Permite identificar quién firma la información del embed.</p>
+        <ul>
+            <li><code>nombre</code> (Opcional): Texto del autor (si se omite, se usa <code>usuario.username</code>).</li>
+            <li><code>icono</code> (Opcional): URL del avatar o icono.</li>
+        </ul>
+        <div class="not-prose">
+            <CodeWindow title="index.chord" lang="chord" code={autor} />
+        </div>
+
+        <p><code>campos</code></p>
+        <p>Es una lista de objetos para mostrar información estructurada en pares clave-valor.</p>
+        <ul>
+            <li><code>titulo</code> (Obligatorio): Encabezado del campo.</li>
+            <li><code>descripcion</code> (Opcional): Contenido del campo.</li>
+            <li>
+                <code>lineado</code> (Opcional): Valor booleano (<code>verdadero</code> o <code>falso</code>). Si es
+                true, intenta colocar los campos en la misma fila horizontal.
+            </li>
+        </ul>
+        <div class="not-prose">
+            <CodeWindow title="index.chord" lang="chord" code={campos} />
+        </div>
+
+        <p><code>pie</code></p>
+        <p>Añade una barra informativa al final del embed.</p>
+        <ul>
+            <li><code>texto</code> (Obligatorio): Mensaje del pie de página.</li>
+            <li><code>icono</code> (Opcional): URL del icono pequeño del pie.</li>
+        </ul>
+        <div class="not-prose">
+            <CodeWindow title="index.chord" lang="chord" code={pie} />
+        </div>
+    </ChatMessage>
+
+    <ChatMessage author="ether" continued>
+        <p><strong>Colores soportados</strong> (<code>color</code>)</p>
+        <p>Puedes asignar cualquiera de los siguientes nombres de colores a la propiedad <code>color</code>:</p>
+        <ul class="columns-2 sm:columns-3">
+            {colores.map((color) => <li><code>{color}</code></li>)}
+        </ul>
+    </ChatMessage>
+
+    <ChatMessage author="ether" continued>
+        <p><strong>Ejemplo completo</strong></p>
+        <div class="not-prose">
+            <CodeWindow title="index.chord" lang="chord" code={completo} />
+        </div>
+    </ChatMessage>
+</TutorialSection>

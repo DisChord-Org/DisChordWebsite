@@ -1,0 +1,15 @@
+---
+import TutorialSection from '@/components/docs/TutorialSection.astro';
+import ChatMessage from '@/components/docs/ChatMessage.astro';
+import { CREATE_BOT_BASE, CREATE_BOT_INDEX } from '@/data/docs/create-bot';
+---
+
+<TutorialSection id="bot" index={CREATE_BOT_INDEX} base={CREATE_BOT_BASE} tutorial="Crear bot">
+    <ChatMessage author="ether">
+        <p>
+            Una vez configurada la estructura general de tu Aplicación, es el momento de darle vida a su
+            protagonista: el <strong>Bot</strong>. En el menú lateral izquierdo del Discord Developer Portal, haz
+            clic en la sección <strong>Bot</strong>.
+        </p>
+    </ChatMessage>
+</TutorialSection>

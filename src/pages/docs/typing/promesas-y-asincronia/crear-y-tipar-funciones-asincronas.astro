@@ -1,0 +1,59 @@
+---
+import TutorialSection from '@/components/docs/TutorialSection.astro';
+import ChatMessage from '@/components/docs/ChatMessage.astro';
+import CodeWindow from '@/components/ui/CodeWindow.astro';
+import { TYPING_BASE, TYPING_INDEX } from '@/data/docs/typing';
+
+const doble = `@asincrono funcion doble(a tipo numero) -> numero {
+    devolver a * 2
+}
+
+var r tipo numero es doble(4)   // correcto
+var t tipo texto es doble(4)    // error: doble devuelve numero`;
+
+const pausa = `@asincrono funcion pausa() -> nada {
+    esperar(1000)
+}`;
+
+const sincrona = `funcion f() -> nada {
+    doble(4)   // error: doble es asíncrona
+}`;
+---
+
+<TutorialSection id="crear-y-tipar-funciones-asincronas" index={TYPING_INDEX} base={TYPING_BASE} tutorial="Tipado">
+    <ChatMessage author="ether">
+        <p>
+            Una función asíncrona se declara con <code>@asincrono</code> delante. Su tipo de retorno es el del valor
+            que entrega, no <code>Promesa</code>:
+        </p>
+        <div class="not-prose">
+            <CodeWindow title="index.chord" lang="chord" code={doble} />
+        </div>
+        <p>Sin valor que devolver, usa <code>nada</code>:</p>
+        <div class="not-prose">
+            <CodeWindow title="index.chord" lang="chord" code={pausa} />
+        </div>
+    </ChatMessage>
+
+    <h2>Solo desde funciones asíncronas</h2>
+
+    <ChatMessage author="ether">
+        <p>
+            Una función asíncrona solo se puede llamar desde otra función asíncrona. Desde una síncrona, el
+            compilador lo rechaza:
+        </p>
+        <div class="not-prose">
+            <CodeWindow title="index.chord" lang="chord" code={sincrona} />
+        </div>
+    </ChatMessage>
+
+    <ChatMessage author="chordi">
+        <p>las asíncronas solo hablan con otras asíncronas. qué elitistas. beep</p>
+    </ChatMessage>
+
+    <ChatMessage author="claude">
+        <p>
+            Si te encuentras con ese error, la solución es marcar también la función que llama con <code>@asincrono</code> y, si devuelve algo, ajustar su tipo de retorno al valor final, igual que en <a href="/docs/typing/funciones/tipo-de-retorno">5.2</a>.
+        </p>
+    </ChatMessage>
+</TutorialSection>

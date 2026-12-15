@@ -1,0 +1,153 @@
+---
+import Section from '@/components/layout/Section.astro';
+import Panel from '@/components/ui/Panel.astro';
+import CodeChip from '@/components/ui/CodeChip.astro';
+import PixelIcon from '@/components/pixel/PixelIcon.astro';
+import ConstructionScene from '@/components/scenes/ConstructionScene.astro';
+import { highlight } from '@/lib/highlight';
+import type { PixelIconName } from '@/lib/pixel/pixel-icons';
+import { HOME } from '@/data/home';
+
+/*
+ * What Chord does for you, told on a long bot: the code on the left and, on the margin, a
+ * note for each thing, at the height of the line it talks about. The code is cut in chunks
+ * that start at an annotated line; on a phone the note goes right under that line.
+ */
+const { title, intro, file, code, notes } = HOME.features;
+
+// Each line on its own: there are no comments or strings that span lines in the example.
+const lines = code.split('\n').map((line, i) => ({ n: i + 1, html: highlight(line, 'chord') || ' ', raw: line }));
+
+// A line a note talks about: its indent apart, so the mark covers only the code.
+const marked = (raw: string) => {
+    const indent = raw.match(/^\s*/)?.[0] ?? '';
+    return { indent, html: highlight(raw.slice(indent.length), 'chord') };
+};
+
+const starts = notes.map((note) => note.line);
+const chunks = [0, ...starts]
+    .filter((start, i, all) => all.indexOf(start) === i && start < lines.length + 1)
+    .map((start, i, all) => {
+        const end = all[i + 1] ? all[i + 1] - 1 : lines.length;
+        const from = Math.max(start, 1);
+        return {
+            note: notes.find((note) => note.line === start),
+            lines: lines.slice(from - 1, end),
+        };
+    })
+    .filter((chunk) => chunk.lines.length > 0);
+---
+
+<Section class="flex flex-col gap-10">
+    <div class="grid items-end gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,24rem)]">
+        <div>
+            <h2 id="features-title" class="font-pixel text-2xl text-fg sm:text-3xl">{title}</h2>
+            <p class="mt-4 max-w-prose">{intro}</p>
+        </div>
+        <ConstructionScene />
+    </div>
+
+    <Panel as="figure" class="overflow-hidden">
+        <div class="flex items-center gap-3 border-b-2 border-line-strong bg-bg-soft px-4 py-2.5">
+            {
+                file.endsWith('.chord') ? (
+                    <img src="/images/chord-file.svg" alt="" width="16" height="16" />
+                ) : (
+                    <span class="size-2.5 bg-accent" aria-hidden="true" />
+                )
+            }
+            <span class="font-pixel text-xs text-muted">{file}</span>
+        </div>
+
+        <div class="py-3 font-pixel text-[12px] leading-6 sm:text-[13px]">
+            {
+                chunks.map(({ note, lines: [first, ...rest] }) => (
+                    <div class="chunk grid lg:grid-cols-[minmax(0,1fr)_20rem] lg:grid-rows-[auto_1fr] lg:gap-x-8">
+                        <div class:list={['code-line lg:col-start-1 lg:row-start-1', note && 'is-noted']}>
+                            <span class="ln" aria-hidden="true">{first.n}</span>
+                            {note ? (
+                                <code>{marked(first.raw).indent}<span class="mark" set:html={marked(first.raw).html} /></code>
+                            ) : (
+                                <code set:html={first.html} />
+                            )}
+                        </div>
+
+                        {note && (
+                            <aside class="note relative mx-4 my-3 border-l-2 border-amber pl-3 font-sans text-[15px] leading-relaxed lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:m-0 lg:border-line-strong lg:bg-bg-soft lg:px-5 lg:pb-4">
+                                <h3 class="flex items-center gap-2.5 font-pixel text-sm text-fg">
+                                    <PixelIcon name={note.icon as PixelIconName} class="size-5" />
+                                    <span class="mark">{note.title}</span>
+                                </h3>
+                                <p class="mt-2">
+                                    {note.parts.map((part) =>
+                                        typeof part === 'string' ? part : <CodeChip {...part} />,
+                                    )}
+                                </p>
+                            </aside>
+                        )}
+
+                        {rest.length > 0 && (
+                            <div class="lg:col-start-1 lg:row-start-2">
+                                {rest.map((line) => (
+                                    <div class="code-line">
+                                        <span class="ln" aria-hidden="true">{line.n}</span>
+                                        <code set:html={line.html} />
+                                    </div>
+                                ))}
+                            </div>
+                        )}
+                    </div>
+                ))
+            }
+        </div>
+    </Panel>
+</Section>
+
+<style>
+    /* A line of code: the number in a gutter, and the code, which wraps on narrow screens. */
+    .code-line {
+        display: flex;
+        padding-right: 0.75rem;
+    }
+    .code-line code {
+        min-width: 0;
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+    }
+    .ln {
+        width: 2.25rem;
+        flex-shrink: 0;
+        padding-right: 0.75rem;
+        text-align: right;
+        color: var(--color-line-strong);
+        user-select: none;
+    }
+    /*
+     * The line a note talks about and the note's title carry the same mark, so they pair at
+     * a glance: a faint amber band with a 2px amber underline. The line number goes amber too.
+     */
+    .mark {
+        padding-bottom: 2px;
+        background:
+            linear-gradient(var(--color-amber), var(--color-amber)) left bottom / 100% 2px no-repeat,
+            color-mix(in srgb, var(--color-amber) 10%, transparent);
+        -webkit-box-decoration-break: clone;
+        box-decoration-break: clone;
+    }
+    .is-noted .ln {
+        color: var(--color-amber);
+    }
+
+    @media (min-width: 64rem) {
+        .code-line code {
+            white-space: pre;
+        }
+        .ln {
+            width: 3rem;
+            padding-right: 1rem;
+        }
+        .note h3 {
+            min-height: 1.5rem;
+        }
+    }
+</style>

@@ -1,0 +1,98 @@
+---
+import TutorialSection from '@/components/docs/TutorialSection.astro';
+import ChatMessage from '@/components/docs/ChatMessage.astro';
+import CodeWindow from '@/components/ui/CodeWindow.astro';
+import Callout from '@/components/ui/Callout.astro';
+import { DISCHORD_BASE, DISCHORD_INDEX } from '@/data/docs/dischord';
+
+const prefijos = `encender bot {
+    token "mitoken"
+    prefijo [ "/", "!" ]
+    intenciones [ "Servidores", "ContenidoDelMensaje", "MensajesDelServidor", "MiembrosDelServidor" ]
+}`;
+
+const ping = `nuevo comando Ping {
+    descripcion "¡Prueba la latencia del bot!"
+
+    enviar mensaje {
+        contenido "¡Pong " mas cliente.ping mas "ms!"
+    }
+}`;
+---
+
+<TutorialSection id="comandos-por-mensaje" index={DISCHORD_INDEX} base={DISCHORD_BASE} tutorial="DisChord">
+    <ChatMessage author="ether">
+        <p>
+            En DisChord, los comandos se adaptan automáticamente para funcionar tanto como comandos de barra
+            diagonal (slash commands) como comandos de texto tradicionales por mensaje. No necesitas duplicar
+            código ni escribir lógica adicional: el mismo bloque <code>nuevo comando</code> gestiona ambas formas
+            de ejecución gracias a la integración subyacente con <a href="https://www.seyfert.dev/" target="_blank" rel="noopener">Seyfert</a>.
+        </p>
+    </ChatMessage>
+
+    <ChatMessage author="ether" continued>
+        <p><strong>Configuración de prefijos</strong></p>
+        <p>
+            Para habilitar o modificar los prefijos de comandos por mensaje, ajusta la propiedad <code>prefijo</code> dentro de la declaración <code>encender bot</code>. Puedes pasar un solo prefijo
+            como texto o una lista de prefijos:
+        </p>
+        <div class="not-prose">
+            <CodeWindow title="index.chord" lang="chord" code={prefijos} />
+        </div>
+        <ul>
+            <li>
+                <strong>Múltiples prefijos:</strong> Puedes añadir los prefijos que desees en la lista (por
+                ejemplo, <code>[ "/", "!", "bot." ]</code>).
+            </li>
+            <li>
+                <strong>Representación:</strong> Cualquier prefijo en la lista que no sea <code>"/"</code> permitirá ejecutar los comandos escribiéndolos directamente en el chat (por ejemplo, <code>!ping</code>).
+            </li>
+            <li>
+                <strong>Inclusión de Slash (<code>"/"</code>):</strong> Si eliminas <code>"/"</code> de la lista
+                de prefijos, los comandos de barra diagonal desaparecerán y el bot solo responderá a mensajes de
+                texto.
+            </li>
+        </ul>
+    </ChatMessage>
+
+    <ChatMessage author="ether" continued>
+        <p><strong>Requisitos de intenciones (Intents)</strong></p>
+        <p>
+            Para que el bot pueda leer los mensajes del chat y procesar los comandos por texto tradicional, es
+            obligatorio:
+        </p>
+        <ol>
+            <li>
+                <strong>Declarar las intenciones en el código:</strong> Incluir <code>"ContenidoDelMensaje"</code> y <code>"MensajesDelServidor"</code> dentro de la lista <code>intenciones</code> al encender el
+                bot.
+            </li>
+            <li>
+                <strong>Activar los Privileged Intents en Discord:</strong> Ir al Portal de Desarrolladores de
+                Discord (Discord Developer Portal) en la sección de tu aplicación y activar la casilla <strong>Message Content Intent</strong>.
+            </li>
+        </ol>
+        <div class="not-prose">
+            <Callout
+                kind="info"
+                title="Revisa las dos partes"
+                text="Si las intenciones no están configuradas correctamente tanto en el código como en el panel de Discord, el bot no podrá leer el texto de los mensajes y los comandos por prefijo no se ejecutarán."
+            />
+        </div>
+    </ChatMessage>
+
+    <ChatMessage author="ether" continued>
+        <p><strong>Ejemplo de comando universal</strong></p>
+        <p>Defines el comando exactamente de la misma manera que siempre:</p>
+        <div class="not-prose">
+            <CodeWindow title="index.chord" lang="chord" code={ping} />
+        </div>
+        <p>
+            Si tu configuración incluye <code>prefijo [ "/", "!" ]</code>, este mismo comando responderá a ambas
+            formas:
+        </p>
+        <ul>
+            <li><code>/ping</code> (Slash command)</li>
+            <li><code>!ping</code> (Comando por mensaje de texto)</li>
+        </ul>
+    </ChatMessage>
+</TutorialSection>

@@ -1,0 +1,40 @@
+---
+// Rendered by the server: the version and the members come from live numbers (data/live.ts).
+export const prerender = false;
+
+// The page depends on numbers that are refreshed every hour: browsers and caches may keep it for
+// five minutes, and a shared cache for an hour.
+Astro.response.headers.set('Cache-Control', 'public, max-age=300, s-maxage=3600');
+
+import Base from '@/layouts/Base.astro';
+import Hero from '@/components/home/Hero.astro';
+import ClaimsSection from '@/components/home/ClaimsSection.astro';
+import FeatureGrid from '@/components/home/FeatureGrid.astro';
+import ServerSection from '@/components/home/ServerSection.astro';
+import CtaSection from '@/components/home/CtaSection.astro';
+import BotSection from '@/components/home/BotSection.astro';
+import EditorSection from '@/components/home/EditorSection.astro';
+import TestimonialsSection from '@/components/home/TestimonialsSection.astro';
+import KeyHint from '@/components/home/KeyHint.astro';
+import { HOME } from '@/data/home';
+---
+
+<Base>
+    <main>
+        <Hero {...HOME.hero} />
+        <BotSection />
+        <!--
+            The strip sits between the two 50/50 sections so they are not back to back, and it is
+            wider and airier than them to break the rhythm. It also reads better after the code:
+            "enviar mensaje" was just on screen.
+        -->
+        <ClaimsSection width="wide" spacing="loose" />
+        <FeatureGrid />
+        <!-- After what the language does, where you write it; then the way to install it. -->
+        <EditorSection />
+        <TestimonialsSection />
+        <ServerSection />
+        <CtaSection />
+    </main>
+    <KeyHint />
+</Base>

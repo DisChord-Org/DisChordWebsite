@@ -1,0 +1,46 @@
+---
+import TutorialSection from '@/components/docs/TutorialSection.astro';
+import ChatMessage from '@/components/docs/ChatMessage.astro';
+import CodeWindow from '@/components/ui/CodeWindow.astro';
+import Callout from '@/components/ui/Callout.astro';
+import { DISCHORD_BASE, DISCHORD_INDEX } from '@/data/docs/dischord';
+
+const ejemplo = `borrar canal {
+    canal avisos
+    razon "limpieza"
+}`;
+---
+
+<TutorialSection id="borrar-canal" index={DISCHORD_INDEX} base={DISCHORD_BASE} tutorial="DisChord">
+    <ChatMessage author="ether">
+        <p>
+            El bloque <code>borrar canal</code> elimina un canal del servidor. Necesita dos propiedades, las dos
+            obligatorias:
+        </p>
+        <ul>
+            <li><code>canal</code>: la ID del canal o una variable que contenga un canal.</li>
+            <li><code>razon</code>: el motivo, que queda en el registro de auditoría.</li>
+        </ul>
+        <div class="not-prose">
+            <CodeWindow title="index.chord" lang="chord" code={ejemplo} />
+        </div>
+        <div class="not-prose">
+            <Callout
+                kind="warning"
+                title="Sin razón no compila"
+                text="Si olvidas la propiedad «razon», el compilador lanza un error. Es a propósito: borrar un canal no se puede deshacer."
+            />
+        </div>
+    </ChatMessage>
+
+    <ChatMessage author="ether" continued>
+        <p>
+            El canal debe pertenecer al servidor donde se ejecuta el comando, y quien lo ejecuta necesita el
+            permiso <strong>Gestionar canales</strong>. Hay un límite de 5 borrados cada 10 minutos por servidor.
+        </p>
+    </ChatMessage>
+
+    <ChatMessage author="chordi">
+        <p>y dentro del evento <code>canalBorrado</code> no se puede borrar un canal, que se haría un bucle, beep</p>
+    </ChatMessage>
+</TutorialSection>

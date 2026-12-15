@@ -1,0 +1,68 @@
+---
+import TutorialSection from '@/components/docs/TutorialSection.astro';
+import ChatMessage from '@/components/docs/ChatMessage.astro';
+import CodeWindow from '@/components/ui/CodeWindow.astro';
+import { TYPING_BASE, TYPING_INDEX } from '@/data/docs/typing';
+
+const repetir = `funcion repetir(texto tipo texto, veces tipo numero) -> texto {
+    devolver texto
+}
+
+repetir("hola", 3)    // correcto`;
+
+const cantidad = `repetir("hola")
+// 'repetir' espera 2 argumento(s) pero se le pasaron 1
+
+repetir("hola", 3, 5)
+// 'repetir' espera 2 argumento(s) pero se le pasaron 3`;
+
+const tipo = `repetir(3, "hola")
+// El argumento 1 de 'repetir' es de tipo 'numero', se esperaba 'texto'`;
+---
+
+<TutorialSection id="validacion-de-argumentos" index={TYPING_INDEX} base={TYPING_BASE} tutorial="Tipado">
+    <ChatMessage author="ether">
+        <p>
+            Cuando llamas a una función, el compilador comprueba cuántos argumentos pasas y de qué tipo son.
+        </p>
+        <div class="not-prose">
+            <CodeWindow title="index.chord" lang="chord" code={repetir} />
+        </div>
+    </ChatMessage>
+
+    <h2>Cantidad</h2>
+
+    <ChatMessage author="ether">
+        <div class="not-prose">
+            <CodeWindow title="index.chord" lang="chord" code={cantidad} />
+        </div>
+    </ChatMessage>
+
+    <h2>Tipo</h2>
+
+    <ChatMessage author="ether">
+        <div class="not-prose">
+            <CodeWindow title="index.chord" lang="chord" code={tipo} />
+        </div>
+        <p>Los argumentos se cuentan desde 1: el «argumento 1» es el primero.</p>
+    </ChatMessage>
+
+    <ChatMessage author="chordi">
+        <p>antes contaban desde 0 y ahora desde 1. los humanos, no os aclaráis. boop</p>
+    </ChatMessage>
+
+    <ChatMessage author="ether">
+        <p>
+            Esto vale también para los métodos y los constructores de las clases propias. Los parámetros que no
+            anotaste no se comprueban.
+        </p>
+    </ChatMessage>
+
+    <ChatMessage author="claude">
+        <p>
+            Lo del «desde 1» tiene una razón de lectura: el mensaje habla de «argumento 1» como lo diría una
+            persona. En las <a href="/docs/typing/listas-y-objetos/tuplas-de-longitud-fija">tuplas</a>, en cambio, el
+            mensaje habla de la posición, que se cuenta desde 0.
+        </p>
+    </ChatMessage>
+</TutorialSection>

@@ -1,0 +1,59 @@
+---
+import DocsLayout from '@/layouts/DocsLayout.astro';
+import DifficultyIcon from './DifficultyIcon.astro';
+import DocIndex from './DocIndex.astro';
+import { entryFor, numbered, type IndexItem } from '@/lib/docs/doc-index';
+
+interface Props {
+    /** The id of the section in the index of the tutorial. */
+    id: string;
+    index: IndexItem[];
+    /** The path of the page of the tutorial the section hangs from. */
+    base: string;
+    tutorial: string;
+    level?: 'easy' | 'medium' | 'hard' | 'complex' | 'expert';
+    /** A placeholder page ("próximamente"): kept out of the search engines. */
+    noindex?: boolean;
+}
+
+const { id, index, base, tutorial, level = 'easy', noindex = false } = Astro.props;
+
+const entries = numbered(index, base);
+const entry = entryFor(entries, id);
+const heading = `${entry.number}. ${entry.title}`;
+// The title of the tag: the short one for search engines when the section has it.
+const seoHeading = `${entry.number}. ${entry.seoTitle ?? entry.title}`;
+// The subsections of a section are listed at the end of its page.
+const children = entries.filter((other) => other.level === 2 && other.href.startsWith(`${entry.href}/`));
+---
+
+<!--
+    The page of one section of a tutorial: the title with its number, the level and the
+    tutorial it belongs to, the text of the section (the slot) and its subsections.
+-->
+<DocsLayout
+    title={`${seoHeading} · ${tutorial}`}
+    description={entry.description ?? `${entry.title}, dentro del tutorial de ${tutorial}.`}
+    noindex={noindex}
+>
+    <h1>{heading}</h1>
+
+    <p class="not-prose flex items-center gap-2 text-sm text-muted">
+        <DifficultyIcon level={level} size={20} />
+        <span>
+            Tutorial <a href={base} class="font-pixel text-xs text-accent-light hover:text-fg">{tutorial}</a>
+        </span>
+    </p>
+
+    <slot />
+
+    {
+        children.length > 0 && (
+            <>
+                <h2>En este apartado</h2>
+                <p>Este apartado se divide en:</p>
+                <DocIndex entries={children} />
+            </>
+        )
+    }
+</DocsLayout>

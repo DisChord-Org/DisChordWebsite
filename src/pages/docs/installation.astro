@@ -1,0 +1,130 @@
+---
+import DocsLayout from '@/layouts/DocsLayout.astro';
+import ChatMessage from '@/components/docs/ChatMessage.astro';
+import DifficultyIcon from '@/components/docs/DifficultyIcon.astro';
+import DocImage from '@/components/docs/DocImage.astro';
+import Callout from '@/components/ui/Callout.astro';
+import Button from '@/components/ui/Button.astro';
+---
+
+<DocsLayout
+    title="Instalación"
+    description="Instala DisChord Code Studio, el editor con el que vas a programar tu bot de Discord en DisChord, y deja listo tu entorno para empezar."
+>
+    <h1>Instalación</h1>
+
+    <!-- The level of the tutorial, with the same sign as in the sidebar. -->
+    <p class="not-prose flex items-center gap-2 text-sm text-muted">
+        <DifficultyIcon level="easy" size={20} />
+        <span>Nivel <strong class="font-pixel text-xs text-fg">sencillo</strong></span>
+    </p>
+
+    <p>
+        Vamos a proceder con la instalación de las herramientas que vamos a usar para programar en DisChord, y que
+        todo funcione como la seda.
+    </p>
+
+    <h2>¿Qué necesito tener instalado?</h2>
+
+    <ChatMessage author="chordi">
+        <p>¡Hola! Antes de empezar, ¿qué tengo que instalar?</p>
+    </ChatMessage>
+
+    <ChatMessage author="ether">
+        <p>
+            Solo una cosa: <strong>DisChord Code Studio</strong>. Es nuestro editor de código, libre y de código
+            abierto, y es con el que vamos a escribir todo el código de DisChord.
+        </p>
+        <p>
+            Lo hemos creado nosotros, así que tenemos libertad total para integrar de forma nativa otras
+            herramientas de DisChord de más bajo nivel, algo que no podríamos hacer con otros editores.
+        </p>
+    </ChatMessage>
+
+    <ChatMessage author="chordi">
+        <p>Beep. Veo que por ahí dicen «IDE» a todas horas... ¿qué significa?</p>
+    </ChatMessage>
+
+    <ChatMessage author="ether">
+        <p>
+            <strong>IDE</strong> son las siglas de <em>Integrated Development Environment</em>: un <strong>entorno de desarrollo integrado</strong>. Es un programa donde escribes tu código y que
+            además trae a mano todo lo que necesitas para trabajar: colores en el código, avisos de errores,
+            autocompletado, un explorador de archivos, una consola...
+        </p>
+        <p>
+            Piensa en él como un procesador de textos, pero hecho para programar. En estos tutoriales, cuando
+            digamos «el IDE», nos referimos a <strong>DisChord Code Studio</strong>.
+        </p>
+        <DocImage
+            src="/images/docs/editor-proyecto-tutobot.png"
+            width={1920}
+            height={1032}
+            alt="DisChord Code Studio con el proyecto TuToBot abierto y ningún archivo seleccionado: el explorador de archivos a la izquierda y la pantalla de bienvenida en el centro"
+            caption="DisChord Code Studio recién abierto en un proyecto: el explorador a la izquierda, el código irá en el centro"
+        />
+
+    </ChatMessage>
+
+    <ChatMessage author="chordi">
+        <p>
+            ¿Y <a href="https://es.wikipedia.org/wiki/Node.js" target="_blank" rel="noopener">NodeJS</a>? ¿Y <a href="https://en.wikipedia.org/wiki/Pnpm" target="_blank" rel="noopener">pnpm</a>?
+        </p>
+    </ChatMessage>
+
+    <ChatMessage author="ether">
+        <p>
+            No tienes que instalarlos a mano: <strong>el editor instala por ti todas las herramientas</strong> que
+            hacen falta. Con instalar DisChord Code Studio, todo queda listo.
+        </p>
+    </ChatMessage>
+
+    <h2>Instálalo</h2>
+
+    <ChatMessage author="ether">
+        <p>
+            La instalación depende de tu sistema (Windows, Linux o macOS), así que tiene su propia página, con
+            los pasos de cada uno.
+        </p>
+        <p>
+            Ve a ella, <strong>sigue los pasos de tu sistema y, cuando termines, vuelve aquí</strong> para seguir
+            con el tutorial:
+        </p>
+        <div class="not-prose">
+            <Button href="/installation" icon="bi-box-arrow-up-right" variant="primary">Ir a la instalación</Button>
+        </div>
+        <div class="not-prose">
+            <Callout
+                kind="info"
+                title="No pierdas el sitio"
+                text="Cuando acabes puedes volver con el botón de atrás del navegador, o desde «Instalación» en el menú de esta documentación."
+            />
+        </div>
+    </ChatMessage>
+
+    <h2>¿Ya lo tienes?</h2>
+
+    <ChatMessage author="chordi">
+        <p>Beep, boop. ¡Hora de programar en Chord! Boop, beep.</p>
+    </ChatMessage>
+
+    <ChatMessage author="ether">
+        <p>¿Programar en Chord? ¿Por qué no iniciamos directamente con DisChord?</p>
+    </ChatMessage>
+
+    <ChatMessage author="chordi">
+        <p>
+            ¡Empezar por DisChord es como construir una casa desde el tejado! Empezaremos a aprender los básico,
+            Chord. Al principio se hace pesado, pero es necesario ¡Y súper útil!
+        </p>
+    </ChatMessage>
+
+    <ChatMessage author="ether">
+        <p>
+            Aprender los fundamentos de la programación «a lo rápido» os ayudará a comprender el lenguaje.
+        </p>
+        <p>Siguiente tutorial:</p>
+        <div class="not-prose">
+            <Button href="/docs/chord" icon="bi-arrow-right" variant="primary">Chord</Button>
+        </div>
+    </ChatMessage>
+</DocsLayout>

@@ -1,0 +1,23 @@
+---
+import TutorialSection from '@/components/docs/TutorialSection.astro';
+import ChatMessage from '@/components/docs/ChatMessage.astro';
+import CodeWindow from '@/components/ui/CodeWindow.astro';
+import { CHORD_BASE, CHORD_INDEX } from '@/data/docs/chord';
+
+const rango = `para (x en rango(5)) {
+    consola.imprimir("Vuelta número: {x}")
+}
+// Imprimirá del 0 al 4`;
+---
+
+<TutorialSection id="bucles-por-rango" index={CHORD_INDEX} base={CHORD_BASE} tutorial="Chord">
+    <ChatMessage author="ether">
+        <p>
+            Se usan cuando quieres repetir algo un número exacto de veces. Usamos <code>rango(n)</code> para
+            decirle a DisChord cuántas vueltas dar.
+        </p>
+        <div class="not-prose">
+            <CodeWindow title="index.chord" lang="chord" code={rango} />
+        </div>
+    </ChatMessage>
+</TutorialSection>

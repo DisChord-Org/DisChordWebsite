@@ -1,0 +1,173 @@
+---
+import TutorialSection from '@/components/docs/TutorialSection.astro';
+import ChatMessage from '@/components/docs/ChatMessage.astro';
+import CodeWindow from '@/components/ui/CodeWindow.astro';
+import { DISCHORD_BASE, DISCHORD_INDEX } from '@/data/docs/dischord';
+
+const base = `nuevo comando NombreDelComando {
+    descripcion "Descripción obligatoria del comando"
+
+    // Cuerpo del comando
+}`;
+
+const propiedades = [
+    {
+        nombre: 'descripcion',
+        tipo: 'Texto',
+        requerido: true,
+        texto: 'Explicación del comando que se muestra en Discord.',
+    },
+    {
+        nombre: 'nsfw',
+        tipo: 'Booleano',
+        defecto: 'falso',
+        texto: 'Restringe la ejecución a canales marcados como +18.',
+    },
+    {
+        nombre: 'integraciones',
+        tipo: 'Lista',
+        defecto: '["Servidor"]',
+        texto: 'Tipos de instalación permitidos ("Servidor", "Usuario").',
+    },
+    {
+        nombre: 'contextos',
+        tipo: 'Lista',
+        defecto: '["Servidor"]',
+        texto: 'Entornos de ejecución permitidos ("Servidor", "DM", "CanalPrivado").',
+    },
+    {
+        nombre: 'servidoresPermitidos',
+        tipo: 'Lista',
+        defecto: 'indefinido',
+        texto: 'Lista de IDs de servidores a los que se limita la disponibilidad del comando.',
+    },
+    {
+        nombre: 'ignorar',
+        tipo: 'Texto',
+        defecto: 'indefinido',
+        texto: 'Desactiva un tipo de ejecución ("Mensajes" o "Slashs").',
+    },
+    {
+        nombre: 'alias',
+        tipo: 'Lista',
+        defecto: 'indefinido',
+        texto: 'Nombres alternativos para ejecutar el comando como mensaje de texto.',
+    },
+];
+
+const variables = [
+    { nombre: 'contexto', texto: 'Objeto principal del evento de Seyfert.', codigo: null },
+    { nombre: 'cliente', texto: 'La instancia activa del bot', codigo: 'contexto.client' },
+    { nombre: 'usuario', texto: 'El autor que ha ejecutado la acción', codigo: 'contexto.author' },
+    { nombre: 'canal', texto: 'El canal donde se ha recibido el mensaje o la interacción.', codigo: null },
+];
+
+const completo = `nuevo comando MiPerfil {
+    descripcion "Muestra el perfil del usuario"
+    nsfw falso
+    alias ["perfil", "userinfo"]
+    contextos ["Servidor", "DM"]
+    integraciones ["Servidor"]
+
+    enviar mensaje {
+        embed {
+            color "Azul"
+            titulo "Perfil de {usuario.nombre}"
+            descripcion "Ejecutado correctamente por el usuario en el canal actual."
+        }
+    }
+}`;
+---
+
+<TutorialSection id="comandos" index={DISCHORD_INDEX} base={DISCHORD_BASE} tutorial="DisChord">
+    <ChatMessage author="ether">
+        <p>
+            Los <strong>Comandos</strong> son las estructuras principales que permiten a los usuarios interactuar
+            con el bot, ya sea mediante mensajes de texto tradicionales o mediante comandos de barra diagonal
+            (slash commands).
+        </p>
+        <p>
+            Se definen utilizando la palabra clave <code>nuevo comando</code> seguida del nombre del comando (en
+            PascalCase). El compilador convierte este nombre automáticamente a formato kebab-case para registrarlo
+            en Discord.
+        </p>
+        <div class="not-prose">
+            <CodeWindow title="index.chord" lang="chord" code={base} />
+        </div>
+    </ChatMessage>
+
+    <ChatMessage author="ether" continued>
+        <p><strong>Un comando por fichero</strong></p>
+        <p>
+            Cada archivo <code>.chord</code> solo puede contener <strong>un</strong> comando (o un evento). Lo
+            recomendable es seguir la estructura que genera el IDE: los comandos en <code>/src/comandos</code>,
+            los eventos en <code>/src/eventos</code> y los componentes en <code>/src/componentes</code>. Desde la
+            1.9 no es solo una recomendación: si un comando o un evento no está en su carpeta, el compilador da
+            error.
+        </p>
+        <p>
+            Dentro de un comando o evento no puedes declarar una variable con un nombre que ya define (por
+            ejemplo <code>var usuario es 1</code> en un comando, o <code>var mensaje es 1</code> en <code>mensajeCreado</code>): el compilador da error.
+        </p>
+        <p>
+            Además, <code>enviar mensaje</code> solo se puede escribir dentro de un comando o de un evento. Si lo
+            pones fuera, el compilador te dará un error.
+        </p>
+    </ChatMessage>
+
+    <ChatMessage author="ether" continued>
+        <p><strong>Propiedades de configuración</strong></p>
+        <p>
+            Dentro del bloque del comando se pueden especificar las siguientes opciones de configuración. Se
+            escriben una por línea, sin <code>;</code>, y el cuerpo del comando va después de una <strong>línea en blanco</strong>:
+        </p>
+        <ul>
+            {
+                propiedades.map((propiedad) => (
+                    <li>
+                        <code>{propiedad.nombre}</code> :: <em>{propiedad.tipo}</em> ::{' '} <strong>{propiedad.requerido ? 'Requerido' : 'Opcional'}</strong>
+                        <p>
+                            {propiedad.defecto && (
+                                <>
+                                    Valor por defecto: <code>{propiedad.defecto}</code>
+                                    <br />
+                                </>
+                            )}
+                            {propiedad.texto}
+                        </p>
+                    </li>
+                ))
+            }
+        </ul>
+    </ChatMessage>
+
+    <ChatMessage author="ether" continued>
+        <p><strong>Variables de entorno inyectadas</strong></p>
+        <p>
+            Al ejecutarse el cuerpo de un comando, DisChord inyecta automáticamente en el ámbito local (scope) las
+            siguientes variables de contexto:
+        </p>
+        <ul>
+            {
+                variables.map((variable) => (
+                    <li>
+                        <code>{variable.nombre}</code> :: {variable.texto}
+                        {variable.codigo && (
+                            <>
+                                {' '}
+                                (<code>{variable.codigo}</code>).
+                            </>
+                        )}
+                    </li>
+                ))
+            }
+        </ul>
+    </ChatMessage>
+
+    <ChatMessage author="ether" continued>
+        <p><strong>Ejemplo completo</strong></p>
+        <div class="not-prose">
+            <CodeWindow title="index.chord" lang="chord" code={completo} />
+        </div>
+    </ChatMessage>
+</TutorialSection>

@@ -1,0 +1,32 @@
+---
+interface Props {
+    class?: string;
+    /** Makes "Dis" and "Chord" float separately, out of phase. */
+    float?: boolean;
+}
+
+const { class: className, float = false } = Astro.props;
+---
+
+<span class:list={['font-pixel', className]}><span class:list={[float && 'wm-float']}>Dis</span><span class:list={['text-accent-light', float && 'wm-float wm-float-b']}>Chord</span></span>
+
+<style>
+    @media (prefers-reduced-motion: no-preference) {
+        .wm-float {
+            display: inline-block;
+            animation: wm-float 3.2s steps(8) infinite alternate;
+        }
+        /* Half a cycle behind, so one part rises while the other sinks. */
+        .wm-float-b {
+            animation-delay: -3.2s;
+        }
+        @keyframes wm-float {
+            from {
+                transform: translateY(0);
+            }
+            to {
+                transform: translateY(-8px);
+            }
+        }
+    }
+</style>

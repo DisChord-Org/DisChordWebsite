@@ -1,0 +1,119 @@
+---
+import Icon from '@/components/ui/Icon.astro';
+---
+
+<!--
+    The end of a page: how many times it was opened and a like. The views count once for each
+    browser session; the like asks for a login, and each person can give one to each page.
+    Nothing is shown if the server does not answer (a copy of the website with no server).
+-->
+<div data-engagement hidden class="mt-12 flex flex-wrap items-center gap-x-5 gap-y-3 text-sm text-muted">
+    <span class="flex items-center gap-2" title="Veces que se ha abierto esta página">
+        <Icon name="bi-eye-fill" class="text-[13px]" />
+        <span data-engagement-views>0</span> <span data-engagement-views-label>visitas</span>
+    </span>
+
+    <button
+        type="button"
+        data-engagement-like
+        aria-pressed="false"
+        class="engagement-like flex cursor-pointer items-center gap-2 border-2 border-line-strong px-3 py-1 font-pixel text-xs transition-colors hover:border-accent hover:text-fg"
+    >
+        <Icon name="bi-heart" class="engagement-heart text-[13px]" />
+        <span data-engagement-like-label>Me gusta</span>
+        <span data-engagement-likes class="text-muted">0</span>
+    </button>
+</div>
+
+<script>
+    import { currentPath, getMe } from '@/lib/session';
+
+    const box = document.querySelector<HTMLElement>('[data-engagement]');
+
+    interface Stats {
+        views: number;
+        likes: number;
+        liked: boolean;
+    }
+
+    if (box) {
+        const path = currentPath();
+        const views = box.querySelector<HTMLElement>('[data-engagement-views]')!;
+        const viewsLabel = box.querySelector<HTMLElement>('[data-engagement-views-label]')!;
+        const button = box.querySelector<HTMLButtonElement>('[data-engagement-like]')!;
+        const likes = box.querySelector<HTMLElement>('[data-engagement-likes]')!;
+        const heart = box.querySelector<HTMLElement>('.engagement-heart')!;
+        const likeLabel = box.querySelector<HTMLElement>('[data-engagement-like-label]')!;
+
+        const call = async (action?: 'view' | 'like' | 'unlike'): Promise<Stats | undefined> => {
+            try {
+                const response = action
+                    ? await fetch('/api/page', {
+                          method: 'POST',
+                          credentials: 'same-origin',
+                          headers: { 'Content-Type': 'application/json' },
+                          body: JSON.stringify({ path, action }),
+                      })
+                    : await fetch(`/api/page?path=${encodeURIComponent(path)}`, { credentials: 'same-origin' });
+                return response.ok ? ((await response.json()) as Stats) : undefined;
+            } catch {
+                return undefined;
+            }
+        };
+
+        const paint = (stats: Stats) => {
+            box.hidden = false;
+            views.textContent = new Intl.NumberFormat('es').format(stats.views);
+            viewsLabel.textContent = stats.views === 1 ? 'visita' : 'visitas';
+            likes.textContent = String(stats.likes);
+            button.setAttribute('aria-pressed', String(stats.liked));
+            button.classList.toggle('is-liked', stats.liked);
+            heart.className = `bi ${stats.liked ? 'bi-heart-fill' : 'bi-heart'} engagement-heart text-[13px]`;
+            likeLabel.textContent = stats.liked ? 'Te gusta' : 'Me gusta';
+        };
+
+        let current: Stats | undefined;
+        let loggedIn = false;
+
+        (async () => {
+            // A visit counts once in each browser session, not every time the page is shown again.
+            const key = `visited:${path}`;
+            let seen = false;
+            try {
+                seen = sessionStorage.getItem(key) === '1';
+                sessionStorage.setItem(key, '1');
+            } catch {
+                // without storage, it counts every time
+            }
+
+            const [me, stats] = await Promise.all([getMe(), call(seen ? undefined : 'view')]);
+            loggedIn = Boolean(me.user);
+            current = stats ?? (await call());
+            if (current) paint(current);
+        })();
+
+        button.addEventListener('click', async () => {
+            if (!loggedIn) {
+                // A like is a person's: log in first, and come back to this page.
+                location.href = `/api/auth/login?next=${encodeURIComponent(path)}`;
+                return;
+            }
+            if (!current) return;
+            const next = await call(current.liked ? 'unlike' : 'like');
+            if (next) {
+                current = next;
+                paint(next);
+            }
+        });
+    }
+</script>
+
+<style is:global>
+    .engagement-like.is-liked {
+        border-color: var(--color-accent);
+        color: var(--color-fg);
+    }
+    .engagement-like.is-liked .engagement-heart {
+        color: #f43f5e;
+    }
+</style>

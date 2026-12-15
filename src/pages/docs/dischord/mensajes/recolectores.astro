@@ -1,0 +1,125 @@
+---
+import TutorialSection from '@/components/docs/TutorialSection.astro';
+import ChatMessage from '@/components/docs/ChatMessage.astro';
+import CodeWindow from '@/components/ui/CodeWindow.astro';
+import { DISCHORD_BASE, DISCHORD_INDEX } from '@/data/docs/dischord';
+
+const basico = `funcion alPulsarMiId (interaccion, cliente) {
+    imprimir("Se ha pulsado el boton con id miid")
+}
+
+nuevo recolector variableMensaje {
+    alPulsarId {
+        miid alPulsarMiId
+    }
+}`;
+
+const opciones = [
+    {
+        titulo: 'Control de Id\'s',
+        opcion: 'alPulsarId',
+        requerido: true,
+        tipo: 'Bloque',
+        texto: 'Mapea las id de los botones con el bloque de código que se ejecutará al ser pulsados.',
+    },
+    {
+        titulo: 'Filtros',
+        opcion: 'filtro',
+        requerido: false,
+        tipo: 'Expresión',
+        defecto: 'interaccion.user.id === contexto.author.id',
+        texto: 'Condición para permitir la interacción (por defecto, solo el autor del comando).',
+    },
+    {
+        titulo: 'Tiempo',
+        opcion: 'tiempo',
+        requerido: false,
+        tipo: 'Número',
+        defecto: '60000',
+        nota: '1 minuto',
+        texto: 'Tiempo de vida del recolector expresado en milisegundos.',
+    },
+];
+
+const ejemplo = `funcion alPulsarFuego (interaccion, cliente) {
+    imprimir("¡El botón 'btn_fuego' ha sido pulsado!")
+}
+
+nuevo comando HolaMundo {
+    descripcion "Ejemplo de botón con recolector"
+
+    var msg es enviar mensaje {
+        embed {
+            descripcion "Haz clic en el botón de abajo:"
+        }
+        boton {
+            id "btn_fuego"
+            etiqueta "Púlsame"
+            emoji "🔥"
+            estilo "azul"
+        }
+    }
+
+    nuevo recolector msg {
+        tiempo 30000
+
+        alPulsarId {
+            btn_fuego alPulsarFuego
+        }
+    }
+}`;
+---
+
+<TutorialSection id="recolectores" index={DISCHORD_INDEX} base={DISCHORD_BASE} tutorial="DisChord">
+    <ChatMessage author="ether">
+        <p>
+            Un <strong>Recolector</strong> permite escuchar y gestionar las interacciones de los usuarios con los
+            componentes de un mensaje (como botones) durante un periodo de tiempo determinado.
+        </p>
+        <p>Se vincula directamente a una variable de mensaje guardada previamente.</p>
+    </ChatMessage>
+
+    <ChatMessage author="ether" continued>
+        <p>
+            Para crear un recolector se utiliza la instrucción <code>nuevo recolector</code> seguida de la variable
+            del mensaje a escuchar:
+        </p>
+        <div class="not-prose">
+            <CodeWindow title="index.chord" lang="chord" code={basico} />
+        </div>
+    </ChatMessage>
+
+    <ChatMessage author="ether" continued>
+        <p><strong>Propiedades y métodos</strong></p>
+        <ol>
+            {
+                opciones.map((opcion) => (
+                    <li>
+                        <strong>{opcion.titulo}</strong>
+                        <p>
+                            Opción: <code>{opcion.opcion}</code> ({opcion.requerido ? 'Requerido' : 'Opcional'})
+                            <br />
+                            Tipo: {opcion.tipo}
+                            {opcion.defecto && (
+                                <>
+                                    <br />
+                                    Por defecto: <code>{opcion.defecto}</code>
+                                    {opcion.nota && <> ({opcion.nota})</>}
+                                </>
+                            )}
+                            <br />
+                            {opcion.texto}
+                        </p>
+                    </li>
+                ))
+            }
+        </ol>
+    </ChatMessage>
+
+    <ChatMessage author="ether" continued>
+        <p><strong>Ejemplo</strong></p>
+        <div class="not-prose">
+            <CodeWindow title="index.chord" lang="chord" code={ejemplo} />
+        </div>
+    </ChatMessage>
+</TutorialSection>

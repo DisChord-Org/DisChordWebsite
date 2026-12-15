@@ -1,0 +1,62 @@
+---
+import Base from './Base.astro';
+import DocsNav from '@/components/docs/DocsNav.astro';
+import DocsOutline from '@/components/docs/DocsOutline.astro';
+import { outlineFallback } from '@/data/docs/sets';
+import DocsPager from '@/components/docs/DocsPager.astro';
+import '@/styles/prose.css';
+
+interface Props {
+    title: string;
+    description?: string;
+    /** A placeholder page ("próximamente" / "en preparación"): kept out of the search engines. */
+    noindex?: boolean;
+}
+
+const { title, description, noindex: placeholder = false } = Astro.props;
+const pathname = Astro.url.pathname;
+// The pages written to try the components, and the ones that are not written yet, are not for the
+// search engines.
+const noindex = placeholder || ['/docs/components', '/docs/chat'].includes(pathname.replace(/\/$/, ''));
+// Search engines cut titles at about 60 characters: when "Documentación" would push it past that,
+// it goes, and the name of the tutorial and the site stay.
+const fullTitle = `${title} · Documentación · DisChord`;
+const pageTitle = fullTitle.length > 62 ? `${title} · DisChord` : fullTitle;
+import DocsProgress from '@/components/docs/DocsProgress.astro';
+import DocsEngagement from '@/components/docs/DocsEngagement.astro';
+import DocsReadingMeter from '@/components/docs/DocsReadingMeter.astro';
+---
+
+<Base
+    title={pageTitle}
+    description={description ?? `${title}: documentación de DisChord, el lenguaje en español para crear bots de Discord.`}
+    banner="docs"
+    type="article"
+    noindex={noindex}
+>
+    <main class="mx-auto grid max-w-7xl gap-x-10 px-6 pb-24 pt-28 lg:pl-10 lg:grid-cols-[15rem_minmax(0,1fr)] xl:grid-cols-[15rem_minmax(0,1fr)_14rem]">
+        <!-- Sidebar: always visible on wide screens, a folded menu on small ones. -->
+        <div class="lg:sticky lg:top-24 lg:max-h-[calc(100dvh-7rem)] lg:-ml-10 lg:self-start lg:overflow-y-auto lg:pl-10 lg:pr-2">
+            <details class="mb-8 border-2 border-line-strong bg-bg-soft lg:hidden">
+                <summary class="cursor-pointer p-3 font-pixel text-sm">Menú de la documentación</summary>
+                <div class="border-t-2 border-line-strong p-4"><DocsNav pathname={pathname} /></div>
+            </details>
+            <div class="hidden lg:block"><DocsNav pathname={pathname} /></div>
+        </div>
+
+        <article class="min-w-0 max-w-3xl">
+            <div class="prose-docs" data-doc-content>
+                <slot />
+            </div>
+            <DocsEngagement />
+            <DocsProgress />
+            <DocsReadingMeter />
+            <DocsPager pathname={pathname} />
+        </article>
+
+        <!-- The minimap of the page, only where there is room. -->
+        <div class="hidden xl:block xl:sticky xl:top-24 xl:max-h-[calc(100dvh-7rem)] xl:self-start xl:overflow-y-auto">
+            <DocsOutline current={pathname.replace(/\/$/, '') || '/'} fallback={outlineFallback(pathname)} />
+        </div>
+    </main>
+</Base>

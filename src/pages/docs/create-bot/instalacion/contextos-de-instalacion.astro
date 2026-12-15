@@ -1,0 +1,38 @@
+---
+import TutorialSection from '@/components/docs/TutorialSection.astro';
+import ChatMessage from '@/components/docs/ChatMessage.astro';
+import { CREATE_BOT_BASE, CREATE_BOT_INDEX } from '@/data/docs/create-bot';
+---
+
+<TutorialSection id="contextos-de-instalacion" index={CREATE_BOT_INDEX} base={CREATE_BOT_BASE} tutorial="Crear bot">
+    <ChatMessage author="ether">
+        <p>
+            Una vez que has definido tu Aplicación, debes decidir en qué lugares podrá habitar tu bot. Imagina que
+            Discord te pregunta: «¿Dónde quieres que este bot trabaje?».
+        </p>
+        <p>Existen dos contextos principales:</p>
+    </ChatMessage>
+
+    <ChatMessage author="ether" continued>
+        <ol>
+            <li>
+                <strong>Instalación de Servidor (Guild Install)</strong>
+                <p>
+                    Es el método clásico. Al seleccionar esta opción, el bot se instala en un Servidor de Discord
+                    específico. El bot aparecerá en la lista de usuarios del servidor (a la derecha). Así, el bot
+                    puede leer los canales, ver a los miembros y responder mensajes dentro de ese servidor concreto.
+                </p>
+            </li>
+            <li>
+                <strong>Instalación de Usuarios (User Install)</strong>
+                <p>
+                    Esta es una función más moderna. Permite que un usuario «se lleve al bot puesto» a cualquier
+                    parte. El bot se vincula a la cuenta del usuario, no a un servidor. Así, el usuario puede usar
+                    los comandos del bot en sus mensajes directos o incluso en otros servidores donde el bot no está
+                    físicamente instalado (usando comandos de aplicación). Es ideal para herramientas personales,
+                    juegos individuales o traductores que el usuario quiera usar en cualquier chat.
+                </p>
+            </li>
+        </ol>
+    </ChatMessage>
+</TutorialSection>

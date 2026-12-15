@@ -1,0 +1,137 @@
+---
+import Section from '@/components/layout/Section.astro';
+import SectionHeading from '@/components/layout/SectionHeading.astro';
+import { TESTIMONIALS } from '@/data/testimonials';
+---
+
+<Section width="wide" spacing="loose">
+    <SectionHeading title="Quién lo usa" />
+
+    <!-- Masonry with CSS columns: each one keeps its natural height, so any number of them fits. -->
+    <div class="quotes mt-12">
+        {
+            TESTIMONIALS.map((t) => (
+                <figure class="quote">
+                    <div class:list={['quote-avatar', t.decoration && 'has-decoration']}>
+                        <img src={t.avatar} alt="" width="80" height="80" loading="lazy" decoding="async" />
+                        {
+                            t.decoration &&
+                                (t.decorationFrames ? (
+                                    <span
+                                        class="quote-pixel-decoration"
+                                        aria-hidden="true"
+                                        style={`background-image: url(${t.decoration}); --frames: ${t.decorationFrames}`}
+                                    />
+                                ) : (
+                                    <img class="quote-decoration" src={t.decoration} alt="" width="288" height="288" loading="lazy" decoding="async" />
+                                ))
+                        }
+                    </div>
+                    <div class="min-w-0 flex-1">
+                        <figcaption class="mb-1 flex flex-wrap items-baseline gap-x-3">
+                            <span class="font-pixel text-sm text-accent-light">{t.username}</span>
+                            <span class="text-xs text-muted">{t.role}</span>
+                        </figcaption>
+                        <blockquote class="text-fg">
+                            <p>«{t.comment}»</p>
+                        </blockquote>
+                    </div>
+                </figure>
+            ))
+        }
+    </div>
+</Section>
+
+<style>
+    .quotes {
+        column-gap: 2.5rem;
+        columns: 1;
+    }
+    @media (min-width: 40rem) {
+        .quotes {
+            columns: 2;
+        }
+    }
+    @media (min-width: 64rem) {
+        .quotes {
+            columns: 3;
+        }
+    }
+
+    .quote {
+        display: flex;
+        gap: 0.9rem;
+        break-inside: avoid;
+        margin: 0 0 2.25rem;
+        padding-left: 0.375rem;
+    }
+
+    /* Same tile as the chat of the docs. */
+    .quote-avatar {
+        position: relative;
+        flex: none;
+        width: 2.75rem;
+        height: 2.75rem;
+        border: 2px solid var(--color-line-strong);
+        background: var(--color-bg-soft);
+    }
+    /* The avatar grows a little under the pointer, in steps like the rest (same as the chat of the docs).
+       The decoration grows with it, as it is inside. */
+    .quote-avatar {
+        transition: transform 0.15s steps(3);
+    }
+    .quote-avatar:hover {
+        transform: scale(1.12);
+        z-index: 2;
+    }
+    @media (prefers-reduced-motion: reduce) {
+        .quote-avatar {
+            transition: none;
+        }
+    }
+    .quote-avatar > img:first-child {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+    /* A Discord decoration is 1.2x the avatar, centered, and must not be cropped. */
+    .quote-avatar.has-decoration {
+        border-color: transparent;
+        background: none;
+    }
+    /* A pixel-art decoration (a strip of frames), the same as in the chat of the docs: 28 cells of
+       2px over the 22 of the avatar, stepping through the frames like everything else here. */
+    .quote-pixel-decoration {
+        position: absolute;
+        inset: -0.375rem;
+        z-index: 1;
+        width: 3.5rem;
+        height: 3.5rem;
+        background-repeat: no-repeat;
+        background-size: calc(var(--frames) * 3.5rem) 3.5rem;
+        image-rendering: pixelated;
+        pointer-events: none;
+        animation: quote-decoration 0.8s steps(var(--frames)) infinite;
+    }
+    @keyframes quote-decoration {
+        to {
+            background-position-x: calc(var(--frames) * -3.5rem);
+        }
+    }
+    @media (prefers-reduced-motion: reduce) {
+        .quote-pixel-decoration {
+            animation: none;
+        }
+    }
+    .quote-decoration {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: 120%;
+        height: 120%;
+        max-width: none;
+        transform: translate(-50%, -50%);
+        pointer-events: none;
+    }
+</style>

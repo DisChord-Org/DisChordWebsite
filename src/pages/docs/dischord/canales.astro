@@ -1,0 +1,121 @@
+---
+import TutorialSection from '@/components/docs/TutorialSection.astro';
+import ChatMessage from '@/components/docs/ChatMessage.astro';
+import CodeWindow from '@/components/ui/CodeWindow.astro';
+import Callout from '@/components/ui/Callout.astro';
+import { DISCHORD_BASE, DISCHORD_INDEX } from '@/data/docs/dischord';
+
+const ejemplo = `nuevo comando CrearAvisos {
+    descripcion "Crea un canal de avisos"
+
+    var avisos es crear canal {
+        nombre "avisos"
+        tipo "texto"
+    }
+
+    enviar mensaje {
+        contenido "Canal creado."
+    }
+}`;
+
+const bloques = [
+    { bloque: 'crear canal', texto: 'Crea un canal nuevo y devuelve el canal creado.' },
+    { bloque: 'editar canal', texto: 'Cambia el nombre, el tema u otras propiedades de un canal.' },
+    { bloque: 'borrar canal', texto: 'Elimina un canal.' },
+    { bloque: 'obtener canal', texto: 'Devuelve un canal a partir de su ID.' },
+    { bloque: 'listar canales', texto: 'Devuelve la lista de canales del servidor.' },
+];
+
+const propiedades = [
+    { nombre: 'nombre', texto: 'El nombre del canal.' },
+    { nombre: 'tema', texto: 'El tema (descripción) del canal.' },
+    { nombre: 'tipo', texto: 'El tipo del canal, como número de Discord (no como el texto «voz»).' },
+    { nombre: 'categoria', texto: 'La categoría a la que pertenece.' },
+    { nombre: 'posicion', texto: 'Su posición en la lista de canales.' },
+    { nombre: 'modoLento', texto: 'Los segundos de modo lento.' },
+    { nombre: 'limiteUsuarios', texto: 'El límite de usuarios (canales de voz).' },
+    { nombre: 'servidor', texto: 'El servidor al que pertenece.' },
+    { nombre: 'ultimoMensaje', texto: 'El último mensaje enviado en el canal.' },
+    { nombre: 'mencion', texto: 'La mención del canal, lista para escribirla en un mensaje.' },
+    { nombre: 'enlace', texto: 'El enlace directo al canal.' },
+    { nombre: 'creadoEn', texto: 'La fecha de creación.' },
+    { nombre: 'id', texto: 'La ID del canal.' },
+    { nombre: 'nsfw', texto: 'Si el canal es solo para mayores de edad.' },
+    { nombre: 'bitrate', texto: 'La calidad de audio (canales de voz).' },
+];
+---
+
+<TutorialSection id="canales" index={DISCHORD_INDEX} base={DISCHORD_BASE} tutorial="DisChord">
+    <ChatMessage author="ether">
+        <p>
+            Tu bot también puede gestionar los <strong>canales</strong> del servidor: crearlos, editarlos,
+            borrarlos, obtenerlos y listarlos. Cada acción es un bloque, con una propiedad por línea:
+        </p>
+        <ul>
+            {
+                bloques.map((b) => (
+                    <li>
+                        <code>{b.bloque}</code>: {b.texto}
+                    </li>
+                ))
+            }
+        </ul>
+        <div class="not-prose">
+            <CodeWindow title="index.chord" lang="chord" code={ejemplo} />
+        </div>
+    </ChatMessage>
+
+    <ChatMessage author="ether" continued>
+        <p><strong>Reglas generales</strong></p>
+        <ul>
+            <li>Un bloque se escribe como <code>verbo objeto {'{'} … {'}'}</code>, sin <code>;</code> ni comas, y las propiedades pueden ir en cualquier orden.</li>
+            <li>Solo funcionan dentro de un comando o de un evento, no en el nivel superior.</li>
+            <li>Las acciones que escriben (<code>crear</code>, <code>editar</code> y <code>borrar</code>) no pueden ir dentro de un bucle <code>para</code>.</li>
+            <li>Una propiedad que no existe es un error de compilación.</li>
+        </ul>
+    </ChatMessage>
+
+    <ChatMessage author="ether" continued>
+        <p><strong>Propiedades de un canal obtenido</strong></p>
+        <p>
+            Cuando guardas un canal en una variable (por ejemplo con <code>crear canal</code> u <code>obtener canal</code>), puedes leer estas propiedades con un punto, como <code>info.nombre</code>:
+        </p>
+        <ul>
+            {
+                propiedades.map((p) => (
+                    <li>
+                        <code>{p.nombre}</code>: {p.texto}
+                    </li>
+                ))
+            }
+        </ul>
+    </ChatMessage>
+
+    <ChatMessage author="ether" continued>
+        <p><strong>Permisos y límites</strong></p>
+        <ul>
+            <li>
+                <code>crear</code>, <code>editar</code> y <code>borrar</code> solo funcionan en servidores, y
+                quien ejecuta el comando necesita el permiso <strong>Gestionar canales</strong>.
+            </li>
+            <li>
+                <code>obtener</code> y <code>listar</code> no piden permiso de gestión: solo devuelven lo que
+                quien ejecuta el comando puede ver.
+            </li>
+            <li>
+                <code>editar</code> y <code>borrar</code> solo actúan sobre canales del servidor donde se
+                ejecuta el comando.
+            </li>
+            <li>
+                En un evento no se puede crear en <code>canalCreado</code>, editar en <code>canalActualizado</code> ni borrar en <code>canalBorrado</code>: es un error de compilación.
+            </li>
+        </ul>
+        <div class="not-prose">
+            <Callout
+                kind="info"
+                title="Cuota por servidor"
+                text="Cada 10 minutos y por servidor: 10 creaciones, 10 ediciones y 5 borrados. El límite sube conforme el bot está en más servidores (hasta ×8). Al pasarte, la ejecución da error."
+            />
+        </div>
+    </ChatMessage>
+</TutorialSection>

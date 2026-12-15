@@ -1,0 +1,50 @@
+---
+import TutorialSection from '@/components/docs/TutorialSection.astro';
+import ChatMessage from '@/components/docs/ChatMessage.astro';
+import CodeWindow from '@/components/ui/CodeWindow.astro';
+import { TYPING_BASE, TYPING_INDEX } from '@/data/docs/typing';
+
+const cargar = `@asincrono funcion cargar(id tipo numero) -> numero {
+    devolver id
+}
+
+var n tipo numero es cargar(1)   // n es un numero, no una Promesa`;
+
+const error = `var t tipo texto es cargar(1)   // error: cargar devuelve numero`;
+---
+
+<TutorialSection id="que-es-una-promesa" index={TYPING_INDEX} base={TYPING_BASE} tutorial="Tipado">
+    <ChatMessage author="ether">
+        <p>
+            Una <code>Promesa</code> representa un valor que todavía no está listo pero que llegará más tarde. Es el
+            resultado de una operación asíncrona.
+        </p>
+        <p>
+            DisChord espera por ti a que la promesa termine y te da el valor ya resuelto. Por eso el tipo que ves es
+            el del valor, no <code>Promesa</code>:
+        </p>
+        <div class="not-prose">
+            <CodeWindow title="index.chord" lang="chord" code={cargar} />
+        </div>
+        <p>Si lo anotas con otro tipo, el compilador te avisa:</p>
+        <div class="not-prose">
+            <CodeWindow title="index.chord" lang="chord" code={error} />
+        </div>
+        <p>
+            <code>Promesa</code> existe como tipo (<a href="/docs/typing/clases/clases-con-anotacion">6.1</a>), pero
+            rara vez lo escribirás: el compilador ya trabaja con el valor que contiene.
+        </p>
+    </ChatMessage>
+
+    <ChatMessage author="chordi">
+        <p>una promesa que se cumple sola. ojalá las mías, beep</p>
+    </ChatMessage>
+
+    <ChatMessage author="claude">
+        <p>
+            Piénsalo como un pedido: la <code>Promesa</code> es el resguardo («llegará más tarde»), y el valor, el
+            paquete. DisChord espera por ti a que llegue y te entrega directamente el paquete, que es lo que
+            guardas en la variable.
+        </p>
+    </ChatMessage>
+</TutorialSection>

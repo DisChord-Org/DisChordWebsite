@@ -1,0 +1,109 @@
+---
+import Ghost from './Ghost.astro';
+import GhostInteraction from './GhostInteraction.astro';
+import PixelRects from '@/components/pixel/PixelRects.astro';
+import { buildScene, HORIZON, SCENE_H, SCENE_W } from '@/lib/pixel/scene';
+
+const scene = buildScene();
+---
+
+<svg
+    class="pixelated pointer-events-none absolute bottom-0 left-1/2 aspect-[160/56] w-[max(100%,480px)] -translate-x-1/2 md:w-[max(100%,960px)]"
+    viewBox={`0 8 ${SCENE_W} ${SCENE_H - 8}`}
+    preserveAspectRatio="xMidYMax meet"
+    aria-hidden="true"
+>
+    <defs>
+        <clipPath id="above-horizon">
+            <rect x="0" y="0" width={SCENE_W} height={HORIZON} />
+        </clipPath>
+        <clipPath id="reflection-reveal">
+            <rect class="reflection-reveal" x="0" y={HORIZON + 1} width={SCENE_W} height="13" />
+        </clipPath>
+    </defs>
+    <PixelRects rects={scene.far} />
+    <PixelRects rects={scene.stars[0]} class="twinkle" />
+    <PixelRects rects={scene.stars[1]} class="twinkle scene-alt" />
+    <PixelRects rects={scene.ground} />
+    <g clip-path="url(#reflection-reveal)">
+        <PixelRects rects={scene.reflection[0]} class="shimmer" />
+        <PixelRects rects={scene.reflection[1]} class="shimmer scene-alt" />
+    </g>
+    <PixelRects rects={scene.rays[0]} class="flicker" />
+    <PixelRects rects={scene.rays[1]} class="flicker scene-alt" />
+    <g clip-path="url(#above-horizon)">
+        <g class="sun-rise">
+            <PixelRects rects={scene.sun} class="sun-bob" />
+        </g>
+    </g>
+    <PixelRects rects={scene.clouds} />
+    <PixelRects rects={scene.hills} />
+    <!--
+        Its patrol covers cells 20 to 132. The scene is at least 480px wide (3px per cell) below md
+        and 960px from md, so at 375px cells 17-142 are on screen and at 768px cells 16-144.
+    -->
+    <Ghost x={20} />
+</svg>
+<GhostInteraction />
+
+<style is:global>
+    /*
+     * Everything below is stepped, never eased: that is what keeps it reading as pixel art.
+     * The twinkle and the "alt" swap are shared with the 404, in global.css.
+     */
+    @media (prefers-reduced-motion: no-preference) {
+        /* The sun climbs from behind the horizon on load, then sinks and rises by one pixel. */
+        .sun-rise {
+            animation: rise 2.4s steps(22) both;
+        }
+        .sun-bob {
+            animation: bob 3s steps(1) 2.4s infinite;
+        }
+        /* The reflection is uncovered top to bottom while the sun climbs. */
+        .reflection-reveal {
+            animation: reveal 2.4s steps(12) both;
+        }
+        @keyframes reveal {
+            from {
+                height: 0;
+            }
+            to {
+                height: 13px;
+            }
+        }
+        @keyframes rise {
+            from {
+                transform: translateY(22px);
+            }
+            to {
+                transform: translateY(0);
+            }
+        }
+        @keyframes bob {
+            0%,
+            50% {
+                transform: translateY(0);
+            }
+            51%,
+            100% {
+                transform: translateY(1px);
+            }
+        }
+
+        /* Odd and even rays swap places, so the sun seems to pulse. */
+        /* Hidden until the sun is up; the animation takes over after its delay. */
+        .flicker {
+            opacity: 0;
+            animation: on-off 1.2s steps(1) 2.4s infinite;
+        }
+        .flicker.scene-alt {
+            animation-name: off-on;
+        }
+        .shimmer {
+            animation: on-off 1.6s steps(1) infinite;
+        }
+        .shimmer.scene-alt {
+            animation-name: off-on;
+        }
+    }
+</style>

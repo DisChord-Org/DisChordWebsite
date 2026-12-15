@@ -1,0 +1,194 @@
+---
+import Wordmark from './Wordmark.astro';
+import Icon from '@/components/ui/Icon.astro';
+import PixelSprite from '@/components/pixel/PixelSprite.astro';
+import { SITE } from '@/data/site';
+import { GHOST, MASCOT_PALETTE } from '@/lib/pixel/mascots';
+
+/*
+ * The footer: who we are, where everything is, and the way to the community. Under it, a strip with
+ * the ground of the home and the little ghost walking on it, as a goodbye.
+ */
+interface FooterLink {
+    label: string;
+    href: string;
+    icon?: string;
+    external?: boolean;
+}
+
+const columns: { title: string; links: FooterLink[] }[] = [
+    {
+        title: 'Aprende',
+        links: [
+            { label: 'Introducción', href: '/docs' },
+            { label: 'Instalación', href: '/installation' },
+            { label: 'Chord', href: '/docs/chord' },
+            { label: 'Crear bot', href: '/docs/create-bot' },
+            { label: 'DisChord', href: '/docs/dischord' },
+            { label: 'Tipado', href: '/docs/typing' },
+        ],
+    },
+    {
+        title: 'Comunidad',
+        links: [
+            { label: 'Servidor de Discord', href: SITE.supportUrl, icon: 'bi-discord', external: true },
+            { label: 'Foro de la comunidad', href: SITE.communityUrl, icon: 'bi-chat-square-text', external: true },
+            { label: 'Soporte', href: '/docs/support' },
+            { label: 'GitHub', href: SITE.orgUrl, icon: 'bi-github', external: true },
+        ],
+    },
+    {
+        title: 'Legal',
+        links: [
+            { label: 'Términos del servicio', href: '/terminos' },
+            { label: 'Política de privacidad', href: '/privacidad' },
+        ],
+    },
+];
+
+const year = new Date().getFullYear();
+---
+
+<footer class="mt-8 border-t-2 border-line-strong bg-bg-soft">
+    <div class="mx-auto grid max-w-5xl gap-12 px-6 pb-12 pt-14 md:grid-cols-[1.4fr_1fr_1fr_1fr]">
+        <div class="flex flex-col gap-4">
+            <a href="/" aria-label="DisChord, inicio" class="inline-flex items-center gap-2.5 text-2xl">
+                <img src="/favicon.svg" alt="" width="28" height="28" class="shrink-0" />
+                <Wordmark />
+            </a>
+            <p class="max-w-xs text-sm leading-relaxed text-muted">
+                Crea bots de Discord escribiendo casi como hablas. Un lenguaje y un compilador en español.
+            </p>
+            <div class="mt-1 flex gap-3">
+                <a
+                    href={SITE.supportUrl}
+                    target="_blank"
+                    rel="noopener"
+                    aria-label="Servidor de Discord"
+                    class="footer-social"
+                >
+                    <Icon name="bi-discord" />
+                </a>
+                <a href={SITE.orgUrl} target="_blank" rel="noopener" aria-label="GitHub" class="footer-social">
+                    <Icon name="bi-github" />
+                </a>
+            </div>
+        </div>
+
+        {
+            columns.map((column) => (
+                <nav aria-label={column.title}>
+                    <p class="mb-4 font-pixel text-[11px] uppercase tracking-widest text-muted">{column.title}</p>
+                    <ul class="flex flex-col gap-2.5 text-sm">
+                        {column.links.map((link) => (
+                            <li>
+                                <a
+                                    href={link.href}
+                                    target={link.external ? '_blank' : undefined}
+                                    rel={link.external ? 'noopener' : undefined}
+                                    class="footer-link"
+                                >
+                                    {link.icon && <Icon name={link.icon} class="text-[13px]" />}
+                                    {link.label}
+                                </a>
+                            </li>
+                        ))}
+                    </ul>
+                </nav>
+            ))
+        }
+    </div>
+
+    <!-- The ground, with the ghost walking on it. -->
+    <div class="footer-ground" aria-hidden="true">
+        <svg class="footer-ghost pixelated" viewBox="0 0 12 14" width="36" height="42">
+            <PixelSprite grid={GHOST} palette={MASCOT_PALETTE} />
+        </svg>
+    </div>
+
+    <div class="border-t-2 border-line-strong">
+        <div
+            class="mx-auto flex max-w-5xl flex-col items-center justify-between gap-2 px-6 py-5 text-xs text-muted sm:flex-row"
+        >
+            <p>{year} DisChord. Hecho con píxeles.</p>
+            <p>
+                <a href="/terminos" class="hover:text-fg">Términos</a>
+                <span class="mx-1.5 text-line-strong" aria-hidden="true">·</span>
+                <a href="/privacidad" class="hover:text-fg">Privacidad</a>
+                <span class="mx-1.5 text-line-strong" aria-hidden="true">·</span>
+                <a href={SITE.supportUrl} target="_blank" rel="noopener" class="hover:text-fg">Discord</a>
+            </p>
+        </div>
+    </div>
+</footer>
+
+<style>
+    .footer-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        color: var(--color-muted);
+        transition: color 0.1s steps(2);
+    }
+    .footer-link:hover {
+        color: var(--color-fg);
+    }
+
+    .footer-social {
+        display: grid;
+        place-items: center;
+        width: 2.25rem;
+        height: 2.25rem;
+        color: var(--color-muted);
+        background: var(--color-bg);
+        border: 2px solid var(--color-line-strong);
+        box-shadow: 3px 3px 0 0 var(--color-line-strong);
+        transition:
+            transform 0.08s steps(2),
+            box-shadow 0.08s steps(2),
+            color 0.1s steps(2),
+            border-color 0.1s steps(2);
+    }
+    .footer-social:hover {
+        color: var(--color-fg);
+        border-color: var(--color-accent);
+        transform: translate(2px, 2px);
+        box-shadow: 1px 1px 0 0 var(--color-line-strong);
+    }
+
+    /* The ground: a line of pixels, with the ghost on top of it. */
+    .footer-ground {
+        position: relative;
+        height: 2.75rem;
+        overflow: hidden;
+        border-top: 2px solid var(--color-line-strong);
+        background-image: repeating-linear-gradient(
+            90deg,
+            var(--color-line-strong) 0 24px,
+            transparent 24px 56px
+        );
+        background-size: 100% 4px;
+        background-repeat: no-repeat;
+        background-position: 0 1.6rem;
+    }
+    .footer-ghost {
+        position: absolute;
+        bottom: 0.2rem;
+        left: 0;
+        animation: footer-walk 40s steps(80) infinite alternate;
+    }
+    @keyframes footer-walk {
+        from {
+            transform: translateX(1rem);
+        }
+        to {
+            transform: translateX(calc(100vw - 3.5rem));
+        }
+    }
+    @media (prefers-reduced-motion: reduce) {
+        .footer-ghost {
+            animation: none;
+            transform: translateX(1rem);
+        }
+    }
+</style>

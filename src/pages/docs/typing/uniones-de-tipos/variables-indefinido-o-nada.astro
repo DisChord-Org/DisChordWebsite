@@ -1,0 +1,57 @@
+---
+import TutorialSection from '@/components/docs/TutorialSection.astro';
+import ChatMessage from '@/components/docs/ChatMessage.astro';
+import CodeWindow from '@/components/ui/CodeWindow.astro';
+import { TYPING_BASE, TYPING_INDEX } from '@/data/docs/typing';
+
+const apodo = `var apodo tipo texto|indefinido es indefinido
+apodo es "Ana"`;
+
+const sinValor = `var x
+imprimir(tipo x)   // indefinido`;
+
+const retorno = `funcion buscar(id) -> texto|nada { }`;
+
+const soloIndefinido = `var u tipo indefinido es 5   // error`;
+---
+
+<TutorialSection id="variables-indefinido-o-nada" index={TYPING_INDEX} base={TYPING_BASE} tutorial="Tipado">
+    <ChatMessage author="ether">
+        <p>Una variable que a veces no tiene valor se declara con una unión con <code>indefinido</code>:</p>
+        <div class="not-prose">
+            <CodeWindow title="index.chord" lang="chord" code={apodo} />
+        </div>
+        <p>También ocurre si declaras una variable sin valor:</p>
+        <div class="not-prose">
+            <CodeWindow title="index.chord" lang="chord" code={sinValor} />
+        </div>
+    </ChatMessage>
+
+    <h2><code>nada</code> es otra cosa</h2>
+
+    <ChatMessage author="ether">
+        <p>
+            <code>nada</code> no se puede usar en una variable. Solo sirve como tipo de retorno de una función que a
+            veces no devuelve valor:
+        </p>
+        <div class="not-prose">
+            <CodeWindow title="index.chord" lang="chord" code={retorno} />
+        </div>
+        <p>Y <code>indefinido</code> solo admite <code>indefinido</code>:</p>
+        <div class="not-prose">
+            <CodeWindow title="index.chord" lang="chord" code={soloIndefinido} />
+        </div>
+    </ChatMessage>
+
+    <ChatMessage author="chordi">
+        <p>nada, indefinido... ¿no es lo mismo? beep. (spoiler: no)</p>
+    </ChatMessage>
+
+    <ChatMessage author="claude">
+        <p>
+            Para no confundirlos: <code>indefinido</code> es el valor de una <strong>variable</strong> que aún no
+            tiene nada, y se escribe en tipos de variables. <code>nada</code> es lo que puede <strong>devolver una función</strong>, y solo se escribe como tipo de retorno. Las funciones tipadas
+            las verás en el <a href="/docs/typing/funciones">apartado 5</a>.
+        </p>
+    </ChatMessage>
+</TutorialSection>

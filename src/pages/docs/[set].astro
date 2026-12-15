@@ -1,0 +1,24 @@
+---
+import DocsLayout from '@/layouts/DocsLayout.astro';
+import { DOC_SETS, setName, type DocSet } from '@/data/docs/sets';
+
+// One page for each technical set; the real pages of each one will replace these.
+export function getStaticPaths() {
+    return DOC_SETS.filter((set) => set.home !== '/docs' && set.id !== 'test').map((set) => ({
+        params: { set: set.id },
+        props: { set },
+    }));
+}
+
+interface Props {
+    set: DocSet;
+}
+
+const { set } = Astro.props;
+const name = setName(set);
+---
+
+<DocsLayout title={name} description={`Documentación técnica: ${set.label}.`} noindex>
+    <h1>{name}</h1>
+    <p>Esta sección de la documentación está en preparación.</p>
+</DocsLayout>

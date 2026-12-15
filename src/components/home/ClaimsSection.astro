@@ -1,0 +1,64 @@
+---
+import Section from '@/components/layout/Section.astro';
+import SectionHeading from '@/components/layout/SectionHeading.astro';
+import { SYNTAX_COLORS } from '@/lib/highlight';
+import { HOME } from '@/data/home';
+
+import type { SectionSpacing, SectionWidth } from '@/components/layout/Section.astro';
+
+interface Props {
+    width?: SectionWidth;
+    spacing?: SectionSpacing;
+}
+
+const { title, intro, footnote, words } = HOME.claims;
+---
+
+<!--
+    A small dictionary instead of three slogans: what you write in Chord, loud and in the editor's
+    colors, next to the JavaScript it saves you, dim. The heading sits on the side, so the list carries the weight.
+-->
+<Section {...Astro.props}>
+    <div class="grid gap-10 lg:grid-cols-[minmax(0,4fr)_minmax(0,7fr)] lg:gap-16">
+        <div>
+            <SectionHeading title={title} />
+            <p class="mt-4 max-w-md text-body">{intro}</p>
+        </div>
+
+        <div>
+            <div
+                class="hidden grid-cols-2 gap-x-8 pb-3 font-pixel text-xs uppercase tracking-wider text-body sm:grid"
+                aria-hidden="true"
+            >
+                <span>Chord</span>
+                <span>JavaScript</span>
+            </div>
+            <dl class="border-t-2 border-line-strong">
+                {
+                    words.map((word) => (
+                        <div class="grid gap-x-8 gap-y-2 border-b-2 border-line-strong py-4 sm:grid-cols-2 sm:items-baseline">
+                            <dt class="font-pixel text-lg [overflow-wrap:anywhere] sm:text-xl">
+                                <code>
+                                    {word.chord.map((part) => (
+                                        <span style={`color: ${SYNTAX_COLORS[part.kind]}`}>{part.text}</span>
+                                    ))}
+                                </code>
+                            </dt>
+                            <dd>
+                                <span class="mr-2 font-pixel text-xs text-body sm:sr-only">JS</span>
+                                <code
+                                    class="font-pixel text-sm [overflow-wrap:anywhere]"
+                                    style={`color: ${SYNTAX_COLORS.comment}`}
+                                >
+                                    {word.js}
+                                </code>
+                                <p class="mt-1 text-sm text-body">{word.meaning}</p>
+                            </dd>
+                        </div>
+                    ))
+                }
+            </dl>
+            {footnote && <p class="mt-6 font-pixel text-xs text-amber">{footnote}</p>}
+        </div>
+    </div>
+</Section>

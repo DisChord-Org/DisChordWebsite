@@ -1,0 +1,77 @@
+---
+import DocsLayout from '@/layouts/DocsLayout.astro';
+import ChatMessage from '@/components/docs/ChatMessage.astro';
+import DifficultyIcon from '@/components/docs/DifficultyIcon.astro';
+import DocIndex from '@/components/docs/DocIndex.astro';
+import { numbered } from '@/lib/docs/doc-index';
+import { TYPING_BASE, TYPING_INDEX } from '@/data/docs/typing';
+
+const entries = numbered(TYPING_INDEX, TYPING_BASE);
+---
+
+<DocsLayout title="Tipado" description="El sistema de tipos de DisChord: declarar, inferir y comprobar el tipo de lo que guardas.">
+    <h1>Tipado</h1>
+
+    <p class="not-prose flex items-center gap-2 text-sm text-muted">
+        <DifficultyIcon level="medium" size={20} />
+        <span>Nivel <strong class="font-pixel text-xs text-fg">intermedio</strong></span>
+    </p>
+
+    <h2>Introducción</h2>
+
+    <ChatMessage author="ether">
+        <p>
+            Los tipos te permiten hacerte una idea de qué contiene cada variable o qué devuelve una función.
+        </p>
+        <p>
+            En DisChord los tipos son <strong>opcionales</strong>: si no escribes ninguno, el compilador infiere el
+            tipo a partir del valor que le das a la variable. Cuando sí los escribes, el compilador los comprueba
+            antes de generar el código y te avisa de los errores en la compilación, no cuando el bot ya está
+            funcionando en Discord.
+        </p>
+    </ChatMessage>
+
+    <ChatMessage author="chordi">
+        <p>¿tipos opcionales? pues yo no escribo ninguno, que bastante tengo con ser un bot. beep, boop</p>
+    </ChatMessage>
+
+    <ChatMessage author="ether">
+        <p>En este tutorial aprenderás a:</p>
+        <ul>
+            <li>Declarar el tipo de una variable con <code>tipo</code>.</li>
+            <li>Dejar que el compilador lo infiera.</li>
+            <li>Combinar tipos (listas, tuplas, uniones).</li>
+            <li>Tipar los parámetros y lo que devuelve una función.</li>
+            <li>Usar las clases de la librería estándar como tipos.</li>
+        </ul>
+    </ChatMessage>
+
+    <ChatMessage author="claude">
+        <p>
+            Una nota sobre el índice de aquí abajo: cada apartado lleva su propio <strong>nivel</strong>, el color
+            de la bola, desde el verde hasta el rojo. Los que dicen «próximamente» están planeados, pero todavía no
+            están escritos.
+        </p>
+        <p>
+            No hace falta leerlo entero de golpe: con los verdes ya puedes tipar tus variables, y los demás los
+            puedes dejar para cuando los necesites.
+        </p>
+    </ChatMessage>
+
+    <h2>Índice</h2>
+
+    <p>
+        Cada apartado tiene su propia página, que también encontrarás en el menú de la izquierda, y su propio nivel
+        de dificultad.
+    </p>
+
+    <DocIndex entries={entries} />
+
+    <ChatMessage author="chordi">
+        <p>yo me voy directo a los rojos, que los verdes son para cobardes. beep</p>
+    </ChatMessage>
+
+    <ChatMessage author="ether">
+        <p>los rojos todavía ni existen, chordi. empieza por el primero</p>
+    </ChatMessage>
+</DocsLayout>

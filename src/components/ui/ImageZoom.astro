@@ -1,0 +1,113 @@
+---
+// Shared image zoom: any <a data-zoom href="file"><img></a> opens in a dialog. Imported by DocImage and the home.
+---
+
+<script>
+    // One dialog for the whole page, made the first time an image is opened.
+    let dialog: HTMLDialogElement | undefined;
+
+    const build = () => {
+        const box = document.createElement('dialog');
+        box.className = 'doc-zoom';
+        box.setAttribute('aria-label', 'Imagen ampliada');
+        box.innerHTML =
+            '<button type="button" class="doc-zoom-close" aria-label="Cerrar">×</button>' +
+            '<img alt="" /><p class="doc-zoom-caption"></p>';
+        // A click anywhere (the backdrop, the image or the button) closes it.
+        box.addEventListener('click', () => box.close());
+        document.body.append(box);
+        return box;
+    };
+
+    let opener: HTMLElement | null = null;
+
+    document.addEventListener('click', (event) => {
+        const link = (event.target as HTMLElement).closest<HTMLAnchorElement>('a[data-zoom]');
+        // With a modifier key the link keeps its own behavior (a new tab, for instance).
+        if (!link || event.ctrlKey || event.metaKey || event.shiftKey || event.button !== 0) return;
+        if (typeof HTMLDialogElement === 'undefined') return;
+
+        event.preventDefault();
+        dialog ??= build();
+        const image = dialog.querySelector('img')!;
+        image.alt = link.querySelector('img')?.alt ?? '';
+        // Fit it to the window: a small screenshot grows (up to three times), a big one shrinks.
+        const fit = () => {
+            const room = { w: window.innerWidth - 48, h: window.innerHeight - 128 };
+            const scale = Math.min(room.w / image.naturalWidth, room.h / image.naturalHeight, 3);
+            image.style.width = `${Math.floor(image.naturalWidth * scale)}px`;
+        };
+        image.onload = fit;
+        image.src = link.href;
+        if (image.complete && image.naturalWidth) fit();
+        const caption = link.closest('figure')?.querySelector('figcaption')?.textContent ?? '';
+        const text = dialog.querySelector<HTMLElement>('.doc-zoom-caption')!;
+        text.textContent = caption;
+        text.hidden = !caption;
+        opener = link;
+        dialog.addEventListener('close', () => opener?.focus(), { once: true });
+        dialog.showModal();
+    });
+</script>
+
+<style is:global>
+    a[data-zoom] img {
+        cursor: zoom-in;
+    }
+    .doc-zoom {
+        margin: auto;
+        padding: 0;
+        max-width: 100vw;
+        max-height: 100vh;
+        width: 100vw;
+        height: 100vh;
+        background: transparent;
+        border: 0;
+        color: var(--color-fg);
+        cursor: zoom-out;
+    }
+    .doc-zoom[open] {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 0.75rem;
+        padding: 3.5rem 1.5rem 1.5rem;
+    }
+    .doc-zoom::backdrop {
+        background: rgb(5 6 10 / 0.88);
+    }
+    .doc-zoom img {
+        display: block;
+        max-width: 100%;
+        height: auto;
+        background: var(--color-bg);
+        border: 2px solid var(--color-accent);
+        image-rendering: auto;
+    }
+    .doc-zoom-caption {
+        margin: 0;
+        font-size: 0.9rem;
+        color: var(--color-muted);
+        text-align: center;
+    }
+    .doc-zoom-close {
+        position: absolute;
+        top: 1rem;
+        right: 1rem;
+        width: 2.5rem;
+        height: 2.5rem;
+        display: grid;
+        place-items: center;
+        font-family: var(--font-pixel, inherit);
+        font-size: 1.5rem;
+        line-height: 1;
+        color: var(--color-fg);
+        background: var(--color-bg-soft);
+        border: 2px solid var(--color-line-strong);
+        cursor: pointer;
+    }
+    .doc-zoom-close:hover {
+        border-color: var(--color-accent);
+    }
+</style>

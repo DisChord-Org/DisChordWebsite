@@ -1,0 +1,98 @@
+---
+import TutorialSection from '@/components/docs/TutorialSection.astro';
+import ChatMessage from '@/components/docs/ChatMessage.astro';
+import CodeWindow from '@/components/ui/CodeWindow.astro';
+import { TYPING_BASE, TYPING_INDEX } from '@/data/docs/typing';
+
+const tuplas = `var par tipo [numero, texto] es [ 1, "a" ]
+var punto tipo [numero, numero] es [ 10, 20 ]
+var usuario tipo [texto, numero, booleano] es [ "Ana", 20, verdadero ]`;
+
+const forma = `var <nombre> tipo [<tipo1>, <tipo2>, ...] es [ <valor1>, <valor2>, ... ]`;
+
+const error = `var t tipo [numero, texto] es [ 1, 2 ]
+// La variable 't' se declaró con tipo '[numero, texto]', pero el elemento 1 es de tipo 'numero', se esperaba 'texto'`;
+
+const orden = `var par tipo [numero, texto] es [ "a", 1 ]   // error: el elemento 0 es texto, se esperaba numero`;
+---
+
+<TutorialSection id="tuplas-de-longitud-fija" index={TYPING_INDEX} base={TYPING_BASE} tutorial="Tipado">
+    <ChatMessage author="ether">
+        <p>
+            Una tupla es una lista con un número exacto de elementos, donde cada posición tiene su propio tipo. Se
+            escribe con los tipos entre corchetes, en orden:
+        </p>
+        <div class="not-prose">
+            <CodeWindow title="index.chord" lang="chord" code={tuplas} />
+        </div>
+        <p>La forma general es:</p>
+        <div class="not-prose">
+            <CodeWindow title="forma" lang="chord" code={forma} />
+        </div>
+    </ChatMessage>
+
+    <h2>Diferencia con una lista tipada</h2>
+
+    <ChatMessage author="ether">
+        <ul>
+            <li>
+                Con <code>texto[]</code>, la longitud será la que quieras y el tipo debe ser el mismo para todos los
+                valores de la lista.
+            </li>
+            <li>
+                Con <code>[texto, numero]</code>, la longitud es fija y declarada. El tipo por cada elemento es uno
+                por posición (relación 1:1).
+            </li>
+        </ul>
+        <p>
+            Úsala cuando los valores tengan significados distintos según su posición, como unas coordenadas, un
+            nombre con su edad o un resultado con su estado.
+        </p>
+    </ChatMessage>
+
+    <h2>Cada posición se comprueba</h2>
+
+    <ChatMessage author="ether">
+        <p>
+            El compilador valida cada elemento contra el tipo que le toca. Si uno no encaja, no compila e indica
+            cuál:
+        </p>
+        <div class="not-prose">
+            <CodeWindow title="index.chord" lang="chord" code={error} />
+        </div>
+        <p>
+            Fíjate en que el elemento se cuenta desde 0: el elemento 0 es el primero y el 1 es el segundo.
+        </p>
+    </ChatMessage>
+
+    <ChatMessage author="chordi">
+        <p>contar desde cero... los humanos y su manía de empezar por el uno, beep</p>
+    </ChatMessage>
+
+    <h2>El orden importa</h2>
+
+    <ChatMessage author="ether">
+        <div class="not-prose">
+            <CodeWindow title="index.chord" lang="chord" code={orden} />
+        </div>
+        <p>
+            <code>[numero, texto]</code> y <code>[texto, numero]</code> son tipos distintos.
+        </p>
+    </ChatMessage>
+
+    <h2>Inferencia</h2>
+
+    <ChatMessage author="ether">
+        <p>
+            Si no escribes el tipo, el compilador deduce una lista normal de los elementos, no una tupla. Cuando
+            quieras que sea una tupla, tienes que anotarla.
+        </p>
+    </ChatMessage>
+
+    <ChatMessage author="claude">
+        <p>
+            Para recordar cuál usar: si la posición de cada valor tiene un significado propio, como en <code>[numero, numero]</code> para unas coordenadas, es una tupla. Si todos son «lo mismo» y no importa
+            cuántos haya, como una lista de nombres, es una lista tipada (<code>texto[]</code>).
+        </p>
+    </ChatMessage>
+</TutorialSection>

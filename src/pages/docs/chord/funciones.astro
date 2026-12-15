@@ -1,0 +1,29 @@
+---
+import TutorialSection from '@/components/docs/TutorialSection.astro';
+import ChatMessage from '@/components/docs/ChatMessage.astro';
+import CodeWindow from '@/components/ui/CodeWindow.astro';
+import { CHORD_BASE, CHORD_INDEX } from '@/data/docs/chord';
+
+const funcion = `// Definimos la "caja de código"
+funcion saludar() {
+  consola.imprimir("hola mundo")
+}
+
+// Usamos la "caja de código" (la llamamos)
+saludar()`;
+---
+
+<TutorialSection id="funciones" index={CHORD_INDEX} base={CHORD_BASE} tutorial="Chord">
+    <ChatMessage author="ether">
+        <p>
+            Una <strong>función</strong> es un bloque de código que tiene un nombre. En lugar de escribir lo
+            mismo 10 veces, lo metes en una «caja de código» (función) y la llamas cuando la necesites.
+        </p>
+        <p>
+            Para crear una función usamos la palabra <code>funcion</code> seguida de su nombre y unos paréntesis <code>()</code>.
+        </p>
+        <div class="not-prose">
+            <CodeWindow title="index.chord" lang="chord" code={funcion} />
+        </div>
+    </ChatMessage>
+</TutorialSection>

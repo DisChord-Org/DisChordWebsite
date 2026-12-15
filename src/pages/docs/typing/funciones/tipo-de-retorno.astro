@@ -1,0 +1,46 @@
+---
+import TutorialSection from '@/components/docs/TutorialSection.astro';
+import ChatMessage from '@/components/docs/ChatMessage.astro';
+import CodeWindow from '@/components/ui/CodeWindow.astro';
+import { TYPING_BASE, TYPING_INDEX } from '@/data/docs/typing';
+
+const doble = `funcion doble(n tipo numero) -> numero {
+    devolver n * 2
+}`;
+
+const sinDevolver = `funcion f(a tipo numero) -> numero { }
+// La función 'f' declara retorno 'numero' pero no devuelve ningún valor`;
+
+const inferir = `var r es doble(4)   // numero`;
+---
+
+<TutorialSection id="tipo-de-retorno" index={TYPING_INDEX} base={TYPING_BASE} tutorial="Tipado">
+    <ChatMessage author="ether">
+        <p>
+            El tipo de retorno dice qué devuelve la función. Se escribe tras los paréntesis, con <code>-&gt;</code>:
+        </p>
+        <div class="not-prose">
+            <CodeWindow title="index.chord" lang="chord" code={doble} />
+        </div>
+        <p>
+            El compilador comprueba que lo que devuelves encaje con ese tipo, y que realmente devuelvas algo:
+        </p>
+        <div class="not-prose">
+            <CodeWindow title="index.chord" lang="chord" code={sinDevolver} />
+        </div>
+    </ChatMessage>
+
+    <ChatMessage author="chordi">
+        <p>prometer que devuelves un número y no devolver nada. qué poca vergüenza. beep</p>
+    </ChatMessage>
+
+    <ChatMessage author="ether">
+        <p>El tipo de retorno también sirve para inferir el tipo de las variables que guardan el resultado:</p>
+        <div class="not-prose">
+            <CodeWindow title="index.chord" lang="chord" code={inferir} />
+        </div>
+        <p>
+            Si la función es <code>async</code>, el tipo de retorno es el del valor ya resuelto, no una <code>Promesa</code> (<a href="/docs/typing/promesas-y-asincronia/crear-y-tipar-funciones-asincronas">apartado 7.3</a>).
+        </p>
+    </ChatMessage>
+</TutorialSection>

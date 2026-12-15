@@ -1,0 +1,26 @@
+---
+import TutorialSection from '@/components/docs/TutorialSection.astro';
+import ChatMessage from '@/components/docs/ChatMessage.astro';
+import { CREATE_BOT_BASE, CREATE_BOT_INDEX } from '@/data/docs/create-bot';
+---
+
+<TutorialSection id="generar-token" index={CREATE_BOT_INDEX} base={CREATE_BOT_BASE} tutorial="Crear bot">
+    <ChatMessage author="ether">
+        <p>Para obtener esta clave secreta por primera vez:</p>
+        <ol>
+            <li>
+                Dentro de la sección <strong>Bot</strong>, busca el panel principal y verás el botón <strong>Reset Token</strong> (Restablecer Token).
+            </li>
+            <li>
+                Haz clic en él. Si tienes activada la autenticación en dos pasos (2FA) en tu cuenta de Discord, te
+                pedirá el código de verificación por seguridad.
+            </li>
+            <li>Discord te mostrará una combinación única de letras y números.</li>
+            <li>Cópialo inmediatamente y guárdalo en un lugar seguro.</li>
+        </ol>
+        <p>
+            Discord solo te mostrará el Token completo <strong>una sola vez</strong>. En cuanto recargues la
+            página o cambies de pestaña, se ocultará para siempre por privacidad. Si lo pierdes, tendrás que pulsar <strong>Reset Token</strong> de nuevo para generar uno nuevo (lo que invalidará el anterior).
+        </p>
+    </ChatMessage>
+</TutorialSection>

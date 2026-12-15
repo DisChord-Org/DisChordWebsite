@@ -1,0 +1,30 @@
+---
+import TutorialSection from '@/components/docs/TutorialSection.astro';
+import ChatMessage from '@/components/docs/ChatMessage.astro';
+import { CREATE_BOT_BASE, CREATE_BOT_INDEX } from '@/data/docs/create-bot';
+---
+
+<TutorialSection id="bot-publico-o-privado" index={CREATE_BOT_INDEX} base={CREATE_BOT_BASE} tutorial="Crear bot">
+    <ChatMessage author="ether">
+        <p>En los ajustes del Bot verás la casilla <strong>Public Bot</strong>:</p>
+        <ul>
+            <li>
+                <strong>Public Bot ACTIVADO</strong>
+                <p>
+                    Cualquier usuario que tenga el enlace de invitación de tu bot podrá añadirlo a su propio
+                    servidor. Es la opción ideal si tu objetivo es crear un bot para que lo use toda la comunidad
+                    de Discord.
+                </p>
+            </li>
+            <li>
+                <strong>Public Bot DESACTIVADO</strong>
+                <p>
+                    Únicamente tú (el dueño de la aplicación) podrás invitar al bot a un servidor. Si otra persona
+                    intenta usar tu enlace de invitación, Discord le mostrará un error diciendo que el bot es
+                    privado. Es perfecto para cuando estás probando bots en fase de desarrollo o para bots
+                    exclusivos de tu propio servidor personal.
+                </p>
+            </li>
+        </ul>
+    </ChatMessage>
+</TutorialSection>

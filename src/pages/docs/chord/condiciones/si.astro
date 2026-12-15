@@ -1,0 +1,33 @@
+---
+import TutorialSection from '@/components/docs/TutorialSection.astro';
+import ChatMessage from '@/components/docs/ChatMessage.astro';
+import DocImage from '@/components/docs/DocImage.astro';
+import CodeWindow from '@/components/ui/CodeWindow.astro';
+import { CHORD_BASE, CHORD_INDEX } from '@/data/docs/chord';
+
+const code = `var edad es 20
+
+si (edad mayor_igual 18) {
+    consola.imprimir("Puedes pasar a la fiesta")
+}`;
+---
+
+<TutorialSection id="si" index={CHORD_INDEX} base={CHORD_BASE} tutorial="Chord">
+    <ChatMessage author="ether">
+        <p>
+            El <code>si</code> es la puerta de entrada. Si lo que hay dentro del paréntesis es verdadero,
+            DisChord abrirá la puerta y ejecutará lo que esté dentro de las llaves <code>{'{ }'}</code>. Si es
+            falso, simplemente se saltará ese bloque.
+        </p>
+        <div class="not-prose">
+            <CodeWindow title="index.chord" lang="chord" code={code} />
+        </div>
+        <DocImage
+            src="/images/docs/chord/condiciones-si.png"
+            alt="DisChord Code Studio con el código si (edad mayor_igual 18) y la consola mostrando: Puedes pasar a la fiesta"
+            caption="Como edad es 20, la condición es verdadera y la consola imprime el mensaje"
+            width={752}
+            height={830}
+        />
+    </ChatMessage>
+</TutorialSection>
